@@ -1,0 +1,95 @@
+// import os from "os";
+// 使用babel插件 对语法进行降级
+import babel from "@rollup/plugin-babel";
+// Rollup 中处理ts文件的插件，将ts转成js
+import typescript from "rollup-plugin-typescript2";
+// 处理将ts声明文件
+import {dts} from "rollup-plugin-dts";
+// 处理CommonJS模块，并将其转换为ES6模块。
+import commonjs from "rollup-plugin-commonjs";
+// 将json文件转为js对象
+import json from "rollup-plugin-json";
+// 生成源映射文件，方便调试
+import sourceMaps from "rollup-plugin-sourcemaps";
+// 解析node模块插件
+import resolve from "rollup-plugin-node-resolve";
+// 压缩代码
+import terser from "@rollup/plugin-terser";
+
+import del from "rollup-plugin-delete";
+
+import pkg from "./package.json" with { type:"json"};
+import path from "path";
+// import os from "os";
+export default [
+  {
+    //打包入口文件
+    input: pkg.index,
+    context: "window",
+    //打包出口文件
+    output: [
+      {
+        file: pkg.main,
+        format: "cjs",
+        sourcemap: true,
+      },
+      {
+        file: pkg.module,
+        format: "esm",
+        sourcemap: true,
+      },
+      {
+        file: pkg.jsdelivr,
+        format: "umd",
+        name: "LuckyCanvas",
+        sourcemap: false,
+      },
+    ],
+    plugins: [
+      del({
+        targets: ["dist/lib"],
+      }),
+      json(),
+      resolve(),
+      typescript({ 
+        tsconfig: path.resolve(__dirname, "./tsconfig.json"),
+        useTsconfigDeclarationDir: true }),
+      commonjs(),
+      // 语法降级,不要更换执行顺序,可能会导致打包失败
+      babel({
+        babelHelpers: "bundled",
+        presets: [
+          ["@babel/preset-env", { targets: { ie: "11" }, modules: false }],
+        ],
+        plugins: [
+          "@babel/plugin-proposal-class-properties",
+          "@babel/plugin-proposal-private-methods",
+        ],
+      }),
+      sourceMaps(),
+      terser({
+        // maxWorkers: os.cpus.length || 4,
+        compress: {
+          drop_console: true, // 移除console
+        },
+      }),
+    ],
+  },
+  {
+    input: "dist/src/index.d.ts",
+    output: [
+      {
+        file: "dist/types/index.d.ts",
+        format: "es",
+      },
+    ],
+    plugins: [
+      dts(),
+      // 删除目标指定文件
+      // del({
+      //   targets: ["dist/src"],
+      //   hook: "buildEnd",
+      // }),
+    ],
+  },
+]

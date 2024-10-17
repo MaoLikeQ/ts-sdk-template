@@ -1,0 +1,39 @@
+{
+  "name": "ts-sdk-demo",
+  "version": "1.0.0",
+  "description": "一个包含prettier、ts、rpllup构建的模板",
+  "index": "src/index.ts",
+  "main": "dist/lib/index.cjs.js",
+  "module": "dist/lib/index.esm.js",
+  "unpkg": "dist/lib/index.umd.js",
+  "jsdelivr": "dist/lib/index.umd.js",
+  "import": "json",
+  "type": "module",
+  "scripts": {
+    "dev": "rollup --config rollup.config.dev.js -w",
+    "build": "tsc && rollup --config rollup.config.build.js --bundleConfigAsCjs"
+  },
+  "author": "MaoLike",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/plugin-proposal-class-properties": "^7.18.6",
+    "@babel/plugin-proposal-private-methods": "^7.18.6",
+    "@babel/preset-env": "^7.25.4",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@types/node": "^22.5.0",
+    "rollup": "^4.21.1",
+    "rollup-plugin-commonjs": "^10.1.0",
+    "rollup-plugin-delete": "^2.1.0",
+    "rollup-plugin-dts": "^6.1.1",
+    "rollup-plugin-json": "^4.0.0",
+    "rollup-plugin-node-resolve": "^5.2.0",
+    "rollup-plugin-serve": "^1.1.1",
+    "rollup-plugin-sourcemaps": "^0.6.3",
+    "rollup-plugin-typescript2": "^0.36.0",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.7.0",
+    "typescript": "^5.5.4"
+  }
+}
