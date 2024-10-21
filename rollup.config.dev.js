@@ -15,20 +15,24 @@ import resolve from "rollup-plugin-node-resolve";
 import terser from "@rollup/plugin-terser";
 // 服务器插件，用于开启本地服务器
 import serve from "rollup-plugin-serve";
-import pkg from "./package.json" with { type:"json"};
+import pkg from "./package.json" assert { type: "json" };
 export default {
   //打包入口文件
   input: pkg.index,
-  context: "window",
   //打包出口文件
   output: [
     {
+      // 通用环境使用
       file: pkg.unpkg,
       format: "umd",
       name: pkg.name,
       sourcemap: true,
+      // global: {
+      //   window: "window",
+      // },
     },
     {
+      // 浏览器环境使用
       file: pkg.module,
       format: "es",
       sourcemap: true,
@@ -56,7 +60,7 @@ export default {
     }),
     serve({
       open: true,
-      port: 3000,
+      // port: 3000,
       openPage: "/public/index.html",
     }),
   ],

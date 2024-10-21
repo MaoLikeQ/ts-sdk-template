@@ -4,7 +4,7 @@ import babel from "@rollup/plugin-babel";
 // Rollup 中处理ts文件的插件，将ts转成js
 import typescript from "rollup-plugin-typescript2";
 // 处理将ts声明文件
-import {dts} from "rollup-plugin-dts";
+import { dts } from "rollup-plugin-dts";
 // 处理CommonJS模块，并将其转换为ES6模块。
 import commonjs from "rollup-plugin-commonjs";
 // 将json文件转为js对象
@@ -15,30 +15,30 @@ import sourceMaps from "rollup-plugin-sourcemaps";
 import resolve from "rollup-plugin-node-resolve";
 // 压缩代码
 import terser from "@rollup/plugin-terser";
-
 import del from "rollup-plugin-delete";
-
-import pkg from "./package.json" with { type:"json"};
+import pkg from "./package.json" assert { type: "json" };
 import path from "path";
 // import os from "os";
 export default [
   {
     //打包入口文件
     input: pkg.index,
-    context: "window",
     //打包出口文件
     output: [
       {
+        // Node环境下使用
         file: pkg.main,
         format: "cjs",
         sourcemap: true,
       },
       {
+        // 浏览器环境使用
         file: pkg.module,
         format: "esm",
         sourcemap: true,
       },
       {
+        // 通用环境使用
         file: pkg.jsdelivr,
         format: "umd",
         name: "LuckyCanvas",
@@ -51,9 +51,10 @@ export default [
       }),
       json(),
       resolve(),
-      typescript({ 
+      typescript({
         tsconfig: path.resolve(__dirname, "./tsconfig.json"),
-        useTsconfigDeclarationDir: true }),
+        useTsconfigDeclarationDir: true,
+      }),
       commonjs(),
       // 语法降级,不要更换执行顺序,可能会导致打包失败
       babel({
@@ -92,4 +93,4 @@ export default [
       // }),
     ],
   },
-]
+];
