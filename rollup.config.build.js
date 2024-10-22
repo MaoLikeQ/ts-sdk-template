@@ -18,28 +18,40 @@ import terser from "@rollup/plugin-terser";
 import del from "rollup-plugin-delete";
 import pkg from "./package.json" assert { type: "json" };
 import path from "path";
-// import os from "os";
+import fs from "fs";
+import os from "os";
+const profix = "dist/";
+
+function copyToolsCofig() {
+  const fileList = [
+    { from: "./package.json", to: "./dist/package.json" },
+    { from: "./README.md", to: "./dist/README.md" },
+  ];
+  fileList.forEach((item) => {
+    fs.copyFileSync(item.from, item.to);
+  });
+}
 export default [
   {
     //打包入口文件
-    input: pkg.index,
+    input: "./src/index.ts",
     //打包出口文件
     output: [
       {
         // Node环境下使用
-        file: pkg.main,
+        file: profix + pkg.main,
         format: "cjs",
         sourcemap: true,
       },
       {
         // 浏览器环境使用
-        file: pkg.module,
+        file: profix + pkg.module,
         format: "esm",
         sourcemap: true,
       },
       {
         // 通用环境使用
-        file: pkg.jsdelivr,
+        file: profix + pkg.jsdelivr,
         format: "umd",
         name: "LuckyCanvas",
         sourcemap: false,
@@ -69,7 +81,7 @@ export default [
       }),
       sourceMaps(),
       terser({
-        // maxWorkers: os.cpus.length || 4,
+        maxWorkers: os.cpus.length || 4,
         compress: {
           drop_console: true, // 移除console
         },
@@ -77,20 +89,21 @@ export default [
     ],
   },
   {
-    input: "dist/src/index.d.ts",
+    input: profix + "src/index.d.ts",
     output: [
       {
-        file: "dist/types/index.d.ts",
+        file: profix + pkg.types,
         format: "es",
       },
     ],
     plugins: [
       dts(),
       // 删除目标指定文件
-      // del({
-      //   targets: ["dist/src"],
-      //   hook: "buildEnd",
-      // }),
+      del({
+        targets: ["dist/src"],
+        hook: "buildEnd",
+      }),
+      copyToolsCofig(),
     ],
   },
 ];

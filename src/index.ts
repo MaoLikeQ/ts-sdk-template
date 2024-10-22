@@ -6,5 +6,3 @@ export async function main(): Promise<object> {
     }, 1000);
   });
 }
-main();
-console.log("Hello World", window);

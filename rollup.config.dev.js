@@ -16,14 +16,15 @@ import terser from "@rollup/plugin-terser";
 // 服务器插件，用于开启本地服务器
 import serve from "rollup-plugin-serve";
 import pkg from "./package.json" assert { type: "json" };
+const profix = "dist/";
 export default {
   //打包入口文件
-  input: pkg.index,
+  input: "./src/index.ts",
   //打包出口文件
   output: [
     {
       // 通用环境使用
-      file: pkg.unpkg,
+      file: profix + pkg.unpkg,
       format: "umd",
       name: pkg.name,
       sourcemap: true,
@@ -33,7 +34,7 @@ export default {
     },
     {
       // 浏览器环境使用
-      file: pkg.module,
+      file: profix + pkg.module,
       format: "es",
       sourcemap: true,
     },
