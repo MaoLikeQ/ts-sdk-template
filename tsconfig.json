@@ -24,5 +24,9 @@
   },
   /* 根选项 */
   "include": ["src/**/*"], // 指定被编译文件所在的目录
-  "exclude": ["node_modules/**", "dist"] // 指定不需要被编译的目录
+  "exclude": ["node_modules/**", "dist"], // 指定不需要被编译的目录
+  "paths": {
+    "@/*": ["src/*"],
+    "@root/*": ["./*"]
+  }
 }

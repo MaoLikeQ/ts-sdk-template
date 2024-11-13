@@ -16,6 +16,24 @@ import terser from "@rollup/plugin-terser";
 // 服务器插件，用于开启本地服务器
 import serve from "rollup-plugin-serve";
 import pkg from "./package.json" assert { type: "json" };
+// 替换代码中的变量
+import replace from "@rollup/plugin-replace";
+import fs from "fs";
+// 配置环境变量
+// dotenv.config({ path: ".env.development" });
+var envConfig = {};
+(() => {
+  // 读取env并配置
+  // 读取开发环境配置文件
+  const devFileContent = fs.readFileSync(".env.development", "utf-8");
+  if (!devFileContent) return;
+  devFileContent.split("\n").forEach((item) => {
+    let [key, value] = item.split("=");
+    key = key.replace(/['"\s]+/g, "");
+    value = value.replace(/['"\s]+/g, "");
+    envConfig["process.env." + key] = JSON.stringify(value);
+  });
+})();
 const profix = "dist/";
 export default {
   //打包入口文件
@@ -43,6 +61,10 @@ export default {
     json(),
     resolve(),
     typescript({ useTsconfigDeclarationDir: true }),
+    replace({
+      ...envConfig,
+      preventAssignment: true,
+    }),
     commonjs(),
     // 语法降级,不要更换执行顺序,可能会导致打包失败
     babel({

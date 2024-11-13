@@ -9,8 +9,8 @@
   "types": "types/index.d.ts",
   "import": "json",
   "scripts": {
-    "dev": "rollup --bundleConfigAsCjs --config rollup.config.dev.js -w",
-    "build": "tsc && rollup --config rollup.config.build.js --bundleConfigAsCjs"
+    "dev": " rollup --bundleConfigAsCjs --config rollup.config.dev.js -w",
+    "build": " tsc && rollup --config rollup.config.build.js --bundleConfigAsCjs"
   },
   "author": "MaoLike",
   "license": "ISC",
@@ -20,8 +20,10 @@
     "@babel/plugin-proposal-private-methods": "^7.18.6",
     "@babel/preset-env": "^7.25.4",
     "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-replace": "^6.0.1",
     "@rollup/plugin-terser": "^0.4.4",
     "@types/node": "^22.5.0",
+    "dotenv": "^16.4.5",
     "rollup": "^4.21.1",
     "rollup-plugin-commonjs": "^10.1.0",
     "rollup-plugin-delete": "^2.1.0",

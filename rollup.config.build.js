@@ -1,4 +1,4 @@
-// import os from "os";
+import os from "os";
 // 使用babel插件 对语法进行降级
 import babel from "@rollup/plugin-babel";
 // Rollup 中处理ts文件的插件，将ts转成js
@@ -15,11 +15,14 @@ import sourceMaps from "rollup-plugin-sourcemaps";
 import resolve from "rollup-plugin-node-resolve";
 // 压缩代码
 import terser from "@rollup/plugin-terser";
+// 替换代码中的变量
+import replace from "@rollup/plugin-replace";
+//  删除文件
 import del from "rollup-plugin-delete";
 import pkg from "./package.json" assert { type: "json" };
 import path from "path";
 import fs from "fs";
-import os from "os";
+
 const profix = "dist/";
 
 function copyToolsCofig() {
@@ -31,6 +34,17 @@ function copyToolsCofig() {
     fs.copyFileSync(item.from, item.to);
   });
 }
+var envConfig = {};
+(() => {
+  const devFileContent = fs.readFileSync(".env.production", "utf-8");
+  if (!devFileContent) return;
+  devFileContent.split("\n").forEach((item) => {
+    let [key, value] = item.split("=");
+    key = key.replace(/['"\s]+/g, "");
+    value = value.replace(/['"\s]+/g, "");
+    envConfig["process.env." + key] = JSON.stringify(value);
+  });
+})();
 export default [
   {
     //打包入口文件
@@ -53,7 +67,7 @@ export default [
         // 通用环境使用
         file: profix + pkg.jsdelivr,
         format: "umd",
-        name: "LuckyCanvas",
+        name: "ts-sdk",
         sourcemap: false,
       },
     ],
@@ -66,6 +80,10 @@ export default [
       typescript({
         tsconfig: path.resolve(__dirname, "./tsconfig.json"),
         useTsconfigDeclarationDir: true,
+      }),
+      replace({
+        ...envConfig,
+        preventAssignment: true,
       }),
       commonjs(),
       // 语法降级,不要更换执行顺序,可能会导致打包失败
