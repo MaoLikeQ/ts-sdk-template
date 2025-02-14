@@ -18,6 +18,8 @@ import serve from "rollup-plugin-serve";
 import pkg from "./package.json" assert { type: "json" };
 // 替换代码中的变量
 import replace from "@rollup/plugin-replace";
+// 解析路径
+import alias from "@rollup/plugin-alias";
 import fs from "fs";
 // 配置环境变量
 // dotenv.config({ path: ".env.development" });
@@ -58,6 +60,11 @@ export default {
     },
   ],
   plugins: [
+    alias({
+      entries: {
+        "@": path.resolve(__dirname, "src"),
+      },
+    }),
     json(),
     resolve(),
     typescript({ useTsconfigDeclarationDir: true }),

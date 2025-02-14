@@ -1,3 +1,4 @@
+/** 案例 入口文件 */
 export async function main(): Promise<object> {
   return new Promise<object>((resolve) => {
     setTimeout(() => {

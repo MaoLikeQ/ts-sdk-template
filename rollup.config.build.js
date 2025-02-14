@@ -17,8 +17,10 @@ import resolve from "rollup-plugin-node-resolve";
 import terser from "@rollup/plugin-terser";
 // 替换代码中的变量
 import replace from "@rollup/plugin-replace";
-//  删除文件
+// 删除文件
 import del from "rollup-plugin-delete";
+// 解析路径
+import alias from "@rollup/plugin-alias";
 import pkg from "./package.json" assert { type: "json" };
 import path from "path";
 import fs from "fs";
@@ -72,6 +74,11 @@ export default [
       },
     ],
     plugins: [
+      alias({
+        entries: {
+          "@": path.resolve(__dirname, "src"),
+        },
+      }),
       del({
         targets: ["dist/lib"],
       }),
