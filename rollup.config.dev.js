@@ -20,23 +20,13 @@ import pkg from "./package.json" assert { type: "json" };
 import replace from "@rollup/plugin-replace";
 // 解析路径
 import alias from "@rollup/plugin-alias";
-import fs from "fs";
+import { getEnvConfig } from "./build/rollup-tool";
+import path from "path";
 // 配置环境变量
 // dotenv.config({ path: ".env.development" });
-var envConfig = {};
-(() => {
-  // 读取env并配置
-  // 读取开发环境配置文件
-  const devFileContent = fs.readFileSync(".env.development", "utf-8");
-  if (!devFileContent) return;
-  devFileContent.split("\n").forEach((item) => {
-    let [key, value] = item.split("=");
-    key = key.replace(/['"\s]+/g, "");
-    value = value.replace(/['"\s]+/g, "");
-    envConfig["process.env." + key] = JSON.stringify(value);
-  });
-})();
+
 const profix = "dist/";
+const ENV_CONFIG = getEnvConfig();
 export default {
   //打包入口文件
   input: "./src/index.ts",
@@ -69,7 +59,7 @@ export default {
     resolve(),
     typescript({ useTsconfigDeclarationDir: true }),
     replace({
-      ...envConfig,
+      ...ENV_CONFIG,
       preventAssignment: true,
     }),
     commonjs(),

@@ -23,30 +23,10 @@ import del from "rollup-plugin-delete";
 import alias from "@rollup/plugin-alias";
 import pkg from "./package.json" assert { type: "json" };
 import path from "path";
-import fs from "fs";
+import { movePackageFile, getEnvConfig } from "./build/rollup-tool";
 
 const profix = "dist/";
 
-function copyToolsCofig() {
-  const fileList = [
-    { from: "./package.json", to: "./dist/package.json" },
-    { from: "./README.md", to: "./dist/README.md" },
-  ];
-  fileList.forEach((item) => {
-    fs.copyFileSync(item.from, item.to);
-  });
-}
-var envConfig = {};
-(() => {
-  const devFileContent = fs.readFileSync(".env.production", "utf-8");
-  if (!devFileContent) return;
-  devFileContent.split("\n").forEach((item) => {
-    let [key, value] = item.split("=");
-    key = key.replace(/['"\s]+/g, "");
-    value = value.replace(/['"\s]+/g, "");
-    envConfig["process.env." + key] = JSON.stringify(value);
-  });
-})();
 export default [
   {
     //打包入口文件
@@ -89,7 +69,7 @@ export default [
         useTsconfigDeclarationDir: true,
       }),
       replace({
-        ...envConfig,
+        ...getEnvConfig(),
         preventAssignment: true,
       }),
       commonjs(),
@@ -128,7 +108,7 @@ export default [
         targets: ["dist/src"],
         hook: "buildEnd",
       }),
-      copyToolsCofig(),
+      movePackageFile(),
     ],
   },
 ];
