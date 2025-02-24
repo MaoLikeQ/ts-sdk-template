@@ -17,9 +17,11 @@
     "resolveJsonModule": true, // 允许使用import加载json文件
     // "sourceMap": true, // 生成相应的.map文件
     "declaration": true, // 生成相应的.d.ts文件
-    // "declarationMap": true, // 生成 .d.ts.map 映射文件
+    "declarationMap": true, // 生成 .d.ts.map 映射文件
     // "emitDeclarationOnly": true, // 只生成.d.ts文件
     "importHelpers": true,
+    "experimentalDecorators": true, // 启用装饰器
+    "emitDecoratorMetadata": true, // 启用装饰器元数据
     "lib": ["DOM", "ESNext"]
   },
   /* 根选项 */

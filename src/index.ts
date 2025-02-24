@@ -1,11 +1,26 @@
-/** 案例 入口文件 */
-export async function main(): Promise<object> {
-  return new Promise<object>((resolve) => {
-    setTimeout(() => {
-      const data = process.env.BASE_URL; // 获取环境变量
-      console.log(data);
-      resolve({});
-    }, 2000);
-  });
+function logger(
+  target: any,
+  propertyKey: string,
+  descriptor: PropertyDescriptor
+) {
+  const originalMethod = descriptor.value;
+
+  descriptor.value = function (...args: any[]) {
+    console.log(`函数 ${propertyKey} 开始执行`);
+    const result = originalMethod.apply(this, args);
+    console.log(`函数 ${propertyKey} 执行结束`);
+    return result;
+  };
+
+  return descriptor;
 }
-main();
+export default class Hello {
+  @logger
+  sayHello(name: string) {
+    debugger;
+    console.log(`Hello, ${name}!`);
+  }
+}
+// 创建实例并调用方法
+const hello = new Hello();
+hello.sayHello("Alice");

@@ -10,6 +10,8 @@
         "corejs": 3,
         "modules": false
       }
-    ]
+    ],
+    //  Babel7+版本 支持装饰器
+    ["@babel/plugin-proposal-decorators", { "legacy": true }]
   ]
 }
