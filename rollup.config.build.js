@@ -25,8 +25,6 @@ import pkg from "./package.json" assert { type: "json" };
 import path from "path";
 import { movePackageFile, getEnvConfig } from "./build/rollup-tool";
 
-const profix = "dist/";
-
 export default [
   {
     //打包入口文件
@@ -35,21 +33,23 @@ export default [
     output: [
       {
         // Node环境下使用
-        file: profix + pkg.main,
+        file: pkg.main,
         format: "cjs",
+        name: pkg.name,
         sourcemap: true,
       },
       {
         // 浏览器环境使用
-        file: profix + pkg.module,
+        file: pkg.module,
         format: "esm",
+        name: pkg.name,
         sourcemap: true,
       },
       {
         // 通用环境使用
-        file: profix + pkg.jsdelivr,
+        file: pkg.jsdelivr,
         format: "umd",
-        name: "ts-sdk",
+        name: pkg.name,
         sourcemap: false,
       },
     ],
@@ -60,7 +60,7 @@ export default [
         },
       }),
       del({
-        targets: ["dist/lib"],
+        targets: ["dist/lib", "dist/index.d.ts"],
       }),
       json(),
       resolve(),
@@ -94,10 +94,10 @@ export default [
     ],
   },
   {
-    input: profix + "src/index.d.ts",
+    input: "dist/src/index.d.ts",
     output: [
       {
-        file: profix + pkg.types,
+        file: pkg.types,
         format: "es",
       },
     ],

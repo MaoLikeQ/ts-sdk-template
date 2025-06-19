@@ -25,7 +25,6 @@ import path from "path";
 // 配置环境变量
 // dotenv.config({ path: ".env.development" });
 
-const profix = "dist/";
 const ENV_CONFIG = getEnvConfig();
 export default {
   //打包入口文件
@@ -34,7 +33,7 @@ export default {
   output: [
     {
       // 通用环境使用
-      file: profix + pkg.unpkg,
+      file: pkg.unpkg,
       format: "umd",
       name: pkg.name,
       sourcemap: true,
@@ -44,8 +43,9 @@ export default {
     },
     {
       // 浏览器环境使用
-      file: profix + pkg.module,
+      file: pkg.module,
       format: "es",
+      name: pkg.name,
       sourcemap: true,
     },
   ],

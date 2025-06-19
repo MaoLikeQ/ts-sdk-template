@@ -1,3 +1,4 @@
+export * from "./utils";
 function logger(
   target: any,
   propertyKey: string,
