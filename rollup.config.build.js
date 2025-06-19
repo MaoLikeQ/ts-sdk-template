@@ -19,11 +19,13 @@ import terser from "@rollup/plugin-terser";
 import replace from "@rollup/plugin-replace";
 // 删除文件
 import del from "rollup-plugin-delete";
+// 复制文件
+import copy from "rollup-plugin-copy";
 // 解析路径
 import alias from "@rollup/plugin-alias";
 import pkg from "./package.json" assert { type: "json" };
 import path from "path";
-import { movePackageFile, getEnvConfig } from "./build/rollup-tool";
+import { getEnvConfig } from "./build/rollup-tool";
 
 export default [
   {
@@ -61,6 +63,35 @@ export default [
       }),
       del({
         targets: ["dist/lib", "dist/index.d.ts"],
+      }),
+      copy({
+        targets: [
+          {
+            src: "public/*",
+            dest: "dist",
+          },
+          {
+            src: "package.json",
+            dest: "dist",
+            transform: (contents) => {
+              const json = JSON.parse(contents.toString());
+              delete json.scripts;
+              delete json.devDependencies;
+
+              const fields = ["main", "module", "unpkg", "jsdelivr", "types"];
+              fields.forEach((field) => {
+                if (json[field]) {
+                  json[field] = json[field].replace("dist/", "");
+                }
+              });
+              return JSON.stringify(json, null, 2);
+            },
+          },
+          {
+            src: "README.md",
+            dest: "dist",
+          },
+        ],
       }),
       json(),
       resolve(),
@@ -108,7 +139,6 @@ export default [
         targets: ["dist/src"],
         hook: "buildEnd",
       }),
-      movePackageFile(),
     ],
   },
 ];
