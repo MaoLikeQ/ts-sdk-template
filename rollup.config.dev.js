@@ -4,13 +4,13 @@ import babel from "@rollup/plugin-babel";
 // Rollup 中处理ts文件的插件，将ts转成js
 import typescript from "rollup-plugin-typescript2";
 // 处理CommonJS模块，并将其转换为ES6模块。
-import commonjs from "rollup-plugin-commonjs";
+import commonjs from "@rollup/plugin-commonjs";
 // 将json文件转为js对象
-import json from "rollup-plugin-json";
+import json from "@rollup/plugin-json";
 // 生成源映射文件，方便调试
 import sourceMaps from "rollup-plugin-sourcemaps";
 // 解析node模块插件
-import resolve from "rollup-plugin-node-resolve";
+import resolve from "@rollup/plugin-node-resolve";
 // 压缩代码
 import terser from "@rollup/plugin-terser";
 // 服务器插件，用于开启本地服务器

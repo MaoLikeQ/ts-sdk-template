@@ -6,13 +6,13 @@ import typescript from "rollup-plugin-typescript2";
 // 处理将ts声明文件
 import { dts } from "rollup-plugin-dts";
 // 处理CommonJS模块，并将其转换为ES6模块。
-import commonjs from "rollup-plugin-commonjs";
+import commonjs from "@rollup/plugin-commonjs";
 // 将json文件转为js对象
-import json from "rollup-plugin-json";
+import json from "@rollup/plugin-json";
 // 生成源映射文件，方便调试
 import sourceMaps from "rollup-plugin-sourcemaps";
 // 解析node模块插件
-import resolve from "rollup-plugin-node-resolve";
+import resolve from "@rollup/plugin-node-resolve";
 // 压缩代码
 import terser from "@rollup/plugin-terser";
 // 替换代码中的变量
