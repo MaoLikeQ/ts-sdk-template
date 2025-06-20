@@ -61,13 +61,8 @@ export default {
     // 语法降级,不要更换执行顺序,可能会导致打包失败
     babel({
       babelHelpers: "bundled",
-      presets: [
-        ["@babel/preset-env", { targets: { ie: "11" }, modules: false }],
-      ],
-      plugins: [
-        "@babel/plugin-proposal-class-properties",
-        "@babel/plugin-proposal-private-methods",
-      ],
+      presets: [["@babel/preset-env", { targets: { ie: "11" }, modules: false }]],
+      plugins: ["@babel/plugin-proposal-class-properties", "@babel/plugin-proposal-private-methods"],
     }),
     terser({
       maxWorkers: os.cpus.length || 4,
