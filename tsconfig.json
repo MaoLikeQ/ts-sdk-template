@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES5", // 目标语言的版本
+    "target": "es2016", // 目标语言的版本
     "module": "ESNext", // 生成代码的模板标准
     "moduleResolution": "Node",
     "allowJs": true, // 允许编译器编译JS，JSX文件
@@ -15,20 +15,22 @@
     "skipLibCheck": true, // 跳过库文件的类型检查
     "allowSyntheticDefaultImports": true, // 允许从没有设置默认导出的模块中默认导入
     "resolveJsonModule": true, // 允许使用import加载json文件
-    // "sourceMap": true, // 生成相应的.map文件
+    "sourceMap": true, // 生成相应的.map文件
     "declaration": true, // 生成相应的.d.ts文件
     "declarationMap": true, // 生成 .d.ts.map 映射文件
     // "emitDeclarationOnly": true, // 只生成.d.ts文件
     "importHelpers": true,
     "experimentalDecorators": true, // 启用装饰器
     "emitDecoratorMetadata": true, // 启用装饰器元数据
-    "lib": ["DOM", "ESNext"]
+    "lib": ["es2016", "dom"],
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@root/*": ["./*"]
+    }
   },
   /* 根选项 */
   "include": ["src/**/*"], // 指定被编译文件所在的目录
-  "exclude": ["node_modules/**", "dist"], // 指定不需要被编译的目录
-  "paths": {
-    "@/*": ["src/*"],
-    "@root/*": ["./*"]
-  }
+  "exclude": ["node_modules/**", "dist"] // 指定不需要被编译的目录
 }

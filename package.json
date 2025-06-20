@@ -9,8 +9,8 @@
   "types": "dist/index.d.ts",
   "import": "json",
   "scripts": {
-    "dev": "rollup --bundleConfigAsCjs --config rollup.config.dev.js -w",
-    "build": "tsc && rollup --config rollup.config.build.js --bundleConfigAsCjs"
+    "dev": "cross-env NODE_ENV=development rollup --bundleConfigAsCjs --config rollup.config.dev.js -w",
+    "build": "cross-env NODE_ENV=production tsc && rollup --config rollup.config.build.js --bundleConfigAsCjs"
   },
   "author": "MaoLike",
   "license": "ISC",
@@ -31,13 +31,13 @@
     "@rollup/plugin-replace": "^6.0.1",
     "@rollup/plugin-terser": "^0.4.4",
     "@types/node": "^22.5.0",
-    "dotenv": "^16.4.5",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.5.0",
     "rollup": "^4.21.1",
     "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-delete": "^2.1.0",
     "rollup-plugin-dts": "^6.1.1",
     "rollup-plugin-serve": "^1.1.1",
-    "rollup-plugin-sourcemaps": "^0.6.3",
     "rollup-plugin-typescript2": "^0.36.0",
     "ts-node": "^10.9.2",
     "tslib": "^2.7.0",

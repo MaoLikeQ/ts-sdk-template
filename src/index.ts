@@ -1,4 +1,4 @@
-export * from "./utils";
+export * from "@/utils";
 function logger(
   target: any,
   propertyKey: string,
@@ -15,13 +15,10 @@ function logger(
 
   return descriptor;
 }
-export default class Hello {
+export class Hello {
   @logger
   sayHello(name: string) {
     debugger;
     console.log(`Hello, ${name}!`);
   }
 }
-// 创建实例并调用方法
-const hello = new Hello();
-hello.sayHello("Alice");

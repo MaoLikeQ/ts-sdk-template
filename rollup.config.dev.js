@@ -7,8 +7,6 @@ import typescript from "rollup-plugin-typescript2";
 import commonjs from "@rollup/plugin-commonjs";
 // 将json文件转为js对象
 import json from "@rollup/plugin-json";
-// 生成源映射文件，方便调试
-import sourceMaps from "rollup-plugin-sourcemaps";
 // 解析node模块插件
 import resolve from "@rollup/plugin-node-resolve";
 // 压缩代码
@@ -20,11 +18,8 @@ import pkg from "./package.json" assert { type: "json" };
 import replace from "@rollup/plugin-replace";
 // 解析路径
 import alias from "@rollup/plugin-alias";
-import { getEnvConfig } from "./build/rollup-tool";
+import { getEnvConfig } from "./rollup/rollup-tool";
 import path from "path";
-// 配置环境变量
-// dotenv.config({ path: ".env.development" });
-
 const ENV_CONFIG = getEnvConfig();
 export default {
   //打包入口文件
@@ -74,7 +69,6 @@ export default {
         "@babel/plugin-proposal-private-methods",
       ],
     }),
-    sourceMaps(),
     terser({
       maxWorkers: os.cpus.length || 4,
     }),

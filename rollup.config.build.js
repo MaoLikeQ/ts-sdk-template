@@ -9,8 +9,6 @@ import { dts } from "rollup-plugin-dts";
 import commonjs from "@rollup/plugin-commonjs";
 // 将json文件转为js对象
 import json from "@rollup/plugin-json";
-// 生成源映射文件，方便调试
-import sourceMaps from "rollup-plugin-sourcemaps";
 // 解析node模块插件
 import resolve from "@rollup/plugin-node-resolve";
 // 压缩代码
@@ -25,7 +23,7 @@ import copy from "rollup-plugin-copy";
 import alias from "@rollup/plugin-alias";
 import pkg from "./package.json" assert { type: "json" };
 import path from "path";
-import { getEnvConfig } from "./build/rollup-tool";
+import { getEnvConfig } from "./rollup/rollup-tool";
 
 export default [
   {
@@ -115,7 +113,6 @@ export default [
           "@babel/plugin-proposal-private-methods",
         ],
       }),
-      sourceMaps(),
       terser({
         maxWorkers: os.cpus.length || 4,
         compress: {
