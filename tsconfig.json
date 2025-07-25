@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
-    "target": "es2016", // 目标语言的版本
+    "jsx": "react-jsx",
+    "target": "ESNext", // 目标语言的版本
     "module": "ESNext", // 生成代码的模板标准
-    "moduleResolution": "Node",
+    "moduleResolution": "node",
     "allowJs": true, // 允许编译器编译JS，JSX文件
     "checkJs": true, // 允许在JS文件中报错，通常与allowJS一起使用
     "esModuleInterop": true, // 允许export=导出，由import from 导入
@@ -31,6 +32,6 @@
     }
   },
   /* 根选项 */
-  "include": ["src/**/*"], // 指定被编译文件所在的目录
+  "include": ["src/**/*", "vite.config.ts"], // 指定被编译文件所在的目录
   "exclude": ["node_modules/**", "dist"] // 指定不需要被编译的目录
 }
