@@ -22,25 +22,30 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/plugin-proposal-decorators": "^7.25.9",
+    "@babel/plugin-transform-class-properties": "^7.25.2",
+    "@babel/plugin-transform-private-methods": "^7.25.2",
     "@babel/preset-env": "^7.25.4",
     "@types/node": "^22.5.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react-swc": "^3.11.0",
     "prettier": "^3.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tslib": "^2.7.0",
     "typescript": "^5.5.4",
     "vite": "^7.0.6",
-    "vite-plugin-dts": "^4.5.4",
-    "@babel/plugin-transform-class-properties": "^7.25.2",
-    "@babel/plugin-transform-private-methods": "^7.25.2"
+    "vite-plugin-dts": "^4.5.4"
   },
   "peerDependencies": {
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.2.0"
   }
 }
