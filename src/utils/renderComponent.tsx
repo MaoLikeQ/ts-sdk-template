@@ -6,6 +6,11 @@ interface ComponentProps {
   [key: string]: any;
 }
 
+/**
+ * 渲染组件
+ * @param Component 组件
+ * @returns 卸载函数
+ */
 export const renderComponent = <P extends ComponentProps>(
   Component: React.ComponentType<P>
 ) => {

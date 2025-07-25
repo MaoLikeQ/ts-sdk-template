@@ -14,7 +14,7 @@ export default defineConfig({
     lib: {
       entry: path.resolve(__dirname, "src/index.ts"),
       name: "TsSdkDemo",
-      fileName: (format) => `/lib/index.${format}.js`,
+      fileName: (format) => `lib/index.${format}.js`,
       formats: ["es", "umd", "cjs"],
     },
     rollupOptions: {
@@ -29,5 +29,8 @@ export default defineConfig({
   },
   server: {
     open: "/index.html",
+    fs: {
+      allow: ["./", "./dist"]
+    }
   },
 });
