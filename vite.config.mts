@@ -6,23 +6,27 @@ import path from "path";
 
 export default defineConfig({
   define: {
-    'process.env.NODE_ENV': JSON.stringify('production'),
+    // 'process.env.NODE_ENV': JSON.stringify('production'),
   },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
     },
   },
+  optimizeDeps: {
+    include: ['react', 'react-dom', '@mui/material', '@mui/icons-material'],
+    force: true
+  },
   plugins: [
     react(),
     dts({ insertTypesEntry: true }),
-    visualizer({ open: true }), // 添加 visualizer 插件，并设置 open: true 自动打开报告
+    // visualizer({ open: true }), // 添加 visualizer 插件，并设置 open: true 自动打开报告
   ],
   build: {
     reportCompressedSize: false, // 不再报告 gzip 压缩大小
     cssCodeSplit: false,
     lib: {
-      entry: path.resolve(__dirname, "src/index.ts"),
+      entry: path.resolve(__dirname, "src/main.tsx"),
       name: "TsSdkDemo",
       fileName: (format) => `lib/index.${format}.js`,
       formats: ["es", "umd", "cjs"],
@@ -39,9 +43,9 @@ export default defineConfig({
     },
   },
   server: {
-    open: "/index.html",
+    // open: "/index.html",
     fs: {
-      allow: ["./", "./dist"]
-    }
+      allow: ["./", "./dist"],
+    },
   },
 });
