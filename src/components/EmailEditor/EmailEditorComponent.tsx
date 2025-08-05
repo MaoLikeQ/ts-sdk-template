@@ -1,12 +1,5 @@
 import React, { useState, useCallback, useEffect } from "react";
-import {
-  Box,
-  Paper,
-  Divider,
-  useTheme,
-  ThemeProvider,
-  createTheme,
-} from "@/common/mui";
+import { Box, Paper, Divider, useTheme, ThemeProvider, createTheme } from "@/common/mui";
 import { EmailEditorConfig, EmailTemplate } from "../../types/email-editor";
 import { EditorArea } from "./EditorArea";
 import { ControlPanel } from "./ControlPanel";
@@ -38,10 +31,10 @@ export const EmailEditorComponent: React.FC<EmailEditorComponentProps> = ({
   const editorTheme = createTheme({
     palette: {
       primary: {
-        main: config.theme?.primaryColor || "#1976d2",
+        main: config.theme?.primaryColor || "#49ab4d",
       },
       secondary: {
-        main: config.theme?.secondaryColor || "#dc004e",
+        main: config.theme?.secondaryColor || "#66bb6a",
       },
     },
   });
@@ -93,12 +86,11 @@ export const EmailEditorComponent: React.FC<EmailEditorComponentProps> = ({
   }, [initialTemplate]);
 
   const containerStyle = {
-    width: config.theme?.width || "100%",
-    height: config.theme?.height || "600px",
+    width: "100%",
+    height: "100%",
     display: "flex",
-    border: "1px solid #e0e0e0",
     borderRadius: "8px",
-    overflow: "hidden",
+    overflow: "auto",
     backgroundColor: "#f5f5f5",
   };
 
@@ -113,6 +105,8 @@ export const EmailEditorComponent: React.FC<EmailEditorComponentProps> = ({
             flexDirection: "column",
             backgroundColor: "white",
             borderRight: "1px solid #e0e0e0",
+            overflow: "hidden",
+            minWidth: 0, // 防止 flex 子元素溢出
           }}>
           <EditorArea
             template={currentTemplate}
@@ -124,10 +118,12 @@ export const EmailEditorComponent: React.FC<EmailEditorComponentProps> = ({
         {/* 右侧操作区域 */}
         <Box
           sx={{
-            width: "320px",
+            width: "420px",
             display: "flex",
             flexDirection: "column",
             backgroundColor: "white",
+            overflow: "auto",
+            minWidth: 420, // 确保最小宽度
           }}>
           <ControlPanel
             template={currentTemplate}

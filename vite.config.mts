@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import dts from "vite-plugin-dts";
-import { visualizer } from "rollup-plugin-visualizer"; // 导入 visualizer
+// import { visualizer } from "rollup-plugin-visualizer"; // 导入 visualizer (暂未使用)
 import path from "path";
 
 export default defineConfig({
