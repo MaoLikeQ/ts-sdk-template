@@ -16,13 +16,15 @@ export default defineConfig({
   plugins: [
     react(),
     dts({ insertTypesEntry: true }),
-    visualizer({ open: true }), // 添加 visualizer 插件，并设置 open: true 自动打开报告
+    visualizer({ 
+      filename: "stats.html",
+    }), 
   ],
   build: {
     reportCompressedSize: false, // 不再报告 gzip 压缩大小
     cssCodeSplit: false,
     lib: {
-      entry: path.resolve(__dirname, "src/index.ts"),
+      entry: path.resolve(__dirname, "src/main.tsx"),
       name: "TsSdkDemo",
       fileName: (format) => `lib/index.${format}.js`,
       formats: ["es", "umd", "cjs"],
@@ -39,7 +41,6 @@ export default defineConfig({
     },
   },
   server: {
-    open: "/index.html",
     fs: {
       allow: ["./", "./dist"]
     }

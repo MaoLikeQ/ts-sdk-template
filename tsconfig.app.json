@@ -1,0 +1,86 @@
+{
+  // 主要处理: React组件、业务逻辑、UI相关代码
+  "compilerOptions": {
+    // 增量编译缓存文件，提升构建性能
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    // 目标语言的版本 - 浏览器环境，使用ES2022保证兼容性
+    "target": "ES2022",
+    // 生成代码的模板标准
+    "module": "ESNext",
+    // 运行时库支持 - 浏览器环境，包含DOM和迭代器
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // 使用标准的类字段定义方式
+    "useDefineForClassFields": true,
+    // 模块解析策略 - bundler模式，适配现代打包工具
+    "moduleResolution": "bundler",
+    // 跳过库文件的类型检查，提升编译速度
+    "skipLibCheck": true,
+    // 允许导入.ts/.tsx扩展名的文件
+    "allowImportingTsExtensions": true,
+    // 保持import/export语法的精确性，便于tree-shaking (禁用以允许普通接口导入)
+    // "verbatimModuleSyntax": true,
+    // 强制模块检测，确保每个文件都被视为模块
+    "moduleDetection": "force",
+    // 不生成输出文件，交给Vite处理
+    "noEmit": true,
+    /* React JSX 配置 */
+    // 使用新的JSX转换（React 17+）
+    "jsx": "react-jsx",
+    /* 严格类型检查配置 */
+    // 启动所有严格检查的总开关，默认：false，启动后将开启所有的严格检查选项
+    "strict": true,
+    // 检查未使用的局部变量
+    "noUnusedLocals": true,
+    // 检查未使用的参数
+    "noUnusedParameters": true,
+    // 仅允许可擦除的语法（type-only imports等）
+    "erasableSyntaxOnly": true,
+    // 检查switch语句的fallthrough
+    "noFallthroughCasesInSwitch": true,
+    // 检查具有副作用的未检查导入
+    "noUncheckedSideEffectImports": true,
+    /* 兼容性配置 */
+    // 允许编译器编译JS，JSX文件
+    "allowJs": true,
+    // 允许在JS文件中报错，通常与allowJS一起使用
+    "checkJs": true,
+    // 允许export=导出，由import from 导入
+    "esModuleInterop": true,
+    // 区分文件系统大小写规则
+    "forceConsistentCasingInFileNames": true,
+    // 在代码中注入'use strict'
+    "alwaysStrict": true,
+    // 允许从没有设置默认导出的模块中默认导入
+    "allowSyntheticDefaultImports": true,
+    // 允许使用import加载json文件
+    "resolveJsonModule": true,
+    /* 输出配置 */
+    // 生成相应的.map文件，便于调试
+    "sourceMap": true,
+    // 生成相应的.d.ts文件
+    "declaration": true,
+    // 生成 .d.ts.map 映射文件
+    "declarationMap": true,
+    // 只生成.d.ts文件（此项注释掉，因为需要运行时代码）
+    // "emitDeclarationOnly": true,
+    // 使用tslib中的helper函数
+    "importHelpers": true,
+    /* 装饰器支持配置 */
+    // 启用装饰器实验性支持
+    "experimentalDecorators": true,
+    // 启用装饰器元数据
+    "emitDecoratorMetadata": true,
+    // 模块解析的基础目录
+    "baseUrl": ".",
+    // 路径别名映射，方便导入
+    "paths": {
+      "@/*": ["src/*"],
+      "@root/*": ["./*"]
+    }
+  },
+
+  // 指定被编译文件所在的目录 - 只包含src目录
+  "include": ["src/**/*"],
+  // 指定不需要被编译的目录
+  "exclude": ["node_modules/**", "dist"]
+}

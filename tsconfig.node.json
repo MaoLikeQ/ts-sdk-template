@@ -1,0 +1,74 @@
+{
+  // Node.js环境配置 - 专门用于构建工具和服务端代码
+  // 主要处理: vite.config.ts 等构建配置文件
+  "compilerOptions": {
+    // 增量编译缓存文件，提升构建性能
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+
+    // 目标语言版本 - Node.js 环境可以使用最新的ES特性
+    "target": "ESNext",
+
+    // 生成代码的模板标准 - 使用最新的ES模块
+    "module": "ESNext",
+
+    // 运行时库支持 - Node.js环境专用，不包含DOM
+    "lib": ["ESNext"],
+
+    // 模块解析策略 - bundler模式，适配现代打包工具
+    "moduleResolution": "bundler",
+
+    // 跳过库文件的类型检查，提升编译速度
+    "skipLibCheck": true,
+
+    /* 现代打包工具模式配置 */
+    // 允许导入.ts扩展名的文件
+    "allowImportingTsExtensions": true,
+
+    // 保持import/export语法的精确性，便于tree-shaking (禁用以允许普通接口导入)
+    // "verbatimModuleSyntax": true,
+
+    // 强制模块检测，确保每个文件都被视为模块
+    "moduleDetection": "force",
+
+    // 不生成输出文件，交给构建工具处理
+    "noEmit": true,
+
+    /* 严格类型检查配置 */
+    // 启动所有严格检查的总开关
+    "strict": true,
+
+    // 检查未使用的局部变量
+    "noUnusedLocals": true,
+
+    // 检查未使用的参数
+    "noUnusedParameters": true,
+
+    // 仅允许可擦除的语法（type-only imports等）
+    "erasableSyntaxOnly": true,
+
+    // 检查switch语句的fallthrough
+    "noFallthroughCasesInSwitch": true,
+
+    // 检查具有副作用的未检查导入
+    "noUncheckedSideEffectImports": true,
+
+    /* Node.js相关配置 */
+    // 允许export=导出，由import from 导入
+    "esModuleInterop": true,
+
+    // 区分文件系统大小写规则
+    "forceConsistentCasingInFileNames": true,
+
+    // 允许从没有设置默认导出的模块中默认导入
+    "allowSyntheticDefaultImports": true,
+
+    // 允许使用import加载json文件
+    "resolveJsonModule": true,
+
+    // Node.js类型定义
+    "types": ["node"]
+  },
+
+  // 只包含构建配置文件
+  "include": ["vite.config.mts", "vite.config.ts"]
+}
