@@ -7,8 +7,8 @@ import {
   EmailEditorTheme,
   UploadConfig,
   EmailEditorCallbacks,
-} from '../../types/email-editor';
-import { EmailEditorComponent } from './EmailEditorComponent';
+} from '@/types/email-editor';
+import {  EmailEditorComponent } from '@/components/EmailEditorComponent';
 
 /**
  * 邮件编辑器核心类

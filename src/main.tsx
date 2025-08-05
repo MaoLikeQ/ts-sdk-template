@@ -1,5 +1,4 @@
-import { EmailEditor } from "./components/EmailEditor";
+import { EmailEditor } from "@/core/EmailEditor";
 
 export { EmailEditor };
-export * from "./components/EmailEditor";
 export * from "./types/email-editor";

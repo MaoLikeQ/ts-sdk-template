@@ -1,10 +1,10 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { Box, Paper, Divider, useTheme, ThemeProvider, createTheme } from "@/common/mui";
-import { EmailEditorConfig, EmailTemplate } from "../../types/email-editor";
+import { EmailEditorConfig, EmailTemplate } from "../types/email-editor";
 import { EditorArea } from "./EditorArea";
 import { ControlPanel } from "./ControlPanel";
 
-interface EmailEditorComponentProps {
+interface EmailEditorProps {
   config: EmailEditorConfig;
   initialTemplate: EmailTemplate;
   onTemplateChange: (template: EmailTemplate) => void;
@@ -16,7 +16,7 @@ interface EmailEditorComponentProps {
 /**
  * 邮件编辑器主组件
  */
-export const EmailEditorComponent: React.FC<EmailEditorComponentProps> = ({
+export const EmailEditorComponent: React.FC<EmailEditorProps> = ({
   config,
   initialTemplate,
   onTemplateChange,
