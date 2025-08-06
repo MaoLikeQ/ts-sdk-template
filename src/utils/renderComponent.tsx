@@ -1,7 +1,7 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import { ThemeProvider } from '@mui/material/styles';
-import theme from '../theme';
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { ThemeProvider } from "@mui/material/styles";
+import theme from "../theme";
 
 interface ComponentProps {
   onClose?: () => void;
@@ -13,11 +13,9 @@ interface ComponentProps {
  * @param Component 组件
  * @returns 卸载函数
  */
-export const renderComponent = <P extends ComponentProps>(
-  Component: React.ComponentType<P>
-) => {
-  return (props: Omit<P, 'onClose'>) => {
-    const container = document.createElement('div');
+export const renderComponent = <P extends ComponentProps>(Component: React.ComponentType<P>) => {
+  return (props: Omit<P, "onClose">) => {
+    const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
 

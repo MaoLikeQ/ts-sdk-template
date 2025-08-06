@@ -26,7 +26,7 @@ export interface EmailEditorTheme {
   secondaryColor?: string;
   /** 编辑器高度 */
   height?: string | number;
-  /** 编辑器宽度 */ 
+  /** 编辑器宽度 */
   width?: string | number;
   /** 是否显示工具栏 */
   showToolbar?: boolean;

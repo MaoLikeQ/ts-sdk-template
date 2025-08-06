@@ -2,12 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Box } from "@/common/mui";
 import { EditorAreaProps } from "@/types/email-editor";
 
-
-
 /**
  * 左侧编辑区域组件 - 仅显示编辑内容预览
  */
-export const EditorArea: React.FC<EditorAreaProps> = ({ template, onContentChange: _onContentChange, config: _config }) => {
+export const EditorArea: React.FC<EditorAreaProps> = ({
+  template,
+  onContentChange: _onContentChange,
+  config: _config,
+}) => {
   const [htmlContent, setHtmlContent] = useState(template.content);
 
   // 监听模板变化
@@ -29,18 +31,17 @@ export const EditorArea: React.FC<EditorAreaProps> = ({ template, onContentChang
   };
 
   return (
-    <Box 
-      sx={{ 
+    <Box
+      sx={{
         width: "100%",
-        height: "100%", 
+        height: "100%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         ...overlayBackground,
         overflow: "auto",
         p: 3,
-      }}
-    >
+      }}>
       {/* 编辑内容预览区域 - 居中显示 */}
       <Box
         sx={{

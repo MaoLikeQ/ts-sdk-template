@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from "react";
-import { Box, Paper, Divider, useTheme, ThemeProvider, createTheme } from "@/common/mui";
+import { Box, ThemeProvider, createTheme } from "@/common/mui";
 import { EmailEditorConfig, EmailTemplate } from "../types/email-editor";
 import { EditorArea } from "./EditorArea";
 import { ControlPanel } from "./ControlPanel";
@@ -25,7 +25,6 @@ export const EmailEditorComponent: React.FC<EmailEditorProps> = ({
   onError,
 }) => {
   const [currentTemplate, setCurrentTemplate] = useState<EmailTemplate>(initialTemplate);
-  const theme = useTheme();
 
   // 创建自定义主题
   const editorTheme = createTheme({
@@ -97,33 +96,16 @@ export const EmailEditorComponent: React.FC<EmailEditorProps> = ({
   return (
     <ThemeProvider theme={editorTheme}>
       <Box sx={containerStyle}>
-        {/* 左侧编辑区域 */}
+        {/* 左侧操作区域 */}
         <Box
           sx={{
-            flex: 1,
+            width: "380px",
             display: "flex",
             flexDirection: "column",
             backgroundColor: "white",
             borderRight: "1px solid #e0e0e0",
-            overflow: "hidden",
-            minWidth: 0, // 防止 flex 子元素溢出
-          }}>
-          <EditorArea
-            template={currentTemplate}
-            onContentChange={handleContentChange}
-            config={config}
-          />
-        </Box>
-
-        {/* 右侧操作区域 */}
-        <Box
-          sx={{
-            width: "420px",
-            display: "flex",
-            flexDirection: "column",
-            backgroundColor: "white",
             overflow: "auto",
-            minWidth: 420, // 确保最小宽度
+            minWidth: 380, // 确保最小宽度
           }}>
           <ControlPanel
             template={currentTemplate}
@@ -131,6 +113,23 @@ export const EmailEditorComponent: React.FC<EmailEditorProps> = ({
             onSave={handleSave}
             onPreview={handlePreview}
             uploadConfig={config.upload}
+          />
+        </Box>
+
+        {/* 右侧编辑区域 */}
+        <Box
+          sx={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "white",
+            overflow: "hidden",
+            minWidth: 0, // 防止 flex 子元素溢出
+          }}>
+          <EditorArea
+            template={currentTemplate}
+            onContentChange={handleContentChange}
+            config={config}
           />
         </Box>
       </Box>

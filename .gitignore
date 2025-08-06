@@ -6,7 +6,7 @@
 
 # Lock file
 pnpm-lock.yaml
-
+stats.html
 # Environment variables
 .env
 .env.*

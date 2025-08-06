@@ -9,7 +9,7 @@ type Method = "GET" | "POST" | "PUT" | "DELETE";
 export default class Request {
   private static readonly baseURL: string = process.env.SDK_BASE_URL || "";
   private static decoratorCache = new Map<string, Function>();
-  
+
   /**
    * 类型守卫，用于判断一个对象是否是 RequestConfig 类型
    * @param obj - 需要检查的对象
@@ -22,7 +22,7 @@ export default class Request {
     // RequestConfig 的属性键
     const configKeys: (keyof RequestConfig)[] = ["headers", "onProgress", "timeout", "signal"];
     // 检查对象是否至少包含一个 RequestConfig 的键
-    return configKeys.some(key => key in obj);
+    return configKeys.some((key) => key in obj);
   }
 
   private static ajax<T>(method: Method, url: string, options: RequestOptions = {}): Promise<T> {

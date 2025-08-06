@@ -7,6 +7,7 @@
 ## 🎯 项目概述
 
 本SDK提供了一个完整的邮件编辑器解决方案，支持：
+
 - 📝 HTML代码编辑和实时预览
 - 🎨 丰富的邮件模板和元素库
 - 📤 文件上传和图片管理
@@ -16,27 +17,32 @@
 ## ✨ 邮件编辑器功能
 
 ### 🎨 编辑器特性
+
 - **双模式编辑**: 支持HTML代码编辑和可视化预览
 - **实时预览**: 代码更改实时反映在预览区域
 - **撤销重做**: 完整的编辑历史管理
 - **工具栏**: 常用格式化工具（粗体、斜体、下划线等）
 
 ### 📋 模板管理
+
 - **预设模板**: 内置多种邮件模板（通知、营销等）
 - **模板保存**: 支持自定义模板的保存和加载
 - **模板导出**: 一键导出HTML文件
 
 ### 🎭 元素库
+
 - **常用元素**: 标题、段落、按钮、分割线等
 - **快速插入**: 点击即可插入到编辑器中
 - **样式预设**: 预配置的美观样式
 
 ### 📤 文件管理
+
 - **图片上传**: 支持拖拽或点击上传图片
 - **文件类型**: 支持 JPG、PNG、GIF、WebP 格式
 - **大小限制**: 可配置文件大小限制（默认5MB）
 
 ### 🎯 SDK特性
+
 - **构建与打包**: 使用 `vite` 进行高效打包，支持输出 ESM, UMD, CJS 多种格式
 - **路径别名**: 默认配置 `@/` 指向 `src/` 目录，简化模块导入
 - **类型声明**: 自动生成并打包 `.d.ts` 类型声明文件，提供完整的 TypeScript 支持
@@ -45,6 +51,7 @@
 ## 📦 安装使用
 
 ### NPM 安装
+
 ```bash
 npm install ts-sdk-demo
 # 或
@@ -52,6 +59,7 @@ pnpm add ts-sdk-demo
 ```
 
 ### CDN 引入
+
 ```html
 <script src="https://unpkg.com/ts-sdk-demo@latest/dist/lib/index.umd.js"></script>
 ```
@@ -61,26 +69,26 @@ pnpm add ts-sdk-demo
 ### 基础用法
 
 ```typescript
-import { EmailEditor } from 'ts-sdk-demo';
+import { EmailEditor } from "ts-sdk-demo";
 
 // 创建编辑器实例
 const editor = new EmailEditor({
-  container: '#email-editor-container', // DOM容器
-  baseURL: 'https://api.example.com',   // 文件上传地址
+  container: "#email-editor-container", // DOM容器
+  baseURL: "https://api.example.com", // 文件上传地址
   theme: {
-    primaryColor: '#1976d2',
-    height: '600px',
+    primaryColor: "#1976d2",
+    height: "600px",
     showToolbar: true,
   },
   callbacks: {
     onSave: (template) => {
-      console.log('保存模板:', template);
+      console.log("保存模板:", template);
     },
     onPreview: (template) => {
-      console.log('预览模板:', template);
+      console.log("预览模板:", template);
     },
     onContentChange: (content, template) => {
-      console.log('内容变化:', content);
+      console.log("内容变化:", content);
     },
   },
 });
@@ -90,81 +98,83 @@ const editor = new EmailEditor({
 
 ```typescript
 const advancedConfig = {
-  container: '#editor',
-  baseURL: 'https://api.example.com/upload',
-  
+  container: "#editor",
+  baseURL: "https://api.example.com/upload",
+
   // 主题配置
   theme: {
-    primaryColor: '#1976d2',      // 主色调
-    secondaryColor: '#dc004e',    // 副色调
-    height: '700px',              // 编辑器高度
-    width: '100%',                // 编辑器宽度
-    showToolbar: true,            // 显示工具栏
+    primaryColor: "#1976d2", // 主色调
+    secondaryColor: "#dc004e", // 副色调
+    height: "700px", // 编辑器高度
+    width: "100%", // 编辑器宽度
+    showToolbar: true, // 显示工具栏
   },
-  
+
   // 上传配置
   upload: {
-    url: '/api/upload',           // 上传接口
-    maxSize: 10 * 1024 * 1024,    // 最大10MB
-    allowedTypes: [               // 允许的文件类型
-      'image/jpeg',
-      'image/png',
-      'image/gif',
-      'image/webp'
+    url: "/api/upload", // 上传接口
+    maxSize: 10 * 1024 * 1024, // 最大10MB
+    allowedTypes: [
+      // 允许的文件类型
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
     ],
-    headers: {                    // 请求头
-      'Authorization': 'Bearer your-token'
-    }
+    headers: {
+      // 请求头
+      Authorization: "Bearer your-token",
+    },
   },
-  
+
   // 默认模板
   defaultTemplate: {
-    name: '我的模板',
-    content: '<h1>欢迎使用邮件编辑器</h1>'
+    name: "我的模板",
+    content: "<h1>欢迎使用邮件编辑器</h1>",
   },
-  
+
   // 回调函数
   callbacks: {
     onContentChange: (content, template) => {
       // 内容变化时触发
-      localStorage.setItem('draft', content);
+      localStorage.setItem("draft", content);
     },
-    
+
     onSave: async (template) => {
       // 保存模板时触发
-      const response = await fetch('/api/templates', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(template)
+      const response = await fetch("/api/templates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(template),
       });
       return response.json();
     },
-    
+
     onPreview: (template) => {
       // 预览模板时触发
       window.open(`/preview?content=${encodeURIComponent(template.content)}`);
     },
-    
+
     onUpload: async (file) => {
       // 自定义文件上传
       const formData = new FormData();
-      formData.append('file', file);
-      
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData
+      formData.append("file", file);
+
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
       });
-      
+
       const result = await response.json();
       return result.url; // 返回文件URL
     },
-    
+
     onError: (error) => {
       // 错误处理
-      console.error('编辑器错误:', error);
+      console.error("编辑器错误:", error);
       alert(`发生错误: ${error.message}`);
-    }
-  }
+    },
+  },
 };
 
 const editor = new EmailEditor(advancedConfig);
@@ -178,15 +188,15 @@ const template = editor.getTemplate();
 
 // 设置模板
 editor.setTemplate({
-  name: '新模板',
-  content: '<h1>新内容</h1>'
+  name: "新模板",
+  content: "<h1>新内容</h1>",
 });
 
 // 获取HTML内容
 const html = editor.getHTML();
 
 // 设置HTML内容
-editor.setHTML('<p>新的HTML内容</p>');
+editor.setHTML("<p>新的HTML内容</p>");
 
 // 保存模板
 await editor.save();
@@ -283,8 +293,9 @@ pnpm run dev
 本邮件编辑器SDK为开发者提供了一个完整的邮件模板编辑解决方案。基于现代化的技术栈，提供丰富的功能和灵活的配置选项，可以轻松集成到任何Web应用中。
 
 **主要优势：**
+
 - 🚀 开箱即用，配置简单
-- 🎨 界面美观，交互友好  
+- 🎨 界面美观，交互友好
 - 🔧 功能完整，扩展性强
 - 📱 响应式设计，兼容各种设备
 - 💻 TypeScript支持，类型安全

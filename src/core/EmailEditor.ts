@@ -1,5 +1,5 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
+import React from "react";
+import { createRoot } from "react-dom/client";
 import {
   EmailEditorConfig,
   EmailTemplate,
@@ -7,8 +7,8 @@ import {
   EmailEditorTheme,
   UploadConfig,
   EmailEditorCallbacks,
-} from '@/types/email-editor';
-import {  EmailEditorComponent } from '@/components/EmailEditorComponent';
+} from "@/types/email-editor";
+import { EmailEditorComponent } from "@/components/EmailEditorComponent";
 
 /**
  * 邮件编辑器核心类
@@ -25,7 +25,7 @@ export class EmailEditor implements IEmailEditor {
     this.container = this.resolveContainer(config.container);
     this.currentTemplate = config.defaultTemplate || this.getDefaultTemplate();
     this.callbacks = config.callbacks || {};
-    
+
     this.init();
   }
 
@@ -35,15 +35,15 @@ export class EmailEditor implements IEmailEditor {
   private mergeConfig(config: EmailEditorConfig): EmailEditorConfig {
     const defaultConfig: Partial<EmailEditorConfig> = {
       theme: {
-        primaryColor: '#1976d2',
-        secondaryColor: '#dc004e',
-        height: '600px',
-        width: '100%',
+        primaryColor: "#1976d2",
+        secondaryColor: "#dc004e",
+        height: "600px",
+        width: "100%",
         showToolbar: true,
       },
       upload: {
         maxSize: 5 * 1024 * 1024, // 5MB
-        allowedTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
+        allowedTypes: ["image/jpeg", "image/png", "image/gif", "image/webp"],
       },
     };
 
@@ -59,7 +59,7 @@ export class EmailEditor implements IEmailEditor {
    * 解析容器元素
    */
   private resolveContainer(container: string | HTMLElement): HTMLElement {
-    if (typeof container === 'string') {
+    if (typeof container === "string") {
       const element = document.querySelector(container) as HTMLElement;
       if (!element) {
         throw new Error(`Container element not found: ${container}`);
@@ -74,8 +74,8 @@ export class EmailEditor implements IEmailEditor {
    */
   private getDefaultTemplate(): EmailTemplate {
     return {
-      id: 'default',
-      name: '默认模板',
+      id: "default",
+      name: "默认模板",
       content: `
         <html>
           <body>
@@ -104,9 +104,9 @@ export class EmailEditor implements IEmailEditor {
   private init(): void {
     try {
       // 创建React根节点
-      if (typeof window !== 'undefined' && this.container) {
+      if (typeof window !== "undefined" && this.container) {
         this.root = createRoot(this.container);
-        
+
         // 渲染编辑器组件
         const editorElement = React.createElement(EmailEditorComponent, {
           config: this.config,
@@ -159,7 +159,7 @@ export class EmailEditor implements IEmailEditor {
    * 处理错误
    */
   private handleError(error: Error): void {
-    console.error('EmailEditor Error:', error);
+    console.error("EmailEditor Error:", error);
     if (this.callbacks.onError) {
       this.callbacks.onError(error);
     }
@@ -230,7 +230,7 @@ export class EmailEditor implements IEmailEditor {
       this.root = null;
     }
     if (this.container) {
-      this.container.innerHTML = '';
+      this.container.innerHTML = "";
     }
   }
 

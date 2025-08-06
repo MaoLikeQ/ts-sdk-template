@@ -14,8 +14,8 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ['react', 'react-dom', '@mui/material', '@mui/icons-material'],
-    force: true
+    include: ["react", "react-dom", "@mui/material", "@mui/icons-material"],
+    force: true,
   },
   plugins: [
     react(),

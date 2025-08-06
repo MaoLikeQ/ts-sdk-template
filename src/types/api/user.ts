@@ -14,4 +14,4 @@ interface UserPasswordLoginParams {
 }
 
 /** 用户登录参数 */
-export type UserLoginParams = UserPhoneLoginParams | UserPasswordLoginParams
+export type UserLoginParams = UserPhoneLoginParams | UserPasswordLoginParams;
