@@ -85,84 +85,87 @@ export const blockComponents: EmailComponent[] = [
 
   // 🏗️ 布局模板
   {
-    name: "双列布局",
+    name: "空行",
+    icon: "📏",
+    category: "layout",
+    reactEmailComponent: "Row",
+    component: (
+      <Row style={{ margin: "20px 0", minHeight: "60px", border: "2px dashed #dee2e6", borderRadius: "4px" }}>
+        <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center", padding: "20px" }}>
+          拖拽组件到此行或添加列
+        </Text>
+      </Row>
+    ),
+  },
+  {
+    name: "双列布局 (50% | 50%)",
     icon: "⚖️",
     category: "layout",
     reactEmailComponent: "Row + Column",
     component: (
       <Row style={{ margin: "20px 0" }}>
-        <Column
-          style={{ padding: "20px", backgroundColor: "#ffffff", border: "1px solid #e9ecef", borderRadius: "8px" }}>
-          <Heading
-            as="h3"
-            style={{ margin: "0 0 12px 0", color: "#343a40", fontSize: "18px" }}>
-            左侧内容
-          </Heading>
-          <Text style={{ margin: "0", color: "#495057", lineHeight: "1.5" }}>左侧列的内容区域</Text>
+        <Column style={{ width: "50%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>50% 列</Text>
         </Column>
-        <Column
-          style={{ padding: "20px", backgroundColor: "#ffffff", border: "1px solid #e9ecef", borderRadius: "8px" }}>
-          <Heading
-            as="h3"
-            style={{ margin: "0 0 12px 0", color: "#343a40", fontSize: "18px" }}>
-            右侧内容
-          </Heading>
-          <Text style={{ margin: "0", color: "#495057", lineHeight: "1.5" }}>右侧列的内容区域</Text>
+        <Column style={{ width: "50%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>50% 列</Text>
         </Column>
       </Row>
     ),
   },
   {
-    name: "三列布局",
+    name: "双列布局 (67% | 33%)",
+    icon: "📊",
+    category: "layout",
+    reactEmailComponent: "Row + Column",
+    component: (
+      <Row style={{ margin: "20px 0" }}>
+        <Column style={{ width: "67%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>67% 列</Text>
+        </Column>
+        <Column style={{ width: "33%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>33% 列</Text>
+        </Column>
+      </Row>
+    ),
+  },
+  {
+    name: "三列布局 (33% × 3)",
     icon: "☰",
     category: "layout",
     reactEmailComponent: "Row + Column",
     component: (
       <Row style={{ margin: "20px 0" }}>
-        <Column
-          style={{
-            padding: "16px",
-            backgroundColor: "#f8f9fa",
-            border: "1px solid #e9ecef",
-            borderRadius: "6px",
-            textAlign: "center",
-          }}>
-          <Heading
-            as="h4"
-            style={{ margin: "0 0 8px 0", color: "#343a40", fontSize: "16px" }}>
-            特性 1
-          </Heading>
-          <Text style={{ margin: "0", color: "#6c757d", fontSize: "14px" }}>特性描述</Text>
+        <Column style={{ width: "33.33%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>33% 列</Text>
         </Column>
-        <Column
-          style={{
-            padding: "16px",
-            backgroundColor: "#f8f9fa",
-            border: "1px solid #e9ecef",
-            borderRadius: "6px",
-            textAlign: "center",
-          }}>
-          <Heading
-            as="h4"
-            style={{ margin: "0 0 8px 0", color: "#343a40", fontSize: "16px" }}>
-            特性 2
-          </Heading>
-          <Text style={{ margin: "0", color: "#6c757d", fontSize: "14px" }}>特性描述</Text>
+        <Column style={{ width: "33.33%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>33% 列</Text>
         </Column>
-        <Column
-          style={{
-            padding: "16px",
-            backgroundColor: "#f8f9fa",
-            border: "1px solid #e9ecef",
-            borderRadius: "6px",
-            textAlign: "center",
-          }}>
-          <Heading
-            as="h4"
-            style={{ margin: "0 0 8px 0", color: "#343a40", fontSize: "16px" }}>
-            特性 3
-          </Heading>
-          <Text style={{ margin: "0", color: "#6c757d", fontSize: "14px" }}>特性描述</Text>
+        <Column style={{ width: "33.33%", padding: "10px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.875rem", textAlign: "center" }}>33% 列</Text>
+        </Column>
+      </Row>
+    ),
+  },
+  {
+    name: "四列布局 (25% × 4)",
+    icon: "🏛️",
+    category: "layout",
+    reactEmailComponent: "Row + Column",
+    component: (
+      <Row style={{ margin: "20px 0" }}>
+        <Column style={{ width: "25%", padding: "8px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.75rem", textAlign: "center" }}>25%</Text>
+        </Column>
+        <Column style={{ width: "25%", padding: "8px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.75rem", textAlign: "center" }}>25%</Text>
+        </Column>
+        <Column style={{ width: "25%", padding: "8px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.75rem", textAlign: "center" }}>25%</Text>
+        </Column>
+        <Column style={{ width: "25%", padding: "8px", backgroundColor: "#f8f9fa", border: "1px dashed #007bff" }}>
+          <Text style={{ margin: "0", color: "#6c757d", fontSize: "0.75rem", textAlign: "center" }}>25%</Text>
         </Column>
       </Row>
     ),

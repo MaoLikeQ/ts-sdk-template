@@ -30,6 +30,14 @@ export {
   Fade,
   Link,
   Grid,
+  Menu,
+  MenuItem,
+  Snackbar,
+  FormControl,
+  InputLabel,
+  Select,
+  Switch,
+  FormControlLabel,
 } from "@mui/material";
 
 // @mui/icons-material
@@ -77,4 +85,5 @@ export {
   VideoLibrary as VideoLibraryIcon,
   Group as GroupIcon,
   Grid3x3 as GridIcon,
+  Html as HtmlIcon,
 } from "@mui/icons-material";

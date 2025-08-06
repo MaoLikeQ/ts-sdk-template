@@ -6,11 +6,22 @@ import { contentComponents } from "./contentComponents";
 import { blockComponents } from "./blockComponents";
 import { popupComponents } from "./popupComponents";
 import { EmailComponent } from "./types";
+import { DraggableComponent } from "@/components/DragDrop/DraggableComponent";
+import { ExportImportToolbar } from "@/components/VisualEditor/ExportImportToolbar";
 
 /**
  * 右侧操作区域组件
  */
-export const ControlPanel: React.FC<ControlPanelProps> = ({ template, onTemplateChange }) => {
+export const ControlPanel: React.FC<ControlPanelProps> = ({
+  template,
+  onTemplateChange,
+  onSave,
+  onPreview,
+  uploadConfig,
+  onExportHTML,
+  onExportJSON,
+  onImportJSON,
+}) => {
   const [activeTab, setActiveTab] = useState(0); // 0: 内容, 1: 区块, 2: Popup
 
   // 插入React Email组件
@@ -113,93 +124,98 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({ template, onTemplate
         }}>
         <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1.5 }}>
           {getCurrentComponents().map((component, index) => (
-            <Tooltip
-              key={index}
-              title={`插入${component.name}组件`}
-              placement="top">
-              <Card
-                sx={{
-                  cursor: "pointer",
-                  height: 90,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  position: "relative",
-                  border: 1,
-                  borderColor: "divider",
-                  borderRadius: 2,
-                  backgroundColor: "background.paper",
-                  transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                  "&:hover": {
-                    borderColor: "primary.main",
-                    transform: "translateY(-2px)",
-                    boxShadow: 4,
-                    "& .component-icon": {
-                      transform: "scale(1.1)",
-                    },
-                  },
-                  "&:active": {
-                    transform: "translateY(0px)",
-                    boxShadow: 2,
-                  },
-                }}
-                onClick={() => insertElement(component.component)}>
-                {/* 特色标识 */}
-                {(component.name === "标题" ||
-                  component.name === "文本段落" ||
-                  component.name === "按钮" ||
-                  component.name === "图片" ||
-                  component.name === "促销卡片") && (
-                  <Chip
-                    label="热门"
-                    size="small"
-                    color="success"
-                    sx={{
-                      position: "absolute",
-                      top: 4,
-                      right: 4,
-                      height: 16,
-                      fontSize: "8px",
-                      "& .MuiChip-label": { px: 0.5 },
-                    }}
-                  />
-                )}
-
-                <CardContent
+            <DraggableComponent
+              key={`${component.name}-${index}`}
+              component={component}
+              index={index}>
+              <Tooltip
+                title={`拖拽或点击插入${component.name}组件`}
+                placement="top">
+                <Card
                   sx={{
-                    p: 1.5,
-                    textAlign: "center",
-                    "&:last-child": { pb: 1.5 },
+                    cursor: "grab",
+                    height: 90,
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
-                    gap: 0.5,
-                  }}>
-                  <Box
-                    className="component-icon"
+                    justifyContent: "center",
+                    position: "relative",
+                    border: 1,
+                    borderColor: "divider",
+                    borderRadius: 2,
+                    backgroundColor: "background.paper",
+                    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                    "&:hover": {
+                      borderColor: "primary.main",
+                      transform: "translateY(-2px)",
+                      boxShadow: 4,
+                      "& .component-icon": {
+                        transform: "scale(1.1)",
+                      },
+                    },
+                    "&:active": {
+                      transform: "translateY(0px)",
+                      boxShadow: 2,
+                      cursor: "grabbing",
+                    },
+                  }}
+                  onClick={() => insertElement(component.component)}>
+                  {/* 特色标识 */}
+                  {(component.name === "标题" ||
+                    component.name === "文本段落" ||
+                    component.name === "按钮" ||
+                    component.name === "图片" ||
+                    component.name === "促销卡片") && (
+                    <Chip
+                      label="热门"
+                      size="small"
+                      color="success"
+                      sx={{
+                        position: "absolute",
+                        top: 4,
+                        right: 4,
+                        height: 16,
+                        fontSize: "8px",
+                        "& .MuiChip-label": { px: 0.5 },
+                      }}
+                    />
+                  )}
+
+                  <CardContent
                     sx={{
-                      fontSize: component.icon.length > 2 ? "18px" : "24px",
-                      fontWeight: component.icon === "H" || component.icon === "T" ? 600 : 400,
-                      transition: "transform 0.2s ease",
-                      color: "text.secondary",
-                    }}>
-                    {component.icon}
-                  </Box>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      fontSize: "11px",
-                      fontWeight: 500,
-                      color: "text.primary",
-                      lineHeight: 1.2,
+                      p: 1.5,
                       textAlign: "center",
+                      "&:last-child": { pb: 1.5 },
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 0.5,
                     }}>
-                    {component.name}
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Tooltip>
+                    <Box
+                      className="component-icon"
+                      sx={{
+                        fontSize: component.icon.length > 2 ? "18px" : "24px",
+                        fontWeight: component.icon === "H" || component.icon === "T" ? 600 : 400,
+                        transition: "transform 0.2s ease",
+                        color: "text.secondary",
+                      }}>
+                      {component.icon}
+                    </Box>
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontSize: "11px",
+                        fontWeight: 500,
+                        color: "text.primary",
+                        lineHeight: 1.2,
+                        textAlign: "center",
+                      }}>
+                      {component.name}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Tooltip>
+            </DraggableComponent>
           ))}
         </Box>
 
@@ -224,6 +240,29 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({ template, onTemplate
           </Box>
         )}
       </Box>
+
+      {/* 导出导入工具栏 */}
+      {(onExportHTML || onExportJSON || onImportJSON) && (
+        <>
+          <Divider />
+          <Box
+            sx={{
+              p: 1.5,
+              backgroundColor: "background.paper",
+              borderTop: 1,
+              borderColor: "divider",
+              display: "flex",
+              justifyContent: "center",
+            }}>
+            <ExportImportToolbar
+              onExportHTML={onExportHTML || (() => Promise.resolve(""))}
+              onExportJSON={onExportJSON || (() => Promise.resolve(""))}
+              onImportJSON={onImportJSON || (() => {})}
+              onPreview={onPreview || (() => {})}
+            />
+          </Box>
+        </>
+      )}
 
       {/* 底部信息栏 */}
       <Divider />

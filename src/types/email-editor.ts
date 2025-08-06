@@ -1,3 +1,6 @@
+import { ComponentInstance } from "./drag-drop";
+import { EmailComponent } from "@/components/ControlPanel/types";
+
 /**
  * 邮件编辑器配置接口
  */
@@ -130,6 +133,12 @@ export interface ControlPanelProps {
   onPreview: () => void;
   /** 上传配置 */
   uploadConfig?: UploadConfig;
+  /** 导出HTML回调 */
+  onExportHTML?: () => Promise<string>;
+  /** 导出JSON回调 */
+  onExportJSON?: () => Promise<string>;
+  /** 导入JSON回调 */
+  onImportJSON?: (data: string | object) => void;
 }
 
 /**
@@ -142,4 +151,40 @@ export interface EditorAreaProps {
   onContentChange: (content: string) => void;
   /** 编辑器配置 */
   config: EmailEditorConfig;
+}
+
+/**
+ * 拖拽编辑器配置
+ */
+export interface DragDropEditorConfig extends EmailEditorConfig {
+  /** 是否启用拖拽功能 */
+  enableDragDrop?: boolean;
+  /** 是否显示组件边框 */
+  showComponentBorders?: boolean;
+  /** 是否显示拖放提示 */
+  showDropHints?: boolean;
+}
+
+/**
+ * 可视化编辑器区域属性
+ */
+export interface VisualEditorAreaProps {
+  /** 当前模板 */
+  template: EmailTemplate;
+  /** 组件实例列表 */
+  components: ComponentInstance[];
+  /** 选中的组件ID */
+  selectedComponentId?: string;
+  /** 组件变化回调 */
+  onComponentsChange: (components: ComponentInstance[]) => void;
+  /** 组件选中回调 */
+  onComponentSelect: (componentId?: string) => void;
+  /** 组件添加回调 */
+  onComponentAdd: (component: EmailComponent, targetId?: string, index?: number) => void;
+  /** 组件更新回调 */
+  onComponentUpdate: (componentId: string, props: Record<string, any>) => void;
+  /** 组件删除回调 */
+  onComponentDelete: (componentId: string) => void;
+  /** 编辑器配置 */
+  config: DragDropEditorConfig;
 }
