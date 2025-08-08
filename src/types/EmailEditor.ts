@@ -1,4 +1,4 @@
-import { ComponentInstance } from "./drag-drop";
+import { ComponentInstance } from "./DragDrop";
 import { EmailComponent } from "@/components/ControlPanel/types";
 
 /**
@@ -120,25 +120,10 @@ export interface EmailEditorComponentProps {
 }
 
 /**
- * 控制面板组件属性
+ * 控制面板组件属性（已简化）
  */
 export interface ControlPanelProps {
-  /** 当前模板 */
-  template: EmailTemplate;
-  /** 模板变化回调 */
-  onTemplateChange: (template: EmailTemplate) => void;
-  /** 保存回调 */
-  onSave: () => void;
-  /** 预览回调 */
-  onPreview: () => void;
-  /** 上传配置 */
-  uploadConfig?: UploadConfig;
-  /** 导出HTML回调 */
-  onExportHTML?: () => Promise<string>;
-  /** 导出JSON回调 */
-  onExportJSON?: () => Promise<string>;
-  /** 导入JSON回调 */
-  onImportJSON?: (data: string | object) => void;
+  // 控制面板功能已移除，暂时保留接口定义
 }
 
 /**

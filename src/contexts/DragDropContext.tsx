@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useReducer, ReactNode } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
-import { ComponentInstance, CanvasState } from "@/types/drag-drop";
+import { ComponentInstance, CanvasState } from "@/types/DragDrop";
 
 interface DragDropContextType {
   canvasState: CanvasState;

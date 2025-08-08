@@ -7,7 +7,7 @@ import {
   EmailEditorTheme,
   UploadConfig,
   EmailEditorCallbacks,
-} from "@/types/email-editor";
+} from "@/types/EmailEditor";
 import { EmailEditorComponent } from "@/components/EmailEditorComponent";
 
 /**

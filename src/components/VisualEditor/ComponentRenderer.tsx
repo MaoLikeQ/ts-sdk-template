@@ -1,24 +1,8 @@
 import React from "react";
 import { Box, IconButton, Tooltip } from "@/common/mui";
 import { Delete as DeleteIcon, Edit as EditIcon } from "@mui/icons-material";
-import { ComponentInstance } from "@/types/drag-drop";
-import {
-  Container,
-  Section,
-  Row,
-  Column,
-  Heading,
-  Text,
-  Button,
-  Link,
-  Img,
-  Hr,
-  Preview,
-  CodeBlock,
-  CodeInline,
-  Markdown,
-  Font,
-} from "@react-email/components";
+import { ComponentInstance } from "@/types/DragDrop";
+
 
 interface ComponentRendererProps {
   instance: ComponentInstance;
@@ -30,7 +14,7 @@ interface ComponentRendererProps {
 }
 
 export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(
-  ({ instance, isSelected, onSelect, onDelete, onEdit, children }) => {
+  ({ instance, isSelected, onSelect, onDelete, onEdit }) => {
     const handleClick = (e: React.MouseEvent) => {
       e.stopPropagation();
       onSelect(instance.id);
@@ -46,44 +30,26 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(
       onEdit(instance.id);
     };
 
-    // 根据组件类型渲染对应的 react-email 组件
+    // 简化组件渲染：不再处理具体组件类型
     const renderEmailComponent = () => {
-      const { componentType, props } = instance;
-
-      switch (componentType) {
-        case "Container":
-          return <Container {...props}>{children}</Container>;
-        case "Section":
-          return <Section {...props}>{children}</Section>;
-        case "Row":
-          return <Row {...props}>{children}</Row>;
-        case "Column":
-          return <Column {...props}>{children}</Column>;
-        case "Heading":
-          return <Heading {...props}>{props.children || "标题"}</Heading>;
-        case "Text":
-          return <Text {...props}>{props.children || "文本内容"}</Text>;
-        case "Button":
-          return <Button {...props}>{props.children || "按钮"}</Button>;
-        case "Link":
-          return <Link {...props}>{props.children || "链接"}</Link>;
-        case "Img":
-          return <Img {...props} />;
-        case "Hr":
-          return <Hr {...props} />;
-        case "Preview":
-          return <Preview {...props}>{props.children || "预览文本"}</Preview>;
-        case "CodeBlock":
-          return <CodeBlock {...props} />;
-        case "CodeInline":
-          return <CodeInline {...props}>{props.children || "代码"}</CodeInline>;
-        case "Markdown":
-          return <Markdown {...props}>{props.children || "## Markdown"}</Markdown>;
-        case "Font":
-          return <Font {...props} />;
-        default:
-          return <div>未知组件类型: {componentType}</div>;
-      }
+      return (
+        <div 
+          style={{
+            padding: "16px",
+            border: "2px dashed #e0e0e0",
+            borderRadius: "8px",
+            backgroundColor: "#f5f5f5",
+            textAlign: "center",
+            color: "#666",
+            minHeight: "60px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          暂无组件渲染
+        </div>
+      );
     };
 
     return (

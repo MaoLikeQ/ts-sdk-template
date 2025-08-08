@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { useDrop } from "react-dnd";
 import { Box } from "@/common/mui";
-import { DragItemType, DraggedEmailComponent, DropResult } from "@/types/drag-drop";
+import { DragItemType, DraggedEmailComponent, DropResult } from "@/types/DragDrop";
 
 interface DropZoneProps {
   onDrop: (item: DraggedEmailComponent, dropResult: DropResult) => void;
@@ -19,9 +19,10 @@ export const DropZone: React.FC<DropZoneProps> = ({
   index,
   children,
   isActive,
-  minHeight = 60,
+  minHeight = 120,
   placeholder = "拖拽组件到此处",
 }) => {
+  const dropRef = useRef<HTMLDivElement>(null);
   const [{ isOver, canDrop }, drop] = useDrop({
     accept: DragItemType.EMAIL_COMPONENT,
     drop: (item: DraggedEmailComponent): DropResult => {
@@ -38,13 +39,17 @@ export const DropZone: React.FC<DropZoneProps> = ({
     }),
   });
 
+  useEffect(() => {
+    drop(dropRef.current);
+  }, [drop]);
+
   const isEmpty = !children || (Array.isArray(children) && children.length === 0);
   const showDropZone = isEmpty || isActive;
   const showHover = isOver && canDrop;
 
   return (
     <Box
-      ref={drop}
+      ref={dropRef}
       sx={{
         position: "relative",
         minHeight: showDropZone ? minHeight : "auto",
@@ -62,13 +67,19 @@ export const DropZone: React.FC<DropZoneProps> = ({
         transition: "all 0.2s ease",
         "&:hover": showDropZone
           ? {
-              backgroundColor: "rgba(0, 123, 255, 0.05)",
-              borderColor: "#007bff",
-            }
+            backgroundColor: "rgba(0, 123, 255, 0.05)",
+            borderColor: "#007bff",
+          }
           : {},
       }}>
-      {children}
+      {/* 确保children内容正确渲染 */}
+      {React.Children.count(children) > 0 && (
+        <React.Fragment>
+          {children}
+        </React.Fragment>
+      )}
 
+      {/* 空状态占位符 - 只在没有children时显示 */}
       {showDropZone && isEmpty && (
         <Box
           sx={{
@@ -78,6 +89,8 @@ export const DropZone: React.FC<DropZoneProps> = ({
             fontStyle: "italic",
             userSelect: "none",
             pointerEvents: "none",
+            position: "absolute",
+            zIndex: 1,
           }}>
           {showHover ? "松开鼠标放置组件" : placeholder}
         </Box>

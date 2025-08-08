@@ -1,17 +1,52 @@
+import { ComponentInstance } from "@/types/DragDrop";
+
 /**
- * 节流函数
- * @param fn 将要处理的函数
- * @param wait 时间, 单位为毫秒
- * @returns 包装好的节流函数
+ * 更新组件属性
+ * @param components 组件列表
+ * @param componentId 组件ID
+ * @param newProps 新属性
+ * @returns 更新后的组件列表
  */
-export default function throttle<T extends any[], N>(fn: (...args: T) => N, wait: number = 300): (...args: T) => void {
-  let timeId = null as any;
-  return function (this: any, ...args: any[]) {
-    if (timeId) return;
-    timeId = setTimeout(() => {
-      fn.apply(this, args as T);
-      clearTimeout(timeId);
-      timeId = null;
-    }, wait);
-  };
+export function updateComponentProps(
+  components: ComponentInstance[],
+  componentId: string,
+  newProps: Record<string, any>
+): ComponentInstance[] {
+  return components.map(component => {
+    if (component.id === componentId) {
+      return {
+        ...component,
+        props: { ...component.props, ...newProps }
+      };
+    } else if (component.children) {
+      return {
+        ...component,
+        children: updateComponentProps(component.children, componentId, newProps)
+      };
+    }
+    return component;
+  });
+}
+
+/**
+ * 删除组件
+ * @param components 组件列表
+ * @param componentId 组件ID
+ * @returns 删除后的组件列表
+ */
+export function deleteComponent(
+  components: ComponentInstance[],
+  componentId: string
+): ComponentInstance[] {
+  return components
+    .filter(component => component.id !== componentId)
+    .map(component => {
+      if (component.children) {
+        return {
+          ...component,
+          children: deleteComponent(component.children, componentId)
+        };
+      }
+      return component;
+    });
 }

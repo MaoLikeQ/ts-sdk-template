@@ -1,12 +1,11 @@
 import React, { useCallback } from "react";
-import { Box, Button } from "@/common/mui";
-import { Row } from "@react-email/components";
-import { ComponentInstance, DraggedEmailComponent, DropResult } from "@/types/drag-drop";
-import { EmailComponent } from "@/components/ControlPanel/types";
+import { Box } from "@/common/mui";
+import { ComponentInstance, DraggedEmailComponent, DropResult } from "@/types/DragDrop";
+import { EmailComponent } from "../ControlPanel/types";
 import { useDragDropContext } from "@/contexts/DragDropContext";
 import { DropZone } from "@/components/DragDrop/DropZone";
 import { ComponentRenderer } from "./ComponentRenderer";
-import { LayoutRowRenderer } from "./LayoutRowRenderer";
+import EmailContainer from "../EmailElement/Content/Container";
 
 interface VisualCanvasProps {
   onComponentAdd: (component: EmailComponent, targetId?: string, index?: number) => void;
@@ -16,6 +15,14 @@ interface VisualCanvasProps {
   onComponentEdit?: (id: string) => void;
 }
 
+/**
+ * 可视化画布
+ * @param onComponentAdd 添加组件
+ * @param onComponentUpdate 更新组件
+ * @param onComponentDelete 删除组件
+ * @param onComponentSelect 选择组件
+ * @param onComponentEdit 编辑组件
+ */
 export const VisualCanvas: React.FC<VisualCanvasProps> = ({
   onComponentAdd,
   onComponentUpdate: _onComponentUpdate,
@@ -29,48 +36,14 @@ export const VisualCanvas: React.FC<VisualCanvasProps> = ({
   // 处理组件拖放
   const handleComponentDrop = useCallback(
     (item: DraggedEmailComponent, dropResult: DropResult) => {
-      const { targetContainerId, targetIndex } = dropResult;
-
-      // 如果画布为空且拖拽的不是布局组件，自动包装在行中
-      if (
-        components.length === 0 &&
-        !targetContainerId &&
-        !["Row", "Column", "Container", "Section"].includes(item.component.reactEmailComponent || "")
-      ) {
-        // 创建一个行容器来包装组件
-        const wrappedComponent = {
-          ...item.component,
-          name: `${item.component.name} (占满一行)`,
-        };
-
-        // 先添加行，再添加组件到行中
-        onComponentAdd(
-          {
-            name: "行",
-            icon: "📏",
-            category: "layout",
-            reactEmailComponent: "Row",
-            component: (
-              <Row style={{ margin: "20px 0" }}>
-                <span></span>
-              </Row>
-            ),
-          },
-          undefined,
-          0
-        );
-
-        // 延迟添加组件到行中（需要等行创建完成）
-        setTimeout(() => {
-          onComponentAdd(wrappedComponent, undefined, 1);
-        }, 100);
-
-        return;
+      console.log("组件拖放:", item, dropResult);
+      
+      if (onComponentAdd) {
+        // 创建新的组件实例
+        onComponentAdd(item.component, dropResult.targetContainerId, dropResult.targetIndex);
       }
-
-      onComponentAdd(item.component, targetContainerId, targetIndex);
     },
-    [onComponentAdd, components.length]
+    [onComponentAdd]
   );
 
   // 递归渲染组件树
@@ -88,16 +61,6 @@ export const VisualCanvas: React.FC<VisualCanvasProps> = ({
               containerId={containerId}
               index={index}
               minHeight={20}
-            />
-
-            <LayoutRowRenderer
-              instance={component}
-              isSelected={isSelected}
-              onSelect={onComponentSelect}
-              onDelete={onComponentDelete}
-              onEdit={onComponentEdit || ((id) => console.log("Edit component:", id))}
-              onComponentDrop={handleComponentDrop}
-              renderComponentTree={renderComponentTree}
             />
           </React.Fragment>
         );
@@ -204,47 +167,7 @@ export const VisualCanvas: React.FC<VisualCanvasProps> = ({
         p: 3,
       }}>
       {/* 邮件容器 - 移除padding和滚动条 */}
-      <Box
-        sx={{
-          maxWidth: "600px",
-          width: "100%",
-          minHeight: "400px",
-          backgroundColor: "#ffffff",
-          borderRadius: "8px",
-          boxShadow: "0 12px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1)",
-          border: "1px solid rgba(255, 255, 255, 0.2)",
-          overflow: "visible",
-          position: "relative",
-          "& img": {
-            maxWidth: "100%",
-            height: "auto",
-          },
-          "& *": {
-            maxWidth: "100%",
-          },
-          // 添加内容区域的微光效果
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "1px",
-            background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent)",
-          },
-        }}>
-        {components.length === 0 ? (
-          // 简约空画布状态
-          <DropZone
-            onDrop={handleComponentDrop}
-            index={0}
-            placeholder="从左侧拖拽组件开始编辑邮件"
-          />
-        ) : (
-          // 渲染组件列表
-          <Box>{renderComponentTree(components)}</Box>
-        )}
-      </Box>
+      <EmailContainer />
     </Box>
   );
 };

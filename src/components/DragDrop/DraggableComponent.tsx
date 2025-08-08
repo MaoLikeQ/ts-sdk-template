@@ -2,7 +2,7 @@ import React from "react";
 import { useDrag } from "react-dnd";
 import { Box, Card, CardContent, Typography, Chip } from "@/common/mui";
 import { EmailComponent } from "@/components/ControlPanel/types";
-import { DragItemType, DraggedEmailComponent } from "@/types/drag-drop";
+import { DragItemType, DraggedEmailComponent } from "@/types/DragDrop";
 import { v4 as uuidv4 } from "uuid";
 
 interface DraggableComponentProps {
