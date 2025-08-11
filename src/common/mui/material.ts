@@ -38,6 +38,12 @@ export {
     Select,
     Switch,
     FormControlLabel,
+    Drawer,
+    Slider,
+    Stack,
+    RadioGroup,
+    Radio,
+    Collapse,
   } from "@mui/material";
   
   

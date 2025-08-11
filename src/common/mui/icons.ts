@@ -44,4 +44,7 @@ export {
     Group as GroupIcon,
     Grid3x3 as GridIcon,
     Html as HtmlIcon,
+    ExpandMore,
+    Close,
+    Palette,
 } from "@mui/icons-material";

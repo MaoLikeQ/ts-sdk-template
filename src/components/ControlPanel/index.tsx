@@ -109,8 +109,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = () => {
             {getCurrentComponents().map((component, index) => (
               <DraggableComponent
                 key={`${component.name}-${index}`}
-                component={component}
-                index={index}>
+                data={{component}}
+                >
                 <Card
                   sx={{
                     cursor: "grab",

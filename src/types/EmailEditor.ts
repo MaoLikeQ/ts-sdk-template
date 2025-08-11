@@ -1,5 +1,5 @@
-import { ComponentInstance } from "./DragDrop";
 import { EmailComponent } from "@/components/ControlPanel/types";
+import { ComponentData } from "./store/EditorStore";
 
 /**
  * 邮件编辑器配置接口
@@ -87,22 +87,7 @@ export interface EmailEditorCallbacks {
  * 邮件编辑器实例接口
  */
 export interface IEmailEditor {
-  /** 获取当前模板 */
-  getTemplate(): EmailTemplate;
-  /** 设置模板 */
-  setTemplate(template: EmailTemplate): void;
-  /** 获取HTML内容 */
-  getHTML(): string;
-  /** 设置HTML内容 */
-  setHTML(html: string): void;
-  /** 保存模板 */
-  save(): Promise<void>;
-  /** 预览模板 */
-  preview(): void;
-  /** 导出HTML */
-  exportHTML(): string;
-  /** 销毁编辑器 */
-  destroy(): void;
+
 }
 
 /**
@@ -157,11 +142,11 @@ export interface VisualEditorAreaProps {
   /** 当前模板 */
   template: EmailTemplate;
   /** 组件实例列表 */
-  components: ComponentInstance[];
+  components: ComponentData[];
   /** 选中的组件ID */
   selectedComponentId?: string;
   /** 组件变化回调 */
-  onComponentsChange: (components: ComponentInstance[]) => void;
+  onComponentsChange: (components: ComponentData[]) => void;
   /** 组件选中回调 */
   onComponentSelect: (componentId?: string) => void;
   /** 组件添加回调 */

@@ -1,118 +1,87 @@
 import React from "react";
-import { Box, IconButton, Tooltip } from "@/common/mui";
-import { Delete as DeleteIcon, Edit as EditIcon } from "@mui/icons-material";
-import { ComponentInstance } from "@/types/DragDrop";
-
+import { useSnapshot } from "valtio";
+import editorStore from "@/store/editorStore";
+import ComponentMap from "../EmailElement";
+import { Box } from "@/common/mui";
 
 interface ComponentRendererProps {
-  instance: ComponentInstance;
-  isSelected?: boolean;
-  onSelect: (id: string) => void;
-  onDelete: (id: string) => void;
-  onEdit: (id: string) => void;
-  children?: React.ReactNode;
+  /** 组件ID */
+  id: string;
 }
 
-export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(
-  ({ instance, isSelected, onSelect, onDelete, onEdit }) => {
-    const handleClick = (e: React.MouseEvent) => {
-      e.stopPropagation();
-      onSelect(instance.id);
-    };
+/**
+ * 组件渲染器
+ */
+export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(({ id }) => {
+  const { components, state } = useSnapshot(editorStore);
+  const component = components[id];
+  const isSelected = state.selectedComponentId === id;
+  const isEditMode = state.mode === "edit";
+  const isSettingPanelOpen = state.isSettingPanelOpen;
 
-    const handleDelete = (e: React.MouseEvent) => {
-      e.stopPropagation();
-      onDelete(instance.id);
-    };
-
-    const handleEdit = (e: React.MouseEvent) => {
-      e.stopPropagation();
-      onEdit(instance.id);
-    };
-
-    // 简化组件渲染：不再处理具体组件类型
-    const renderEmailComponent = () => {
-      return (
-        <div 
-          style={{
-            padding: "16px",
-            border: "2px dashed #e0e0e0",
-            borderRadius: "8px",
-            backgroundColor: "#f5f5f5",
-            textAlign: "center",
-            color: "#666",
-            minHeight: "60px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          暂无组件渲染
-        </div>
-      );
-    };
-
-    return (
-      <Box
-        onClick={handleClick}
-        sx={{
-          position: "relative",
-          border: isSelected ? "2px solid #007bff" : "1px solid transparent",
-          borderRadius: 1,
-          cursor: "pointer",
-          transition: "all 0.2s ease",
-          "&:hover": {
-            border: "1px solid #007bff",
-            "& .component-toolbar": {
-              opacity: 1,
-            },
-          },
-        }}>
-        {renderEmailComponent()}
-
-        {/* 组件工具栏 */}
-        {isSelected && (
-          <Box
-            className="component-toolbar"
-            sx={{
-              position: "absolute",
-              top: -2,
-              right: -2,
-              display: "flex",
-              gap: 0.5,
-              opacity: 0,
-              transition: "opacity 0.2s ease",
-              zIndex: 10,
-            }}>
-            <Tooltip title="编辑属性">
-              <IconButton
-                size="small"
-                onClick={handleEdit}
-                sx={{
-                  backgroundColor: "white",
-                  border: "1px solid #007bff",
-                  "&:hover": { backgroundColor: "#f8f9fa" },
-                }}>
-                <EditIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-
-            <Tooltip title="删除组件">
-              <IconButton
-                size="small"
-                onClick={handleDelete}
-                sx={{
-                  backgroundColor: "white",
-                  border: "1px solid #dc3545",
-                  color: "#dc3545",
-                  "&:hover": { backgroundColor: "#fff5f5" },
-                }}>
-                <DeleteIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          </Box>
-        )}
-      </Box>
-    );
+  if (!component) {
+    return null;
   }
-);
+  const Component = ComponentMap[component.type];
+  if (!Component) {
+    return null;
+  }
+
+  // 预览模式：直接渲染组件，不添加编辑功能
+  if (!isEditMode) {
+    return <Component {...component.data} />;
+  }
+
+  // 编辑模式：添加选中和交互功能
+  return (
+    <Box
+      sx={{
+        position: "relative",
+        display: "inline-block",
+        width: "100%",
+        // 选中状态的视觉反馈 - 当设置面板打开时不显示背景色
+        ...(isSelected && {
+          outline: "2px solid #1976d2",
+          outlineOffset: "2px",
+          borderRadius: "4px",
+          ...(!isSettingPanelOpen && {
+            backgroundColor: "rgba(25, 118, 210, 0.05)",
+          }),
+        }),
+        // 编辑模式下添加伪元素选择器
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 1,
+          cursor: "pointer",
+          backgroundColor: "transparent",
+          // 悬停效果
+          "&:hover": {
+            backgroundColor: "rgba(25, 118, 210, 0.1)",
+            outline: "1px dashed #1976d2",
+            outlineOffset: "1px",
+          },
+        },
+        // 禁用内部元素的点击事件
+        "& *": {
+          pointerEvents: "none",
+        },
+      }}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        editorStore.state.selectedComponentId = id;
+      }}>
+      <Component
+        {...component.data}
+        // 在编辑模式下移除原有的点击事件和链接
+        onClick={undefined}
+        href={undefined}
+      />
+    </Box>
+  );
+});

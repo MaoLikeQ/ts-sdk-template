@@ -51,10 +51,7 @@ const Demo: React.FC = () => {
     // 创建编辑器实例
     const editor = new EmailEditor(config);  
 
-  // 清理函数
-    return () => {
-      editor.destroy();
-    };
+  
   }, []);
 
   return null; // EmailEditor 会直接渲染到指定的容器中

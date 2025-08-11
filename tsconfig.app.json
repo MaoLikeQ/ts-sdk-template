@@ -34,7 +34,8 @@
     // 检查未使用的参数
     "noUnusedParameters": true,
     // 仅允许可擦除的语法（type-only imports等）
-    "erasableSyntaxOnly": true,
+    // 注释掉此选项以允许enum语法的使用
+    // "erasableSyntaxOnly": true,
     // 检查switch语句的fallthrough
     "noFallthroughCasesInSwitch": true,
     // 检查具有副作用的未检查导入
