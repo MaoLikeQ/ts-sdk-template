@@ -59,7 +59,5 @@ const Demo: React.FC = () => {
 
 // 渲染演示应用
 createRoot(document.getElementById("email-editor-demo")!).render(
-  <StrictMode>
-    <Demo />
-  </StrictMode>
+  <Demo />
 );

@@ -14,50 +14,58 @@ export default function Setting() {
   const { state, components } = useSnapshot(editorStore);
   const [open, setOpen] = useState(true);
   const currentComponentIdRef = useRef<string | undefined>(undefined);
-  
+
   const { selectedComponentId } = state;
-  
-  // 当设置面板打开/关闭时更新store状态
-  useEffect(() => {
-    editorStore.state.isSettingPanelOpen = open && !!selectedComponentId;
-  }, [open, selectedComponentId]);
-  
+
   // 当组件卸载时，确保设置面板状态为关闭
   useEffect(() => {
     return () => {
       editorStore.state.isSettingPanelOpen = false;
     };
   }, []);
-  
+
   // 当选中组件发生变化时，重新打开设置面板
   useEffect(() => {
-    if (selectedComponentId && selectedComponentId !== currentComponentIdRef.current) {
-      currentComponentIdRef.current = selectedComponentId;
-      setOpen(true);
+    if (selectedComponentId) {
+      // 如果是同一个组件但设置面板已关闭，重新打开
+      if (selectedComponentId === currentComponentIdRef.current && !open) {
+        setOpen(true);
+        editorStore.state.isSettingPanelOpen = true;
+      }
+      // 如果是不同的组件，重新打开设置面板
+      else if (selectedComponentId !== currentComponentIdRef.current) {
+        currentComponentIdRef.current = selectedComponentId;
+        setOpen(true);
+        editorStore.state.isSettingPanelOpen = true;
+      }
     }
-  }, [selectedComponentId]);
+  }, [selectedComponentId, open]);
   
+  // 同步本地 open 状态到 editorStore
+  useEffect(() => {
+    editorStore.state.isSettingPanelOpen = open;
+  }, [open]);
+  console.log("渲染：");
   // 如果没有选中组件或设置面板已关闭，不渲染任何内容
-  if (!selectedComponentId || !open) {
-    return null;
-  }
-  
-  const component = components[selectedComponentId];
-  if (!component) {
-    return null;
-  }
-  
-  const ComponentSetting = ComponentSettingMap[component.type];
-  if (!ComponentSetting) {
-    return null;
-  }
-  
+  const shouldShow = selectedComponentId && open;
+
+  const component = shouldShow ? components[selectedComponentId] : null;
+  const ComponentSetting = component ? ComponentSettingMap[component.type] : null;
+  if (!ComponentSetting) return null;
+
+  // 始终渲染容器，通过样式控制显示隐藏，避免组件重复创建
   return (
-    <ComponentSetting 
-      key={`setting-${selectedComponentId}`}
-      open={true} 
-      onClose={() => setOpen(false)} 
-      componentId={selectedComponentId} 
-    />
+    <>
+      <ComponentSetting
+        open={shouldShow}
+        onClose={() => {
+          setOpen(false);
+          // 关闭设置面板时清除组件选中状态
+          editorStore.state.selectedComponentId = undefined;
+          editorStore.state.isSettingPanelOpen = false;
+        }}
+        componentId={selectedComponentId}
+      />
+    </>
   );
 }

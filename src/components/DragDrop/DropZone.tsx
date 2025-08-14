@@ -48,7 +48,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
         transition: "all 0.2s ease",
         "&:hover": showDropZone
           ? {
-            backgroundColor: "rgba(0, 123, 255, 0.7)",
+            backgroundColor: "#dee2e6",
             borderColor: "#007bff",
           }
           : {},
@@ -67,7 +67,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
             position: "absolute",
             zIndex: 1,
           }}>
-          {showHover ? "松开鼠标放置组件" : '单击添加组件'}
+          {showHover ? "松开鼠标放置组件" : '拖动添加组件'}
         </Box>
       )}
     </Box>

@@ -74,7 +74,25 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(({
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        editorStore.state.selectedComponentId = id;
+        
+        const isCurrentSelected = state.selectedComponentId === id;
+        
+        // 如果点击的是已选中的组件
+        if (isCurrentSelected) {
+          // 如果设置面板已打开，不做任何处理
+          if (isSettingPanelOpen) {
+            return;
+          }
+          
+          // 如果设置面板已关闭，重新触发选择以打开设置面板
+          editorStore.state.selectedComponentId = undefined;
+          setTimeout(() => {
+            editorStore.state.selectedComponentId = id;
+          }, 0);
+        } else {
+          // 选择新组件
+          editorStore.state.selectedComponentId = id;
+        }
       }}>
       <Component
         {...component.data}

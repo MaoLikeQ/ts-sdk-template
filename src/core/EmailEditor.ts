@@ -71,8 +71,41 @@ export class EmailEditor implements IEmailEditor {
       // 创建React根节点
       if (typeof window !== "undefined" && this.container) {
         this.root = createRoot(this.container);
-        // 渲染编辑器组件
-        const editorElement = React.createElement(EmailEditorComponent);
+        // 渲染编辑器组件，传递必要的props
+        const editorProps = {
+          config: this.config,
+          initialTemplate: this.config.defaultTemplate || {
+            id: 'default',
+            name: 'Default Template',
+            content: '[]'
+          },
+          onTemplateChange: (template: any) => {
+            if (this.callbacks.onContentChange) {
+              this.callbacks.onContentChange(template.content || '[]', template);
+            }
+          },
+          onSave: () => {
+            if (this.callbacks.onSave) {
+              this.callbacks.onSave(this.config.defaultTemplate || {
+                id: 'default',
+                name: 'Default Template', 
+                content: '[]'
+              });
+            }
+          },
+          onPreview: () => {
+            if (this.callbacks.onPreview) {
+              this.callbacks.onPreview(this.config.defaultTemplate || {
+                id: 'default',
+                name: 'Default Template',
+                content: '[]'
+              });
+            }
+          },
+          onError: (error: Error) => this.handleError(error)
+        };
+        
+        const editorElement = React.createElement(EmailEditorComponent, editorProps);
         this.root.render(editorElement);
       }
     } catch (error) {
