@@ -42,8 +42,8 @@ export const VisualCanvas: React.FC = () => {
         p: 3,
       }}
       onClick={handleCanvasClick}>
-        <Setting />
-        <RootContainer />
+      <Setting />
+      <RootContainer />
     </Box>
   );
 };

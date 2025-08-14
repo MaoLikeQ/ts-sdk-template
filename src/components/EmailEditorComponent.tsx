@@ -20,8 +20,7 @@ interface EmailEditorProps {
 /**
  * 邮件编辑器内部组件（已在DragDropProvider内部）
  */
-const EmailEditorInner: React.FC<EmailEditorProps> = ({ config, }) => {
-
+const EmailEditorInner: React.FC<EmailEditorProps> = ({ config }) => {
   // 创建自定义主题
   const editorTheme = createTheme({
     // palette: {

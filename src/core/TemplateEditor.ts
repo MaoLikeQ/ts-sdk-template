@@ -383,7 +383,7 @@ export class TemplateEditor {
    */
   public static restoreFromSnapshot(snapshot: any): void {
     if (snapshot.meta) {
-      Object.assign(editorStore.meta, snapshot.meta)
+      Object.assign(editorStore.meta, snapshot.meta);
     }
     editorStore.components = snapshot.components || {};
     editorStore.rootComponentIds = snapshot.rootComponentIds || [];

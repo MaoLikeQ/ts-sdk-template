@@ -11,7 +11,7 @@ import { pretty, render } from "@react-email/render";
 export default function RootContainer() {
   const { rootData, rootComponentIds, state } = useSnapshot(editorStore);
   const isEditMode = state.mode === "edit";
-  
+
   async function handleDrop(options: any) {
     const { component } = options;
     const conmponent = TemplateEditor.createComponent(component.componentType);
@@ -19,14 +19,14 @@ export default function RootContainer() {
     const html = await pretty(await render(<RootContainer />));
     console.log(html);
   }
-  
+
   // 处理点击空白区域取消选中
   const handleContainerClick = (e: React.MouseEvent) => {
     if (isEditMode && e.target === e.currentTarget) {
       editorStore.state.selectedComponentId = undefined;
     }
   };
-  
+
   return (
     <>
       <Container

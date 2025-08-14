@@ -1,10 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import {
-  EmailEditorConfig,
-  IEmailEditor,
-  EmailEditorCallbacks,
-} from "@/types/EmailEditor";
+import { EmailEditorConfig, IEmailEditor, EmailEditorCallbacks } from "@/types/EmailEditor";
 import { EmailEditorComponent } from "@/components/EmailEditorComponent";
 
 /**
@@ -75,36 +71,40 @@ export class EmailEditor implements IEmailEditor {
         const editorProps = {
           config: this.config,
           initialTemplate: this.config.defaultTemplate || {
-            id: 'default',
-            name: 'Default Template',
-            content: '[]'
+            id: "default",
+            name: "Default Template",
+            content: "[]",
           },
           onTemplateChange: (template: any) => {
             if (this.callbacks.onContentChange) {
-              this.callbacks.onContentChange(template.content || '[]', template);
+              this.callbacks.onContentChange(template.content || "[]", template);
             }
           },
           onSave: () => {
             if (this.callbacks.onSave) {
-              this.callbacks.onSave(this.config.defaultTemplate || {
-                id: 'default',
-                name: 'Default Template', 
-                content: '[]'
-              });
+              this.callbacks.onSave(
+                this.config.defaultTemplate || {
+                  id: "default",
+                  name: "Default Template",
+                  content: "[]",
+                }
+              );
             }
           },
           onPreview: () => {
             if (this.callbacks.onPreview) {
-              this.callbacks.onPreview(this.config.defaultTemplate || {
-                id: 'default',
-                name: 'Default Template',
-                content: '[]'
-              });
+              this.callbacks.onPreview(
+                this.config.defaultTemplate || {
+                  id: "default",
+                  name: "Default Template",
+                  content: "[]",
+                }
+              );
             }
           },
-          onError: (error: Error) => this.handleError(error)
+          onError: (error: Error) => this.handleError(error),
         };
-        
+
         const editorElement = React.createElement(EmailEditorComponent, editorProps);
         this.root.render(editorElement);
       }

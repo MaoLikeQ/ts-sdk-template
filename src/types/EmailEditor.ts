@@ -86,9 +86,7 @@ export interface EmailEditorCallbacks {
 /**
  * 邮件编辑器实例接口
  */
-export interface IEmailEditor {
-
-}
+export interface IEmailEditor {}
 
 /**
  * 编辑器组件属性

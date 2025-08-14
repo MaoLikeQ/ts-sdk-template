@@ -40,7 +40,7 @@ export default function Setting() {
       }
     }
   }, [selectedComponentId, open]);
-  
+
   // 同步本地 open 状态到 editorStore
   useEffect(() => {
     editorStore.state.isSettingPanelOpen = open;

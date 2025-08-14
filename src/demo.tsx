@@ -39,7 +39,6 @@ const Demo: React.FC = () => {
         },
         onPreview: (template) => {
           console.log("👁️ 预览模板:", template);
-          
         },
         onError: (error) => {
           console.error("❌ 编辑器错误:", error);
@@ -49,15 +48,11 @@ const Demo: React.FC = () => {
     };
 
     // 创建编辑器实例
-    const editor = new EmailEditor(config);  
-
-  
+    const editor = new EmailEditor(config);
   }, []);
 
   return null; // EmailEditor 会直接渲染到指定的容器中
 };
 
 // 渲染演示应用
-createRoot(document.getElementById("email-editor-demo")!).render(
-  <Demo />
-);
+createRoot(document.getElementById("email-editor-demo")!).render(<Demo />);

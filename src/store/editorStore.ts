@@ -3,7 +3,7 @@ import { v4 } from "uuid";
 import { proxy } from "valtio";
 
 /** 编辑存储 */
- const editorStore = proxy({
+const editorStore = proxy({
   /** 模板元数据 */
   meta: {
     id: v4(),
@@ -45,4 +45,4 @@ import { proxy } from "valtio";
   },
 });
 
-export default editorStore
+export default editorStore;

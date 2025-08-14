@@ -12,16 +12,16 @@ export function updateComponentProps(
   componentId: string,
   newProps: Record<string, any>
 ): ComponentInstance[] {
-  return components.map(component => {
+  return components.map((component) => {
     if (component.id === componentId) {
       return {
         ...component,
-        props: { ...component.props, ...newProps }
+        props: { ...component.props, ...newProps },
       };
     } else if (component.children) {
       return {
         ...component,
-        children: updateComponentProps(component.children, componentId, newProps)
+        children: updateComponentProps(component.children, componentId, newProps),
       };
     }
     return component;
@@ -34,17 +34,14 @@ export function updateComponentProps(
  * @param componentId 组件ID
  * @returns 删除后的组件列表
  */
-export function deleteComponent(
-  components: ComponentInstance[],
-  componentId: string
-): ComponentInstance[] {
+export function deleteComponent(components: ComponentInstance[], componentId: string): ComponentInstance[] {
   return components
-    .filter(component => component.id !== componentId)
-    .map(component => {
+    .filter((component) => component.id !== componentId)
+    .map((component) => {
       if (component.children) {
         return {
           ...component,
-          children: deleteComponent(component.children, componentId)
+          children: deleteComponent(component.children, componentId),
         };
       }
       return component;

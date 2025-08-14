@@ -4,13 +4,11 @@ import { Box } from "@/common/mui";
 import { DragItemType, DraggedEmailComponent } from "@/types/DragDrop";
 
 interface DropZoneProps {
-  onDrop: (item: any, ) => void;
+  onDrop: (item: any) => void;
   index: number;
 }
 
-export const DropZone: React.FC<DropZoneProps> = ({
-  onDrop,
-}) => {
+export const DropZone: React.FC<DropZoneProps> = ({ onDrop }) => {
   const dropRef = useRef<HTMLDivElement>(null);
   const [{ isOver, canDrop }, drop] = useDrop({
     accept: DragItemType.EMAIL_COMPONENT,
@@ -35,11 +33,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
         position: "relative",
         minHeight: "120px",
         width: "100%",
-        backgroundColor: showHover
-          ? "rgba(0, 123, 255, 0.1)"
-          : showDropZone
-            ? "rgba(248, 249, 250)"
-            : "transparent",
+        backgroundColor: showHover ? "rgba(0, 123, 255, 0.1)" : showDropZone ? "rgba(248, 249, 250)" : "transparent",
         border: showDropZone ? (showHover ? "2px dashed #007bff" : "2px dashed #dee2e6") : "none",
         borderRadius: 1,
         display: "flex",
@@ -48,14 +42,13 @@ export const DropZone: React.FC<DropZoneProps> = ({
         transition: "all 0.2s ease",
         "&:hover": showDropZone
           ? {
-            backgroundColor: "#dee2e6",
-            borderColor: "#007bff",
-          }
+              backgroundColor: "#dee2e6",
+              borderColor: "#007bff",
+            }
           : {},
       }}>
-
       {/* 空状态占位符 - 只在没有children时显示 */}
-      {showDropZone  && (
+      {showDropZone && (
         <Box
           sx={{
             color: "#6c757d",
@@ -67,7 +60,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
             position: "absolute",
             zIndex: 1,
           }}>
-          {showHover ? "松开鼠标放置组件" : '拖动添加组件'}
+          {showHover ? "松开鼠标放置组件" : "拖动添加组件"}
         </Box>
       )}
     </Box>

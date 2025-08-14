@@ -5,10 +5,7 @@ import { EditorAreaProps } from "@/types/EmailEditor";
 /**
  * 左侧编辑区域组件 - 仅显示编辑内容预览
  */
-export const EditorArea: React.FC<EditorAreaProps> = ({
-  onContentChange: _onContentChange,
-  config: _config,
-}) => {
+export const EditorArea: React.FC<EditorAreaProps> = ({ onContentChange: _onContentChange, config: _config }) => {
   // 创建透明黑色蒙层背景样式（棋盘格）
   const overlayBackground = {
     backgroundColor: "rgba(0, 0, 0, 0.75)", // 透明黑色蒙层基色

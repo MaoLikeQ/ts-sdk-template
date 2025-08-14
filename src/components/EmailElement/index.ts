@@ -7,7 +7,7 @@ import { BlockMap } from "./Block/index";
 /**
  * 组件映射
  */
-const ComponentMap:ComponentTypeMap = {
+const ComponentMap: ComponentTypeMap = {
   ...ContentMap,
   ...BlockMap,
 };

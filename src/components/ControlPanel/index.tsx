@@ -4,8 +4,7 @@ import { ControlPanelProps } from "@/types/EmailEditor";
 import { CategoryIcon, LayoutIcon, PopupIcon } from "./icons";
 import { DraggableComponent } from "../DragDrop/DraggableComponent";
 import { EmailComponent } from "./types";
-import {CustomBlockList,CustomContentList,CustomPopupList} from "../EmailElement"
-
+import { CustomBlockList, CustomContentList, CustomPopupList } from "../EmailElement";
 
 /**
  * 右侧操作区域组件
@@ -97,20 +96,19 @@ export const ControlPanel: React.FC<ControlPanelProps> = () => {
         }}>
         {/* 可拖拽组件网格布局 */}
         {getCurrentComponents().length > 0 ? (
-          <Box 
-            sx={{ 
-              display: "grid", 
-              gridTemplateColumns: "repeat(3, 1fr)", 
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
               gap: 1.5,
               padding: 1,
               width: "100%",
-              boxSizing: "border-box"
+              boxSizing: "border-box",
             }}>
             {getCurrentComponents().map((component, index) => (
               <DraggableComponent
                 key={`${component.name}-${index}`}
-                data={{component}}
-                >
+                data={{ component }}>
                 <Card
                   sx={{
                     cursor: "grab",
@@ -132,9 +130,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = () => {
                       borderColor: "#1976d2",
                     },
                   }}>
-                  <CardContent 
-                    sx={{ 
-                      p: 1, 
+                  <CardContent
+                    sx={{
+                      p: 1,
                       "&:last-child": { pb: 1 },
                       display: "flex",
                       flexDirection: "column",
@@ -142,25 +140,25 @@ export const ControlPanel: React.FC<ControlPanelProps> = () => {
                       justifyContent: "center",
                       textAlign: "center",
                       height: "100%",
-                      width: "100%"
+                      width: "100%",
                     }}>
-                    <Box 
-                      sx={{ 
-                        display: "flex", 
-                        alignItems: "center", 
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
                         justifyContent: "center",
                         mb: 0.5,
-                        fontSize: "24px"
+                        fontSize: "24px",
                       }}>
                       {component.icon}
                     </Box>
-                    <Typography 
-                      variant="caption" 
+                    <Typography
+                      variant="caption"
                       fontWeight="medium"
-                      sx={{ 
+                      sx={{
                         fontSize: "11px",
                         lineHeight: 1.2,
-                        color: "text.primary"
+                        color: "text.primary",
                       }}>
                       {component.name.toUpperCase()}
                     </Typography>

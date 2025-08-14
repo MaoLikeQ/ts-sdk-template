@@ -12,5 +12,5 @@ export enum BlockTypeMap {
 export type ComponentType = `${ContentTypeMap}` | `${BlockTypeMap}`;
 /** 组件映射 */
 export type ComponentTypeMap = {
-    [K in ComponentType]?: React.ComponentType<any>;
-}
+  [K in ComponentType]?: React.ComponentType<any>;
+};

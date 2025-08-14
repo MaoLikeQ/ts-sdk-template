@@ -47,8 +47,6 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
     }
   };
 
-
-
   return (
     <Drawer
       anchor="left"
@@ -90,12 +88,12 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
               color: "#9ca3af",
               width: 32,
               height: 32,
-              "&:hover": { 
+              "&:hover": {
                 bgcolor: "#f3f4f6",
                 color: "#6b7280",
-                transform: "scale(1.05)"
+                transform: "scale(1.05)",
               },
-              transition: "all 0.2s ease"
+              transition: "all 0.2s ease",
             }}>
             <Close fontSize="small" />
           </IconButton>
@@ -112,47 +110,59 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                 height: "200px",
                 flexDirection: "column",
                 gap: 1,
-                color: "#666"
+                color: "#666",
               }}>
-              <Typography variant="body2" color="#999">请选择一个按钮组件</Typography>
+              <Typography
+                variant="body2"
+                color="#999">
+                请选择一个按钮组件
+              </Typography>
             </Box>
           ) : (
             <Box>
               {/* 基础设置 */}
-              <Accordion defaultExpanded disableGutters elevation={0} sx={{
-                bgcolor: "transparent",
-                "&:before": { display: "none" },
-                "& .MuiAccordionSummary-root": {
-                  bgcolor: "white",
-                  borderBottom: "1px solid #f0f0f0",
-                  minHeight: 56,
-                  "& .MuiAccordionSummary-content": {
-                    alignItems: "center",
-                    gap: 1
-                  }
-                },
-                "& .MuiAccordionDetails-root": {
-                  bgcolor: "white",
-                  pt: 3,
-                  pb: 2,
-                  px: 3
-                }
-              }}>
+              <Accordion
+                defaultExpanded
+                disableGutters
+                elevation={0}
+                sx={{
+                  bgcolor: "transparent",
+                  "&:before": { display: "none" },
+                  "& .MuiAccordionSummary-root": {
+                    bgcolor: "white",
+                    borderBottom: "1px solid #f0f0f0",
+                    minHeight: 56,
+                    "& .MuiAccordionSummary-content": {
+                      alignItems: "center",
+                      gap: 1,
+                    },
+                  },
+                  "& .MuiAccordionDetails-root": {
+                    bgcolor: "white",
+                    pt: 3,
+                    pb: 2,
+                    px: 3,
+                  },
+                }}>
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <LinkIcon sx={{ color: "#3b82f6", fontSize: 20 }} />
-                  <Typography fontWeight={600} sx={{ color: "#1a1a1a" }}>基础设置</Typography>
+                  <Typography
+                    fontWeight={600}
+                    sx={{ color: "#1a1a1a" }}>
+                    基础设置
+                  </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
                   <Stack spacing={3}>
                     {/* 按钮文本 */}
                     <Box>
-                      <Typography 
-                        variant="body2" 
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                      <Typography
+                        variant="body2"
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         按钮文本
                       </Typography>
@@ -168,35 +178,35 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                             fontSize: "0.875rem",
                             "& fieldset": {
                               borderColor: "#e5e7eb",
-                              borderWidth: 1
+                              borderWidth: 1,
                             },
                             "&:hover": {
                               bgcolor: "#f9fafb",
-                              "& fieldset": { 
-                                borderColor: "#d1d5db"
-                              }
+                              "& fieldset": {
+                                borderColor: "#d1d5db",
+                              },
                             },
                             "&.Mui-focused": {
                               bgcolor: "white",
                               "& fieldset": {
                                 borderColor: "#3b82f6",
-                                borderWidth: 2
-                              }
-                            }
-                          }
+                                borderWidth: 2,
+                              },
+                            },
+                          },
                         }}
                       />
                     </Box>
 
                     {/* 跳转链接 */}
                     <Box>
-                      <Typography 
-                        variant="body2" 
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                      <Typography
+                        variant="body2"
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         跳转链接
                       </Typography>
@@ -213,39 +223,41 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                             fontSize: "0.875rem",
                             "& fieldset": {
                               borderColor: "#e5e7eb",
-                              borderWidth: 1
+                              borderWidth: 1,
                             },
                             "&:hover": {
                               bgcolor: "#f9fafb",
-                              "& fieldset": { 
-                                borderColor: "#d1d5db"
-                              }
+                              "& fieldset": {
+                                borderColor: "#d1d5db",
+                              },
                             },
                             "&.Mui-focused": {
                               bgcolor: "white",
                               "& fieldset": {
                                 borderColor: "#3b82f6",
-                                borderWidth: 2
-                              }
-                            }
-                          }
+                                borderWidth: 2,
+                              },
+                            },
+                          },
                         }}
                       />
                     </Box>
 
                     {/* 跳转方式 */}
                     <Box>
-                      <Typography 
-                        variant="body2" 
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                      <Typography
+                        variant="body2"
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         跳转方式
                       </Typography>
-                      <FormControl size="small" fullWidth>
+                      <FormControl
+                        size="small"
+                        fullWidth>
                         <Select
                           value={currentData.target || "_blank"}
                           onChange={(e) => updateComponentProp("target", e.target.value)}
@@ -255,21 +267,21 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                             fontSize: "0.875rem",
                             "& .MuiOutlinedInput-notchedOutline": {
                               borderColor: "#e5e7eb",
-                              borderWidth: 1
+                              borderWidth: 1,
                             },
                             "&:hover": {
                               bgcolor: "#f9fafb",
-                              "& .MuiOutlinedInput-notchedOutline": { 
-                                borderColor: "#d1d5db"
-                              }
+                              "& .MuiOutlinedInput-notchedOutline": {
+                                borderColor: "#d1d5db",
+                              },
                             },
                             "&.Mui-focused": {
                               bgcolor: "white",
                               "& .MuiOutlinedInput-notchedOutline": {
                                 borderColor: "#3b82f6",
-                                borderWidth: 2
-                              }
-                            }
+                                borderWidth: 2,
+                              },
+                            },
                           }}>
                           <MenuItem value="_blank">新窗口打开</MenuItem>
                           <MenuItem value="_self">当前窗口</MenuItem>
@@ -283,28 +295,35 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
               </Accordion>
 
               {/* 样式设置 */}
-              <Accordion disableGutters elevation={0} sx={{
-                bgcolor: "transparent",
-                "&:before": { display: "none" },
-                "& .MuiAccordionSummary-root": {
-                  bgcolor: "white",
-                  borderBottom: "1px solid #f0f0f0",
-                  minHeight: 56,
-                  "& .MuiAccordionSummary-content": {
-                    alignItems: "center",
-                    gap: 1
-                  }
-                },
-                "& .MuiAccordionDetails-root": {
-                  bgcolor: "white",
-                  pt: 3,
-                  pb: 2,
-                  px: 3
-                }
-              }}>
+              <Accordion
+                disableGutters
+                elevation={0}
+                sx={{
+                  bgcolor: "transparent",
+                  "&:before": { display: "none" },
+                  "& .MuiAccordionSummary-root": {
+                    bgcolor: "white",
+                    borderBottom: "1px solid #f0f0f0",
+                    minHeight: 56,
+                    "& .MuiAccordionSummary-content": {
+                      alignItems: "center",
+                      gap: 1,
+                    },
+                  },
+                  "& .MuiAccordionDetails-root": {
+                    bgcolor: "white",
+                    pt: 3,
+                    pb: 2,
+                    px: 3,
+                  },
+                }}>
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <ColorIcon sx={{ color: "#10b981", fontSize: 20 }} />
-                  <Typography fontWeight={600} sx={{ color: "#1a1a1a" }}>颜色设置</Typography>
+                  <Typography
+                    fontWeight={600}
+                    sx={{ color: "#1a1a1a" }}>
+                    颜色设置
+                  </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
                   <Stack spacing={3}>
@@ -312,23 +331,26 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                     <Box>
                       <Typography
                         variant="body2"
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         文字颜色
                       </Typography>
-                      <Stack direction="row" spacing={1.5} alignItems="center">
+                      <Stack
+                        direction="row"
+                        spacing={1.5}
+                        alignItems="center">
                         <Box
                           onClick={() => {
-                            const input = document.createElement('input');
-                            input.type = 'color';
-                            input.value = currentData.color || '#ffffff';
+                            const input = document.createElement("input");
+                            input.type = "color";
+                            input.value = currentData.color || "#ffffff";
                             input.onchange = (e) => {
                               const target = e.target as HTMLInputElement;
-                              updateComponentProp('color', target.value);
+                              updateComponentProp("color", target.value);
                             };
                             input.click();
                           }}
@@ -343,8 +365,8 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                             transition: "all 0.15s ease",
                             "&:hover": {
                               transform: "scale(1.1)",
-                              boxShadow: "0 0 0 2px #3b82f6, 0 4px 8px rgba(0, 0, 0, 0.15)"
-                            }
+                              boxShadow: "0 0 0 2px #3b82f6, 0 4px 8px rgba(0, 0, 0, 0.15)",
+                            },
                           }}
                         />
                         <TextField
@@ -361,22 +383,22 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                               fontFamily: "Monaco, 'Courier New', monospace",
                               "& fieldset": {
                                 borderColor: "#e5e7eb",
-                                borderWidth: 1
+                                borderWidth: 1,
                               },
                               "&:hover": {
                                 bgcolor: "#f9fafb",
-                                "& fieldset": { 
-                                  borderColor: "#d1d5db"
-                                }
+                                "& fieldset": {
+                                  borderColor: "#d1d5db",
+                                },
                               },
                               "&.Mui-focused": {
                                 bgcolor: "white",
                                 "& fieldset": {
                                   borderColor: "#3b82f6",
-                                  borderWidth: 2
-                                }
-                              }
-                            }
+                                  borderWidth: 2,
+                                },
+                              },
+                            },
                           }}
                         />
                       </Stack>
@@ -386,23 +408,26 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                     <Box>
                       <Typography
                         variant="body2"
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         背景颜色
                       </Typography>
-                      <Stack direction="row" spacing={1.5} alignItems="center">
+                      <Stack
+                        direction="row"
+                        spacing={1.5}
+                        alignItems="center">
                         <Box
                           onClick={() => {
-                            const input = document.createElement('input');
-                            input.type = 'color';
-                            input.value = currentData.backgroundColor || '#4f46e5';
+                            const input = document.createElement("input");
+                            input.type = "color";
+                            input.value = currentData.backgroundColor || "#4f46e5";
                             input.onchange = (e) => {
                               const target = e.target as HTMLInputElement;
-                              updateComponentProp('backgroundColor', target.value);
+                              updateComponentProp("backgroundColor", target.value);
                             };
                             input.click();
                           }}
@@ -417,8 +442,8 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                             transition: "all 0.15s ease",
                             "&:hover": {
                               transform: "scale(1.1)",
-                              boxShadow: "0 0 0 2px #3b82f6, 0 4px 8px rgba(0, 0, 0, 0.15)"
-                            }
+                              boxShadow: "0 0 0 2px #3b82f6, 0 4px 8px rgba(0, 0, 0, 0.15)",
+                            },
                           }}
                         />
                         <TextField
@@ -435,22 +460,22 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                               fontFamily: "Monaco, 'Courier New', monospace",
                               "& fieldset": {
                                 borderColor: "#e5e7eb",
-                                borderWidth: 1
+                                borderWidth: 1,
                               },
                               "&:hover": {
                                 bgcolor: "#f9fafb",
-                                "& fieldset": { 
-                                  borderColor: "#d1d5db"
-                                }
+                                "& fieldset": {
+                                  borderColor: "#d1d5db",
+                                },
                               },
                               "&.Mui-focused": {
                                 bgcolor: "white",
                                 "& fieldset": {
                                   borderColor: "#3b82f6",
-                                  borderWidth: 2
-                                }
-                              }
-                            }
+                                  borderWidth: 2,
+                                },
+                              },
+                            },
                           }}
                         />
                       </Stack>
@@ -460,28 +485,35 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
               </Accordion>
 
               {/* 尺寸和形状 */}
-              <Accordion disableGutters elevation={0} sx={{
-                bgcolor: "transparent",
-                "&:before": { display: "none" },
-                "& .MuiAccordionSummary-root": {
-                  bgcolor: "white",
-                  borderBottom: "1px solid #f0f0f0",
-                  minHeight: 56,
-                  "& .MuiAccordionSummary-content": {
-                    alignItems: "center",
-                    gap: 1
-                  }
-                },
-                "& .MuiAccordionDetails-root": {
-                  bgcolor: "white",
-                  pt: 3,
-                  pb: 2,
-                  px: 3
-                }
-              }}>
+              <Accordion
+                disableGutters
+                elevation={0}
+                sx={{
+                  bgcolor: "transparent",
+                  "&:before": { display: "none" },
+                  "& .MuiAccordionSummary-root": {
+                    bgcolor: "white",
+                    borderBottom: "1px solid #f0f0f0",
+                    minHeight: 56,
+                    "& .MuiAccordionSummary-content": {
+                      alignItems: "center",
+                      gap: 1,
+                    },
+                  },
+                  "& .MuiAccordionDetails-root": {
+                    bgcolor: "white",
+                    pt: 3,
+                    pb: 2,
+                    px: 3,
+                  },
+                }}>
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <SettingsIcon sx={{ color: "#f59e0b", fontSize: 20 }} />
-                  <Typography fontWeight={600} sx={{ color: "#1a1a1a" }}>尺寸和形状</Typography>
+                  <Typography
+                    fontWeight={600}
+                    sx={{ color: "#1a1a1a" }}>
+                    尺寸和形状
+                  </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
                   <Stack spacing={3}>
@@ -489,11 +521,11 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                     <Box>
                       <Typography
                         variant="body2"
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         按钮宽度
                       </Typography>
@@ -505,65 +537,63 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                         <FormControlLabel
                           value="100%"
                           control={
-                            <Radio 
-                              size="small" 
-                              sx={{ 
+                            <Radio
+                              size="small"
+                              sx={{
                                 color: "#d1d5db",
-                                "&.Mui-checked": { 
-                                  color: "#3b82f6" 
+                                "&.Mui-checked": {
+                                  color: "#3b82f6",
                                 },
                                 "& .MuiSvgIcon-root": {
-                                  fontSize: 20
-                                }
-                              }} 
+                                  fontSize: 20,
+                                },
+                              }}
                             />
                           }
                           label={
-                            <Typography 
-                              fontSize="0.875rem" 
+                            <Typography
+                              fontSize="0.875rem"
                               color="#374151"
-                              fontWeight={500}
-                            >
+                              fontWeight={500}>
                               全宽
                             </Typography>
                           }
-                          sx={{ 
+                          sx={{
                             mx: 0,
                             "& .MuiFormControlLabel-label": {
-                              ml: 0.5
-                            }
+                              ml: 0.5,
+                            },
                           }}
                         />
                         <FormControlLabel
                           value="auto"
                           control={
-                            <Radio 
-                              size="small" 
-                              sx={{ 
+                            <Radio
+                              size="small"
+                              sx={{
                                 color: "#d1d5db",
-                                "&.Mui-checked": { 
-                                  color: "#3b82f6" 
+                                "&.Mui-checked": {
+                                  color: "#3b82f6",
                                 },
                                 "& .MuiSvgIcon-root": {
-                                  fontSize: 20
-                                }
-                              }} 
+                                  fontSize: 20,
+                                },
+                              }}
                             />
                           }
                           label={
-                            <Typography 
-                              fontSize="0.875rem" 
+                            <Typography
+                              fontSize="0.875rem"
                               color="#374151"
-                              fontWeight={500}
-                            >
+                              fontWeight={500}>
                               自适应
                             </Typography>
                           }
-                          sx={{ 
+                          sx={{
                             mx: 0,
                             "& .MuiFormControlLabel-label": {
-                              ml: 0.5
-                            }
+                              ml: 0.5,
+                            },
                           }}
                         />
                       </RadioGroup>
@@ -571,17 +601,20 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
 
                     {/* 边框圆角 */}
                     <Box>
-                      <Typography 
-                        variant="body2" 
-                        fontWeight={500} 
-                        sx={{ 
-                          mb: 1.5, 
+                      <Typography
+                        variant="body2"
+                        fontWeight={500}
+                        sx={{
+                          mb: 1.5,
                           color: "#374151",
-                          fontSize: "0.875rem"
+                          fontSize: "0.875rem",
                         }}>
                         边框圆角
                       </Typography>
-                      <Stack direction="row" spacing={1} alignItems="center">
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        alignItems="center">
                         <TextField
                           size="small"
                           value={currentData.borderRadius || 8}
@@ -595,61 +628,71 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                               fontSize: "0.875rem",
                               "& fieldset": {
                                 borderColor: "#e5e7eb",
-                                borderWidth: 1
+                                borderWidth: 1,
                               },
                               "&:hover": {
                                 bgcolor: "#f9fafb",
-                                "& fieldset": { 
-                                  borderColor: "#d1d5db"
-                                }
+                                "& fieldset": {
+                                  borderColor: "#d1d5db",
+                                },
                               },
                               "&.Mui-focused": {
                                 bgcolor: "white",
                                 "& fieldset": {
                                   borderColor: "#3b82f6",
-                                  borderWidth: 2
-                                }
-                              }
-                            }
+                                  borderWidth: 2,
+                                },
+                              },
+                            },
                           }}
                         />
-                        <IconButton 
-                          size="small" 
-                          onClick={() => updateComponentProp("borderRadius", Math.max(0, (currentData.borderRadius || 8) - 1))}
-                          sx={{ 
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            updateComponentProp("borderRadius", Math.max(0, (currentData.borderRadius || 8) - 1))
+                          }
+                          sx={{
                             bgcolor: "#f3f4f6",
                             border: "1px solid #e5e7eb",
                             borderRadius: 2,
                             width: 32,
                             height: 32,
                             color: "#6b7280",
-                            "&:hover": { 
+                            "&:hover": {
                               bgcolor: "#e5e7eb",
                               color: "#374151",
-                              transform: "scale(1.05)"
+                              transform: "scale(1.05)",
                             },
-                            transition: "all 0.15s ease"
+                            transition: "all 0.15s ease",
                           }}>
-                          <Typography fontSize="16px" fontWeight={500}>-</Typography>
+                          <Typography
+                            fontSize="16px"
+                            fontWeight={500}>
+                            -
+                          </Typography>
                         </IconButton>
-                        <IconButton 
-                          size="small" 
+                        <IconButton
+                          size="small"
                           onClick={() => updateComponentProp("borderRadius", (currentData.borderRadius || 8) + 1)}
-                          sx={{ 
+                          sx={{
                             bgcolor: "#f3f4f6",
                             border: "1px solid #e5e7eb",
                             borderRadius: 2,
                             width: 32,
                             height: 32,
                             color: "#6b7280",
-                            "&:hover": { 
+                            "&:hover": {
                               bgcolor: "#e5e7eb",
                               color: "#374151",
-                              transform: "scale(1.05)"
+                              transform: "scale(1.05)",
                             },
-                            transition: "all 0.15s ease"
+                            transition: "all 0.15s ease",
                           }}>
-                          <Typography fontSize="16px" fontWeight={500}>+</Typography>
+                          <Typography
+                            fontSize="16px"
+                            fontWeight={500}>
+                            +
+                          </Typography>
                         </IconButton>
                       </Stack>
                     </Box>
@@ -661,11 +704,12 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
         </Box>
 
         {/* 底部操作 */}
-        <Box sx={{ 
-          borderTop: "1px solid rgba(0, 0, 0, 0.06)", 
-          bgcolor: "white",
-          p: 3
-        }}>
+        <Box
+          sx={{
+            borderTop: "1px solid rgba(0, 0, 0, 0.06)",
+            bgcolor: "white",
+            p: 3,
+          }}>
           <Button
             variant="outlined"
             fullWidth
@@ -702,8 +746,8 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
                 bgcolor: "#f3f4f6",
                 color: "#374151",
                 transform: "translateY(-1px)",
-                boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)"
-              }
+                boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+              },
             }}>
             重置为默认值
           </Button>
