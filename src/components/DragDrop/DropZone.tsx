@@ -1,15 +1,16 @@
 import React, { useRef, useEffect } from "react";
 import { useDrop } from "react-dnd";
 import { Box } from "@/common/mui";
-import { DragItemType, DraggedEmailComponent } from "@/types/dragDrop";
+import { DragItemType } from "@/types/dragDrop";
 
 interface DropZoneProps {
   onDrop: (item: any) => void;
   index: number;
   small?: boolean;
+  children?: React.ReactNode;
 }
 
-export const DropZone: React.FC<DropZoneProps> = ({ onDrop, small }) => {
+export const DropZone: React.FC<DropZoneProps> = ({ onDrop, small, children }) => {
   const dropRef = useRef<HTMLDivElement>(null);
   const [{ isOver, canDrop }, drop] = useDrop({
     accept: DragItemType.EMAIL_COMPONENT,
@@ -32,18 +33,21 @@ export const DropZone: React.FC<DropZoneProps> = ({ onDrop, small }) => {
       ref={dropRef}
       sx={{
         position: "relative",
-        minHeight: small ? "20px" : "120px",
+        minHeight: small ? "20px" : children ? "auto" : "120px",
         width: "100%",
         backgroundColor: showHover ? "rgba(0, 123, 255, 0.1)" : "transparent",
-        border: showDropZone ? (showHover ? "2px dashed #007bff" : (small ? "1px dashed #dee2e6" : "2px dashed #dee2e6")) : "none",
+        border: showDropZone ? (showHover ? "2px dashed #007bff" : small ? "1px dashed #dee2e6" : "2px dashed #dee2e6") : "none",
         borderRadius: 1,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         transition: "all 0.2s ease",
       }}>
-      {/* 空状态占位符 - 只在没有children时显示 */}
-      {!small && showHover && (
+      {/* 渲染children（如EmptyState组件） */}
+      {children}
+      
+      {/* 拖拽提示 - 只在没有children且拖拽悬停时显示 */}
+      {!children && !small && showHover && (
         <Box
           sx={{
             color: "#6c757d",
@@ -55,7 +59,7 @@ export const DropZone: React.FC<DropZoneProps> = ({ onDrop, small }) => {
             position: "absolute",
             zIndex: 1,
           }}>
-          {showHover ? "松开鼠标放置组件" : "拖动添加组件"}
+          松开鼠标放置组件
         </Box>
       )}
     </Box>

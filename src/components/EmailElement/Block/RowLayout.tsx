@@ -12,12 +12,7 @@ interface EmailRowLayoutProps {
   children?: React.ReactNode[];
 }
 
-export default function EmailRowLayout({
-  columns = [1],
-  minHeight = 80,
-  backgroundColor = "rgb(251,146,60,0.6)",
-  children = [],
-}: EmailRowLayoutProps) {
+export default function EmailRowLayout({ columns = [1], minHeight = 80, backgroundColor = "rgb(251,146,60,0.6)", children = [] }: EmailRowLayoutProps) {
   // 计算总权重
   const totalWeight = columns.reduce((sum, weight) => sum + weight, 0);
 

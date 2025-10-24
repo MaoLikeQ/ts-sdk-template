@@ -1,7 +1,7 @@
 /**
  * 文档Store相关类型
  */
-import type { ComponentData } from '../component';
+import type { ComponentData } from "../component";
 
 /**
  * 文档快照接口（用于历史记录）
@@ -14,4 +14,3 @@ export interface DocumentSnapshot {
   /** 时间戳 */
   timestamp: number;
 }
-

@@ -15,4 +15,3 @@ export interface DragState {
   /** 目标索引位置 */
   targetIndex?: number;
 }
-

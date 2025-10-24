@@ -15,17 +15,17 @@ export default function Setting() {
   // 使用新的Store Hooks
   const documentStore = useDocumentStore();
   const uiStore = useUIStore();
-  
+
   const { components } = useSnapshot(documentStore);
-  const { selectedComponentId, isSettingPanelOpen: isSettingPanelOpenFromStore } = useSnapshot(uiStore);
-  
+  const { selectedComponentId } = useSnapshot(uiStore);
+
   const [open, setOpen] = useState(true);
   const currentComponentIdRef = useRef<string | undefined>(undefined);
 
   // 当组件卸载时，确保设置面板状态为关闭
   useEffect(() => {
     return () => {
-      uiStore.closeSettingPanel();
+      uiStore.isSettingPanelOpen = false;
     };
   }, [uiStore]);
 
@@ -35,13 +35,13 @@ export default function Setting() {
       // 如果是同一个组件但设置面板已关闭，重新打开
       if (selectedComponentId === currentComponentIdRef.current && !open) {
         setOpen(true);
-        uiStore.openSettingPanel();
+        uiStore.isSettingPanelOpen = true;
       }
       // 如果是不同的组件，重新打开设置面板
       else if (selectedComponentId !== currentComponentIdRef.current) {
         currentComponentIdRef.current = selectedComponentId;
         setOpen(true);
-        uiStore.openSettingPanel();
+        uiStore.isSettingPanelOpen = true;
       }
     }
   }, [selectedComponentId, open, uiStore]);
@@ -49,9 +49,9 @@ export default function Setting() {
   // 同步本地 open 状态到 uiStore
   useEffect(() => {
     if (open) {
-      uiStore.openSettingPanel();
+      uiStore.isSettingPanelOpen = true;
     } else {
-      uiStore.closeSettingPanel();
+      uiStore.isSettingPanelOpen = false;
     }
   }, [open, uiStore]);
   console.log("渲染：");
@@ -70,8 +70,8 @@ export default function Setting() {
         onClose={() => {
           setOpen(false);
           // 关闭设置面板时清除组件选中状态
-          uiStore.deselectComponent();
-          uiStore.closeSettingPanel();
+          uiStore.selectedComponentId = undefined;
+          uiStore.isSettingPanelOpen = false;
         }}
         componentId={selectedComponentId}
       />

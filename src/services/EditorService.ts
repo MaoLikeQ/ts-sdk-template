@@ -1,6 +1,6 @@
-import { UIStore } from '@/store/UIStore';
-import { DragDropStore } from '@/store/DragDropStore';
-import { EditorMode } from '@/types/store';
+import type { IUIStore } from "@/store/UIStore";
+import type { IDragDropStore } from "@/store/DragDropStore";
+import type { EditorMode } from "@/types/store";
 
 /**
  * 编辑器服务
@@ -8,8 +8,8 @@ import { EditorMode } from '@/types/store';
  */
 export class EditorService {
   constructor(
-    private uiStore: UIStore,
-    private dragDropStore: DragDropStore
+    private uiStore: IUIStore,
+    private dragDropStore: IDragDropStore
   ) {}
 
   // ========== 组件选择相关 ==========
@@ -18,11 +18,11 @@ export class EditorService {
    * 选择组件
    */
   selectComponent(componentId?: string): void {
-    this.uiStore.selectComponent(componentId);
-    
+    this.uiStore.selectedComponentId = componentId;
+
     // 选择组件时打开设置面板
     if (componentId) {
-      this.uiStore.openSettingPanel();
+      this.uiStore.isSettingPanelOpen = true;
     }
   }
 
@@ -30,8 +30,8 @@ export class EditorService {
    * 取消选择组件
    */
   deselectComponent(): void {
-    this.uiStore.deselectComponent();
-    this.uiStore.closeSettingPanel();
+    this.uiStore.selectedComponentId = undefined;
+    this.uiStore.isSettingPanelOpen = false;
   }
 
   /**
@@ -47,10 +47,10 @@ export class EditorService {
    * 设置编辑器模式
    */
   setMode(mode: EditorMode): void {
-    this.uiStore.setMode(mode);
-    
+    this.uiStore.mode = mode;
+
     // 切换到预览模式时，取消选中并关闭设置面板
-    if (mode === 'preview') {
+    if (mode === "preview") {
       this.deselectComponent();
     }
   }
@@ -59,14 +59,14 @@ export class EditorService {
    * 切换到编辑模式
    */
   switchToEditMode(): void {
-    this.uiStore.switchToEditMode();
+    this.uiStore.mode = "edit";
   }
 
   /**
    * 切换到预览模式
    */
   switchToPreviewMode(): void {
-    this.uiStore.switchToPreviewMode();
+    this.uiStore.mode = "preview";
     this.deselectComponent();
   }
 
@@ -81,14 +81,14 @@ export class EditorService {
    * 检查是否为编辑模式
    */
   isEditMode(): boolean {
-    return this.uiStore.isEditMode();
+    return this.uiStore.mode === "edit";
   }
 
   /**
    * 检查是否为预览模式
    */
   isPreviewMode(): boolean {
-    return this.uiStore.isPreviewMode();
+    return this.uiStore.mode === "preview";
   }
 
   // ========== 设置面板相关 ==========
@@ -97,21 +97,21 @@ export class EditorService {
    * 打开设置面板
    */
   openSettingPanel(): void {
-    this.uiStore.openSettingPanel();
+    this.uiStore.isSettingPanelOpen = true;
   }
 
   /**
    * 关闭设置面板
    */
   closeSettingPanel(): void {
-    this.uiStore.closeSettingPanel();
+    this.uiStore.isSettingPanelOpen = false;
   }
 
   /**
    * 切换设置面板状态
    */
   toggleSettingPanel(): void {
-    this.uiStore.toggleSettingPanel();
+    this.uiStore.isSettingPanelOpen = !this.uiStore.isSettingPanelOpen;
   }
 
   /**
@@ -127,42 +127,50 @@ export class EditorService {
    * 开始拖拽
    */
   startDrag(sourceId?: string): void {
-    this.dragDropStore.startDrag(sourceId);
+    this.dragDropStore.dragState.isDragging = true;
+    this.dragDropStore.dragState.sourceId = sourceId;
   }
 
   /**
    * 结束拖拽
    */
   endDrag(): void {
-    this.dragDropStore.endDrag();
+    this.dragDropStore.dragState.isDragging = false;
+    this.dragDropStore.dragState.sourceId = undefined;
+    this.dragDropStore.dragState.targetParentId = undefined;
+    this.dragDropStore.dragState.targetIndex = undefined;
   }
 
   /**
    * 设置拖拽目标
    */
   setDragTarget(parentId?: string, index?: number): void {
-    this.dragDropStore.setTarget(parentId, index);
+    this.dragDropStore.dragState.targetParentId = parentId;
+    this.dragDropStore.dragState.targetIndex = index;
   }
 
   /**
    * 检查是否正在拖拽
    */
   isDragging(): boolean {
-    return this.dragDropStore.isDragging();
+    return this.dragDropStore.dragState.isDragging;
   }
 
   /**
    * 获取拖拽源ID
    */
   getDragSourceId(): string | undefined {
-    return this.dragDropStore.getSourceId();
+    return this.dragDropStore.dragState.sourceId;
   }
 
   /**
    * 获取拖拽目标
    */
   getDragTarget(): { parentId?: string; index?: number } {
-    return this.dragDropStore.getTarget();
+    return {
+      parentId: this.dragDropStore.dragState.targetParentId,
+      index: this.dragDropStore.dragState.targetIndex,
+    };
   }
 
   // ========== 其他UI状态 ==========
@@ -171,15 +179,21 @@ export class EditorService {
    * 切换控制面板状态
    */
   toggleControlPanel(): void {
-    this.uiStore.toggleControlPanel();
+    this.uiStore.isControlPanelExpanded = !this.uiStore.isControlPanelExpanded;
   }
 
   /**
    * 重置所有UI状态
    */
   resetUIState(): void {
-    this.uiStore.reset();
-    this.dragDropStore.reset();
+    this.uiStore.selectedComponentId = undefined;
+    this.uiStore.mode = "edit";
+    this.uiStore.isSettingPanelOpen = false;
+    this.uiStore.isControlPanelExpanded = true;
+
+    this.dragDropStore.dragState.isDragging = false;
+    this.dragDropStore.dragState.sourceId = undefined;
+    this.dragDropStore.dragState.targetParentId = undefined;
+    this.dragDropStore.dragState.targetIndex = undefined;
   }
 }
-

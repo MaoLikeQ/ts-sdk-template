@@ -1,5 +1,5 @@
-import React, { createContext, useContext } from 'react';
-import { ServiceRegistry } from '@/services/ServiceRegistry';
+import React, { createContext, useContext } from "react";
+import { ServiceRegistry } from "@/services/ServiceRegistry";
 
 /**
  * Service Context
@@ -19,15 +19,8 @@ interface ServiceProviderProps {
  * Service Provider
  * 在组件树顶层提供ServiceRegistry
  */
-export const ServiceProvider: React.FC<ServiceProviderProps> = ({
-  serviceRegistry,
-  children,
-}) => {
-  return (
-    <ServiceContext.Provider value={serviceRegistry}>
-      {children}
-    </ServiceContext.Provider>
-  );
+export const ServiceProvider: React.FC<ServiceProviderProps> = ({ serviceRegistry, children }) => {
+  return <ServiceContext.Provider value={serviceRegistry}>{children}</ServiceContext.Provider>;
 };
 
 /**
@@ -36,13 +29,11 @@ export const ServiceProvider: React.FC<ServiceProviderProps> = ({
  */
 export function useServiceRegistry(): ServiceRegistry {
   const serviceRegistry = useContext(ServiceContext);
-  
+
   if (!serviceRegistry) {
-    throw new Error(
-      'useServiceRegistry must be used within a ServiceProvider'
-    );
+    throw new Error("useServiceRegistry must be used within a ServiceProvider");
   }
-  
+
   return serviceRegistry;
 }
 
@@ -101,4 +92,3 @@ export function useDragDropStore() {
   const serviceRegistry = useServiceRegistry();
   return serviceRegistry.getDragDropStore();
 }
-

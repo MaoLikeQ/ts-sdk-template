@@ -15,4 +15,3 @@ export interface TemplateMetadata {
   /** 版本号 */
   version: string;
 }
-

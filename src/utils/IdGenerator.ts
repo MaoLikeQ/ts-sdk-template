@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from "uuid";
 
 /**
  * ID生成器工具类
@@ -26,4 +26,3 @@ export class IdGenerator {
     return uuidRegex.test(id);
   }
 }
-

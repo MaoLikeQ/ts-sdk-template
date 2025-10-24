@@ -1,7 +1,7 @@
-import { ComponentData } from '@/types/component';
-import { ComponentType, PropsOfComponent, defaultComponentProps } from '@/types/component';
-import { DocumentStore } from '@/store/DocumentStore';
-import { IdGenerator } from '@/utils/IdGenerator';
+import { ComponentData } from "@/types/component";
+import { ComponentType, PropsOfComponent, defaultComponentProps } from "@/types/component";
+import type { IDocumentStore } from "@/store/DocumentStore";
+import { IdGenerator } from "@/utils/idGenerator";
 
 /**
  * 文档服务
@@ -9,40 +9,33 @@ import { IdGenerator } from '@/utils/IdGenerator';
  * 替代原有的TemplateEditor静态类
  */
 export class DocumentService {
-  constructor(private documentStore: DocumentStore) {}
+  constructor(private documentStore: IDocumentStore) {}
 
   /**
    * 创建组件
    */
-  createComponent<T extends ComponentType>(
-    type: T,
-    props?: Partial<PropsOfComponent<T>>
-  ): ComponentData<T> {
+  createComponent<T extends ComponentType>(type: T, props?: Partial<PropsOfComponent<T>>): ComponentData<T> {
     const defaultProps = defaultComponentProps[type];
-    const component: ComponentData<T> = {
+    const componentData: ComponentData<T> = {
       id: IdGenerator.generate(),
       type,
       data: { ...defaultProps, ...props } as PropsOfComponent<T>,
       children: [],
       index: 0,
     };
-    return component;
+    return componentData;
   }
 
   /**
-   * 添加组件到指定位置
+   * 添加组件到文档
    */
-  addComponent(
-    component: ComponentData,
-    parentId?: string,
-    index?: number
-  ): boolean {
+  addComponent(component: ComponentData, parentId?: string, index?: number): boolean {
     try {
       // 设置组件的父子关系
       if (parentId) {
         component.parentId = parentId;
-        const parent = this.documentStore.getComponent(parentId);
-        
+        const parent = this.documentStore.components[parentId];
+
         if (!parent) {
           console.error(`Parent component ${parentId} not found`);
           return false;
@@ -54,12 +47,10 @@ export class DocumentService {
 
         // 更新后续兄弟组件的索引
         this.updateChildrenIndices(parentId);
-        this.documentStore.setComponent(parent);
       } else {
         // 添加到根级
         delete component.parentId;
-        const insertIndex =
-          index !== undefined ? index : this.documentStore.rootComponentIds.length;
+        const insertIndex = index !== undefined ? index : this.documentStore.rootComponentIds.length;
         this.documentStore.rootComponentIds.splice(insertIndex, 0, component.id);
         component.index = insertIndex;
 
@@ -68,12 +59,12 @@ export class DocumentService {
       }
 
       // 存储组件
-      this.documentStore.setComponent(component);
-      this.documentStore.updateTimestamp();
+      this.documentStore.components[component.id] = component;
+      this.documentStore.meta.updatedAt = new Date().toISOString();
 
       return true;
     } catch (error) {
-      console.error('Error adding component:', error);
+      console.error("Error adding component:", error);
       return false;
     }
   }
@@ -82,17 +73,17 @@ export class DocumentService {
    * 删除组件（递归删除子组件）
    */
   removeComponent(componentId: string): boolean {
-    const component = this.documentStore.getComponent(componentId);
+    const component = this.documentStore.components[componentId];
     if (!component) return false;
 
     try {
       // 递归删除所有子组件
       this.deleteRecursively(componentId);
 
-      this.documentStore.updateTimestamp();
+      this.documentStore.meta.updatedAt = new Date().toISOString();
       return true;
     } catch (error) {
-      console.error('Error removing component:', error);
+      console.error("Error removing component:", error);
       return false;
     }
   }
@@ -100,11 +91,8 @@ export class DocumentService {
   /**
    * 更新组件数据
    */
-  updateComponent<T extends ComponentType>(
-    componentId: string,
-    updates: Partial<{ type: T; data: Partial<PropsOfComponent<T>> }>
-  ): boolean {
-    const component = this.documentStore.getComponent(componentId);
+  updateComponent<T extends ComponentType>(componentId: string, updates: Partial<{ type: T; data: Partial<PropsOfComponent<T>> }>): boolean {
+    const component = this.documentStore.components[componentId];
     if (!component) return false;
 
     try {
@@ -115,11 +103,10 @@ export class DocumentService {
         component.type = updates.type;
       }
 
-      this.documentStore.setComponent(component);
-      this.documentStore.updateTimestamp();
+      this.documentStore.meta.updatedAt = new Date().toISOString();
       return true;
     } catch (error) {
-      console.error('Error updating component:', error);
+      console.error("Error updating component:", error);
       return false;
     }
   }
@@ -127,17 +114,13 @@ export class DocumentService {
   /**
    * 移动组件到新位置
    */
-  moveComponent(
-    componentId: string,
-    newParentId?: string,
-    newIndex?: number
-  ): boolean {
-    const component = this.documentStore.getComponent(componentId);
+  moveComponent(componentId: string, newParentId?: string, newIndex?: number): boolean {
+    const component = this.documentStore.components[componentId];
     if (!component) return false;
 
     // 防止循环引用
     if (newParentId && this.isDescendant(newParentId, componentId)) {
-      console.error('Cannot move component: circular reference detected');
+      console.error("Cannot move component: circular reference detected");
       return false;
     }
 
@@ -148,10 +131,10 @@ export class DocumentService {
       // 移动到新位置
       this.addToParent(component, newParentId, newIndex);
 
-      this.documentStore.updateTimestamp();
+      this.documentStore.meta.updatedAt = new Date().toISOString();
       return true;
     } catch (error) {
-      console.error('Error moving component:', error);
+      console.error("Error moving component:", error);
       return false;
     }
   }
@@ -160,45 +143,43 @@ export class DocumentService {
    * 获取组件
    */
   getComponent(componentId: string): ComponentData | undefined {
-    return this.documentStore.getComponent(componentId);
+    return this.documentStore.components[componentId];
   }
 
   /**
    * 获取子组件列表
    */
   getChildren(componentId: string): ComponentData[] {
-    const component = this.documentStore.getComponent(componentId);
+    const component = this.documentStore.components[componentId];
     if (!component) return [];
 
-    return component.children
-      .map((id) => this.documentStore.getComponent(id))
-      .filter((c): c is ComponentData => c !== undefined);
+    return component.children.map((id) => this.documentStore.components[id]).filter((c): c is ComponentData => c !== undefined);
   }
 
   /**
    * 获取父组件
    */
   getParent(componentId: string): ComponentData | undefined {
-    const component = this.documentStore.getComponent(componentId);
+    const component = this.documentStore.components[componentId];
     if (!component || !component.parentId) return undefined;
-    return this.documentStore.getComponent(component.parentId);
+    return this.documentStore.components[component.parentId];
   }
 
   /**
    * 获取根级组件列表
    */
   getRootComponents(): ComponentData[] {
-    return this.documentStore.getRootComponents();
+    return this.documentStore.rootComponentIds.map((id) => this.documentStore.components[id]).filter(Boolean);
   }
 
   /**
    * 检查是否为后代组件
    */
   isDescendant(ancestorId: string, descendantId: string): boolean {
-    let current = this.documentStore.getComponent(descendantId);
+    let current = this.documentStore.components[descendantId];
     while (current && current.parentId) {
       if (current.parentId === ancestorId) return true;
-      current = this.documentStore.getComponent(current.parentId);
+      current = this.documentStore.components[current.parentId];
     }
     return false;
   }
@@ -207,21 +188,29 @@ export class DocumentService {
    * 清空所有数据
    */
   clear(): void {
-    this.documentStore.clear();
+    this.documentStore.components = {};
+    this.documentStore.rootComponentIds = [];
+    this.documentStore.meta.updatedAt = new Date().toISOString();
   }
 
   /**
    * 获取完整的数据快照
    */
   getSnapshot() {
-    return this.documentStore.getSnapshot();
+    return {
+      components: JSON.parse(JSON.stringify(this.documentStore.components)),
+      rootComponentIds: [...this.documentStore.rootComponentIds],
+      timestamp: Date.now(),
+    };
   }
 
   /**
    * 从快照恢复数据
    */
   restoreFromSnapshot(snapshot: any): void {
-    this.documentStore.restoreSnapshot(snapshot);
+    this.documentStore.components = snapshot.components;
+    this.documentStore.rootComponentIds = snapshot.rootComponentIds;
+    this.documentStore.meta.updatedAt = new Date().toISOString();
   }
 
   // ========== 私有辅助方法 ==========
@@ -230,7 +219,7 @@ export class DocumentService {
    * 递归删除组件
    */
   private deleteRecursively(id: string): void {
-    const component = this.documentStore.getComponent(id);
+    const component = this.documentStore.components[id];
     if (!component) return;
 
     // 先删除所有子组件
@@ -240,7 +229,7 @@ export class DocumentService {
     this.removeFromParent(component);
 
     // 删除组件数据
-    this.documentStore.deleteComponent(id);
+    delete this.documentStore.components[id];
   }
 
   /**
@@ -248,13 +237,12 @@ export class DocumentService {
    */
   private removeFromParent(component: ComponentData): void {
     if (component.parentId) {
-      const parent = this.documentStore.getComponent(component.parentId);
+      const parent = this.documentStore.components[component.parentId];
       if (parent) {
         const childIndex = parent.children.indexOf(component.id);
         if (childIndex !== -1) {
           parent.children.splice(childIndex, 1);
           this.updateChildrenIndices(component.parentId);
-          this.documentStore.setComponent(parent);
         }
       }
     } else {
@@ -270,45 +258,36 @@ export class DocumentService {
   /**
    * 添加到父组件
    */
-  private addToParent(
-    component: ComponentData,
-    parentId?: string,
-    index?: number
-  ): void {
+  private addToParent(component: ComponentData, parentId?: string, index?: number): void {
     if (parentId) {
       component.parentId = parentId;
-      const parent = this.documentStore.getComponent(parentId);
+      const parent = this.documentStore.components[parentId];
       if (parent) {
         const insertIndex = index !== undefined ? index : parent.children.length;
         parent.children.splice(insertIndex, 0, component.id);
         component.index = insertIndex;
         this.updateChildrenIndices(parentId);
-        this.documentStore.setComponent(parent);
       }
     } else {
       delete component.parentId;
-      const insertIndex =
-        index !== undefined ? index : this.documentStore.rootComponentIds.length;
+      const insertIndex = index !== undefined ? index : this.documentStore.rootComponentIds.length;
       this.documentStore.rootComponentIds.splice(insertIndex, 0, component.id);
       component.index = insertIndex;
       this.updateRootIndices();
     }
-
-    this.documentStore.setComponent(component);
   }
 
   /**
    * 更新子组件的索引
    */
   private updateChildrenIndices(parentId: string): void {
-    const parent = this.documentStore.getComponent(parentId);
+    const parent = this.documentStore.components[parentId];
     if (!parent) return;
 
     parent.children.forEach((childId, index) => {
-      const child = this.documentStore.getComponent(childId);
+      const child = this.documentStore.components[childId];
       if (child) {
         child.index = index;
-        this.documentStore.setComponent(child);
       }
     });
   }
@@ -318,12 +297,10 @@ export class DocumentService {
    */
   private updateRootIndices(): void {
     this.documentStore.rootComponentIds.forEach((componentId, index) => {
-      const component = this.documentStore.getComponent(componentId);
+      const component = this.documentStore.components[componentId];
       if (component) {
         component.index = index;
-        this.documentStore.setComponent(component);
       }
     });
   }
 }
-

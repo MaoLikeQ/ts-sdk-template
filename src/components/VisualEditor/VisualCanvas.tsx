@@ -22,7 +22,7 @@ export const VisualCanvas: React.FC = () => {
   // 处理点击空白区域取消选中
   const handleCanvasClick = (e: React.MouseEvent) => {
     if (isEditMode && e.target === e.currentTarget) {
-      uiStore.deselectComponent();
+      uiStore.selectedComponentId = undefined;
     }
   };
   return (

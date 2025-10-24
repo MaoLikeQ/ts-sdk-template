@@ -1,6 +1,6 @@
 /**
  * Types统一导出
- * 
+ *
  * 📦 类型模块组织结构：
  * - editor/    编辑器配置、主题、回调
  * - component/ 组件类型、属性、数据
@@ -11,20 +11,19 @@
  */
 
 // ============ 编辑器相关 ============
-export * from './editor';
+export * from "./editor";
 
 // ============ 组件相关 ============
-export * from './component';
+export * from "./component";
 
 // ============ Store相关 ============
-export * from './store';
+export * from "./store";
 
 // ============ 模板相关 ============
-export * from './template';
+export * from "./template";
 
 // ============ 上传相关 ============
-export * from './upload';
+export * from "./upload";
 
 // ============ 拖拽相关 ============
-export * from './dragDrop';
-
+export * from "./dragDrop";

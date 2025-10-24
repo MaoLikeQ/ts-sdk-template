@@ -1,8 +1,8 @@
 /**
  * 组件数据结构类型
  */
-import type { ComponentType } from './ComponentTypes';
-import type { ComponentPropsMap } from './ComponentProps';
+import type { ComponentType } from "./ComponentTypes";
+import type { ComponentPropsMap } from "./ComponentProps";
 
 /**
  * 组件数据接口（类型安全版本）
@@ -21,4 +21,3 @@ export interface ComponentData<T extends ComponentType = ComponentType> {
   /** 在父组件中的位置索引 */
   index: number;
 }
-

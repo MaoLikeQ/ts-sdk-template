@@ -14,4 +14,3 @@ export interface IEmailEditor {
   // redo(): boolean;
   // destroy(): void;
 }
-

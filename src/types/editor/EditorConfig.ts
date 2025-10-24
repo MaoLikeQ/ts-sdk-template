@@ -1,10 +1,10 @@
 /**
  * 编辑器配置类型
  */
-import type { EmailEditorTheme } from './EditorTheme';
-import type { EmailEditorCallbacks } from './EditorCallbacks';
-import type { EmailTemplate } from '../template';
-import type { UploadConfig } from '../upload';
+import type { EmailEditorTheme } from "./EditorTheme";
+import type { EmailEditorCallbacks } from "./EditorCallbacks";
+import type { EmailTemplate } from "../template";
+import type { UploadConfig } from "../upload";
 
 /**
  * 邮件编辑器配置接口
@@ -35,4 +35,3 @@ export interface DragDropEditorConfig extends EmailEditorConfig {
   /** 是否显示拖放提示 */
   showDropHints?: boolean;
 }
-

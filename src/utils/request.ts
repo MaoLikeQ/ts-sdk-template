@@ -39,9 +39,7 @@ export default class Request {
         fullURL = url;
       } else {
         // 改进 URL 拼接，避免双斜杠或缺少斜杠的问题
-        fullURL =
-          (this.baseURL.endsWith("/") ? this.baseURL.slice(0, -1) : this.baseURL) +
-          (url.startsWith("/") ? url : "/" + url);
+        fullURL = (this.baseURL.endsWith("/") ? this.baseURL.slice(0, -1) : this.baseURL) + (url.startsWith("/") ? url : "/" + url);
       }
       // 处理 URL 查询参数 (params)
       if (params) {
@@ -66,17 +64,9 @@ export default class Request {
         }
       }
       // 如果不是 FormData，并且是 POST/PUT/DELETE，且用户未提供 Content-Type，则设置默认值
-      const hasCustomContentType =
-        headers &&
-        (Object.prototype.hasOwnProperty.call(headers, "Content-Type") ||
-          Object.prototype.hasOwnProperty.call(headers, "content-type"));
+      const hasCustomContentType = headers && (Object.prototype.hasOwnProperty.call(headers, "Content-Type") || Object.prototype.hasOwnProperty.call(headers, "content-type"));
 
-      if (
-        (method === "POST" || method === "PUT" || method === "DELETE") &&
-        data &&
-        !(data instanceof FormData) &&
-        !hasCustomContentType
-      ) {
+      if ((method === "POST" || method === "PUT" || method === "DELETE") && data && !(data instanceof FormData) && !hasCustomContentType) {
         xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       }
 

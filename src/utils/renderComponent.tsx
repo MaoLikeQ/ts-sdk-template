@@ -1,7 +1,8 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "@mui/material/styles";
-import theme from "../theme";
+import ThemeStore from "@/store/ThemeStore";
+import { createTheme } from "@mui/material/styles";
 
 interface ComponentProps {
   onClose?: () => void;
@@ -29,7 +30,7 @@ export const renderComponent = <P extends ComponentProps>(Component: React.Compo
     const componentProps = { ...props, onClose: unmount } as P;
 
     root.render(
-      <ThemeProvider theme={theme}>
+      <ThemeProvider theme={createTheme(ThemeStore)}>
         <Component {...componentProps} />
       </ThemeProvider>
     );

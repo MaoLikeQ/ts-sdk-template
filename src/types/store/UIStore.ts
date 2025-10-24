@@ -5,5 +5,4 @@
 /**
  * 编辑器模式
  */
-export type EditorMode = 'edit' | 'preview';
-
+export type EditorMode = "edit" | "preview";

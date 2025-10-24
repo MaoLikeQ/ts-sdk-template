@@ -35,17 +35,17 @@ interface ButtonSettingProps {
 
 export default function ButtonSetting({ open, onClose, componentId }: ButtonSettingProps) {
   if (!componentId) return null;
-  
+
   // 使用新的Store和Service Hooks
   const documentStore = useDocumentStore();
   const documentService = useDocumentService();
   const snap = useSnapshot(documentStore);
-  
+
   // 获取当前组件的数据
   const currentComponent = componentId ? snap.components[componentId] : null;
   if (!currentComponent) return null;
   const currentData = currentComponent?.data || {};
-  
+
   // 更新组件属性
   const updateComponentProp = (key: string, value: any) => {
     if (!componentId) return;
@@ -111,7 +111,11 @@ export default function ButtonSetting({ open, onClose, componentId }: ButtonSett
           onChange={(color) => updateComponentProp("color", color)}
         />
         <Divider />
-        <Alignment label="对齐方式" value={currentData.alignment || "left"} onChange={(alignment) => updateComponentProp("alignment", alignment)} />
+        <Alignment
+          label="对齐方式"
+          value={currentData.alignment || "left"}
+          onChange={(alignment) => updateComponentProp("alignment", alignment)}
+        />
         {/* 设置内容 */}
         <Box sx={{ flex: 1, overflow: "auto" }}>
           <Box>

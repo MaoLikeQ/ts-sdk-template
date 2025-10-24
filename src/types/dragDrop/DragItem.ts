@@ -1,20 +1,20 @@
 /**
  * 拖拽项类型
  */
-import type { ComponentType } from '../component';
+import type { ComponentType } from "../component";
 
 /**
  * 拖拽项类型枚举
  */
 export enum DragItemType {
   /** 邮件组件（通用） */
-  EMAIL_COMPONENT = 'EMAIL_COMPONENT',
+  EMAIL_COMPONENT = "EMAIL_COMPONENT",
   /** 组件实例 */
-  COMPONENT_INSTANCE = 'COMPONENT_INSTANCE',
+  COMPONENT_INSTANCE = "COMPONENT_INSTANCE",
   /** 侧边栏组件 */
-  SIDEBAR_COMPONENT = 'SIDEBAR_COMPONENT',
+  SIDEBAR_COMPONENT = "SIDEBAR_COMPONENT",
   /** 已有组件 */
-  EXISTING_COMPONENT = 'EXISTING_COMPONENT',
+  EXISTING_COMPONENT = "EXISTING_COMPONENT",
 }
 
 /**
@@ -49,4 +49,3 @@ export interface ExistingComponentDragItem {
  * 所有拖拽项的联合类型
  */
 export type DragItem = SidebarDragItem | ExistingComponentDragItem;
-

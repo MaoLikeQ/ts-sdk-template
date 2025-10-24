@@ -1,5 +1,5 @@
-import { DocumentStore } from '@/store/DocumentStore';
-import { HistoryStore } from '@/store/HistoryStore';
+import type { IDocumentStore } from "@/store/DocumentStore";
+import type { IHistoryStore } from "@/store/HistoryStore";
 
 /**
  * 历史记录服务
@@ -7,8 +7,8 @@ import { HistoryStore } from '@/store/HistoryStore';
  */
 export class HistoryService {
   constructor(
-    private documentStore: DocumentStore,
-    private historyStore: HistoryStore
+    private documentStore: IDocumentStore,
+    private historyStore: IHistoryStore
   ) {}
 
   /**
@@ -16,97 +16,102 @@ export class HistoryService {
    * 使用structuredClone进行深拷贝（性能优于JSON.parse/stringify）
    */
   saveSnapshot(): void {
-    const snapshot = this.documentStore.getSnapshot();
-    this.historyStore.saveSnapshot(snapshot);
+    const snapshot = {
+      components: structuredClone(this.documentStore.components),
+      rootComponentIds: [...this.documentStore.rootComponentIds],
+      timestamp: Date.now(),
+    };
+
+    // 将快照添加到历史栈
+    this.historyStore.past.push(snapshot);
+
+    // 清空重做栈
+    this.historyStore.future = [];
+
+    // 限制历史栈大小
+    if (this.historyStore.past.length > this.historyStore.maxSize) {
+      this.historyStore.past.shift();
+    }
   }
 
   /**
-   * 撤销操作
+   * 撤销
+   * @returns 是否成功撤销
    */
   undo(): boolean {
-    if (!this.historyStore.canUndo()) {
-      return false;
-    }
+    if (this.historyStore.past.length === 0) return false;
 
-    try {
-      // 保存当前状态到重做栈
-      const currentSnapshot = this.documentStore.getSnapshot();
-      this.historyStore.pushToFuture(currentSnapshot);
+    // 保存当前状态到future
+    const currentState = {
+      components: structuredClone(this.documentStore.components),
+      rootComponentIds: [...this.documentStore.rootComponentIds],
+      timestamp: Date.now(),
+    };
+    this.historyStore.future.push(currentState);
 
-      // 恢复上一个状态
-      const previousSnapshot = this.historyStore.getPreviousSnapshot();
-      if (previousSnapshot) {
-        this.documentStore.restoreSnapshot(previousSnapshot);
-        return true;
-      }
+    // 恢复past中的最后一个状态
+    const snapshot = this.historyStore.past.pop()!;
+    this.documentStore.components = snapshot.components;
+    this.documentStore.rootComponentIds = snapshot.rootComponentIds;
+    this.documentStore.meta.updatedAt = new Date().toISOString();
 
-      return false;
-    } catch (error) {
-      console.error('Error during undo:', error);
-      return false;
-    }
+    return true;
   }
 
   /**
-   * 重做操作
+   * 重做
+   * @returns 是否成功重做
    */
   redo(): boolean {
-    if (!this.historyStore.canRedo()) {
-      return false;
-    }
+    if (this.historyStore.future.length === 0) return false;
 
-    try {
-      // 保存当前状态到历史栈
-      const currentSnapshot = this.documentStore.getSnapshot();
-      this.historyStore.pushToPast(currentSnapshot);
+    // 保存当前状态到past
+    const currentState = {
+      components: structuredClone(this.documentStore.components),
+      rootComponentIds: [...this.documentStore.rootComponentIds],
+      timestamp: Date.now(),
+    };
+    this.historyStore.past.push(currentState);
 
-      // 恢复下一个状态
-      const nextSnapshot = this.historyStore.getNextSnapshot();
-      if (nextSnapshot) {
-        this.documentStore.restoreSnapshot(nextSnapshot);
-        return true;
-      }
+    // 恢复future中的最后一个状态
+    const snapshot = this.historyStore.future.pop()!;
+    this.documentStore.components = snapshot.components;
+    this.documentStore.rootComponentIds = snapshot.rootComponentIds;
+    this.documentStore.meta.updatedAt = new Date().toISOString();
 
-      return false;
-    } catch (error) {
-      console.error('Error during redo:', error);
-      return false;
-    }
+    return true;
   }
 
   /**
-   * 检查是否可以撤销
+   * 是否可以撤销
    */
   canUndo(): boolean {
-    return this.historyStore.canUndo();
+    return this.historyStore.past.length > 0;
   }
 
   /**
-   * 检查是否可以重做
+   * 是否可以重做
    */
   canRedo(): boolean {
-    return this.historyStore.canRedo();
+    return this.historyStore.future.length > 0;
   }
 
   /**
    * 清空历史记录
    */
   clear(): void {
-    this.historyStore.clear();
+    this.historyStore.past = [];
+    this.historyStore.future = [];
   }
 
   /**
-   * 获取历史记录数量
+   * 获取历史记录统计信息
    */
-  getHistoryCount(): number {
-    return this.historyStore.getHistoryCount();
-  }
-
-  /**
-   * 获取重做记录数量
-   */
-  getFutureCount(): number {
-    return this.historyStore.getFutureCount();
+  getStats() {
+    return {
+      pastCount: this.historyStore.past.length,
+      futureCount: this.historyStore.future.length,
+      maxSize: this.historyStore.maxSize,
+    };
   }
 }
-

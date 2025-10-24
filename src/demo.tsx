@@ -33,9 +33,7 @@ const Demo: React.FC = () => {
         },
         onSave: (template) => {
           console.log("💾 保存模板:", template);
-          alert(
-            `✅ 模板"${template.name}"已保存！\n\n包含 ${template.content ? JSON.parse(template.content).length : 0} 个组件`
-          );
+          alert(`✅ 模板"${template.name}"已保存！\n\n包含 ${template.content ? JSON.parse(template.content).length : 0} 个组件`);
         },
         onPreview: (template) => {
           console.log("👁️ 预览模板:", template);

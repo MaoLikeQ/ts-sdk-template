@@ -15,4 +15,3 @@ export interface UploadConfig {
   /** 请求头 */
   headers?: Record<string, string>;
 }
-

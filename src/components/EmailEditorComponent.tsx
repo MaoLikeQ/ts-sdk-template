@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, ThemeProvider, createTheme } from "@/common/mui";
-import { EmailEditorConfig, EmailTemplate } from "../types/EmailEditor";
+import { EmailEditorConfig } from "@/types/editor";
+import { EmailTemplate } from "@/types/template";
 import { ServiceRegistry } from "@/services/ServiceRegistry";
 import { ServiceProvider } from "@/contexts/ServiceContext";
 
@@ -9,6 +10,7 @@ import { VisualCanvas } from "@/components/VisualEditor/VisualCanvas";
 import { EditorErrorBoundary } from "@/components/VisualEditor/ErrorBoundary";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { DndProvider } from "react-dnd";
+import ThemeStore from "@/store/ThemeStore";
 
 interface EmailEditorProps {
   config: EmailEditorConfig;
@@ -23,18 +25,7 @@ interface EmailEditorProps {
 /**
  * 邮件编辑器内部组件（已在DragDropProvider内部）
  */
-const EmailEditorInner: React.FC<Omit<EmailEditorProps, 'serviceRegistry'>> = ({ config }) => {
-  // 创建自定义主题
-  const editorTheme = createTheme({
-    // palette: {
-    //   primary: {
-    //     main: config?.theme?.primaryColor || "#49ab4d",
-    //   },
-    //   secondary: {
-    //     main: config?.theme?.secondaryColor || "#66bb6a",
-    //   },
-    // },
-  });
+const EmailEditorInner: React.FC<Omit<EmailEditorProps, "serviceRegistry">> = ({ config }) => {
   // 移除了findComponentById函数，不再需要
   const containerStyle = {
     width: "100%",
@@ -47,7 +38,7 @@ const EmailEditorInner: React.FC<Omit<EmailEditorProps, 'serviceRegistry'>> = ({
 
   return (
     <EditorErrorBoundary>
-      <ThemeProvider theme={editorTheme}>
+      <ThemeProvider theme={createTheme(ThemeStore)}>
         <Box sx={containerStyle}>
           {/* 左侧操作区域 */}
           <Box

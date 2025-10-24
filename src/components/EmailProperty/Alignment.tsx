@@ -1,9 +1,4 @@
-import {
-  Stack,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from "@mui/material";
+import { Stack, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
 import FormatAlignLeftIcon from "@mui/icons-material/FormatAlignLeft";
 import FormatAlignCenterIcon from "@mui/icons-material/FormatAlignCenter";
 import FormatAlignRightIcon from "@mui/icons-material/FormatAlignRight";
@@ -18,10 +13,7 @@ interface AlignmentProps {
 }
 
 export default function Alignment({ label, value, onChange }: AlignmentProps) {
-  const handleChange = (
-    event: React.MouseEvent<HTMLElement>,
-    newAlignment: "left" | "center" | "right"
-  ) => {
+  const handleChange = (event: React.MouseEvent<HTMLElement>, newAlignment: "left" | "center" | "right") => {
     if (newAlignment !== null) {
       onChange(newAlignment);
     }
@@ -47,8 +39,7 @@ export default function Alignment({ label, value, onChange }: AlignmentProps) {
         exclusive
         onChange={handleChange}
         aria-label="text alignment"
-        size="small"
-        >
+        size="small">
         <ToggleButton
           value="left"
           aria-label="left aligned">

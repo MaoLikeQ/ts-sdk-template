@@ -19,4 +19,3 @@ export interface EmailTemplate {
   /** 更新时间 */
   updatedAt?: Date;
 }
-

@@ -20,15 +20,7 @@ interface EmailContainerProps {
 /**
  * 内容组件 - 容器组件
  */
-export default function EmailContainer({
-  backgroundColor = "#fff",
-  padding = "20px",
-  margin = "0",
-  height = "auto",
-  columns = 1,
-  gap = "10px",
-  children,
-}: EmailContainerProps) {
+export default function EmailContainer({ backgroundColor = "#fff", padding = "20px", margin = "0", height = "auto", columns = 1, gap = "10px", children }: EmailContainerProps) {
   return (
     <Container
       style={{

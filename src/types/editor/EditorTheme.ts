@@ -17,4 +17,3 @@ export interface EmailEditorTheme {
   /** 是否显示工具栏 */
   showToolbar?: boolean;
 }
-

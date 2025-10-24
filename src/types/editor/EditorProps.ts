@@ -15,4 +15,3 @@ export interface ControlPanelProps {
 export interface EmailEditorProps {
   // 目前为空接口，预留扩展
 }
-

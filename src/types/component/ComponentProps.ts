@@ -12,7 +12,7 @@ export interface ButtonComponentProps {
   /** 跳转链接 */
   href: string;
   /** 跳转方式 */
-  target?: '_blank' | '_self' | '_parent' | '_top';
+  target?: "_blank" | "_self" | "_parent" | "_top";
   /** 按钮宽度 */
   width?: string | number;
   /** 文字颜色 */
@@ -50,7 +50,7 @@ export interface TextComponentProps {
   /** 行高 */
   lineHeight?: string | number;
   /** 文本对齐 */
-  textAlign?: 'left' | 'center' | 'right' | 'justify';
+  textAlign?: "left" | "center" | "right" | "justify";
 }
 
 /**
@@ -58,7 +58,7 @@ export interface TextComponentProps {
  */
 export interface FeedbackComponentProps {
   /** 反馈类型 */
-  type?: 'success' | 'error' | 'warning' | 'info';
+  type?: "success" | "error" | "warning" | "info";
   /** 标题 */
   title?: string;
   /** 描述文本 */
@@ -94,34 +94,33 @@ export type PropsOfComponent<T extends ComponentType> = ComponentPropsMap[T];
  */
 export const defaultComponentProps: ComponentPropsMap = {
   Button: {
-    label: '按钮',
-    href: 'https://react.email',
-    target: '_blank',
-    width: '100%',
-    color: 'rgb(255,255,255)',
-    backgroundColor: 'rgb(79,70,229)',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
+    label: "按钮",
+    href: "https://react.email",
+    target: "_blank",
+    width: "100%",
+    color: "rgb(255,255,255)",
+    backgroundColor: "rgb(79,70,229)",
+    fontFamily: "system-ui, -apple-system, sans-serif",
     fontWeight: 600,
     lineHeight: 1.5,
-    letterSpacing: 'normal',
+    letterSpacing: "normal",
     padding: 12,
     borderRadius: 8,
   },
   Text: {
-    content: '这是一段文本',
+    content: "这是一段文本",
     fontSize: 14,
-    color: 'rgb(0,0,0)',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
+    color: "rgb(0,0,0)",
+    fontFamily: "system-ui, -apple-system, sans-serif",
     fontWeight: 400,
     lineHeight: 1.5,
-    textAlign: 'left',
+    textAlign: "left",
   },
   Feedback: {
-    type: 'info',
-    title: '反馈标题',
-    description: '这是反馈描述',
-    buttonText: '点击按钮',
-    buttonLink: 'https://react.email',
+    type: "info",
+    title: "反馈标题",
+    description: "这是反馈描述",
+    buttonText: "点击按钮",
+    buttonLink: "https://react.email",
   },
 };
-

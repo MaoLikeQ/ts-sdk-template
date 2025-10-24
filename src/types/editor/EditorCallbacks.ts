@@ -1,7 +1,7 @@
 /**
  * 编辑器回调函数类型
  */
-import type { EmailTemplate } from '../template';
+import type { EmailTemplate } from "../template";
 
 /**
  * 邮件编辑器回调函数接口
@@ -18,4 +18,3 @@ export interface EmailEditorCallbacks {
   /** 错误回调 */
   onError?: (error: Error) => void;
 }
-
