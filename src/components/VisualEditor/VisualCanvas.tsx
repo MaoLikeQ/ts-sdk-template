@@ -3,7 +3,7 @@ import { Box } from "@/common/mui";
 import RootContainer from "./RootContainer";
 import Setting from "../Setting";
 import { useSnapshot } from "valtio";
-import editorStore from "@/store/editorStore";
+import { useUIStore } from "@/contexts/ServiceContext";
 
 /**
  * 可视化画布
@@ -14,13 +14,15 @@ import editorStore from "@/store/editorStore";
  * @param onComponentEdit 编辑组件
  */
 export const VisualCanvas: React.FC = () => {
-  const { state } = useSnapshot(editorStore);
-  const isEditMode = state.mode === "edit";
+  // 使用新的UIStore Hook
+  const uiStore = useUIStore();
+  const { mode } = useSnapshot(uiStore);
+  const isEditMode = mode === "edit";
 
   // 处理点击空白区域取消选中
   const handleCanvasClick = (e: React.MouseEvent) => {
     if (isEditMode && e.target === e.currentTarget) {
-      editorStore.state.selectedComponentId = undefined;
+      uiStore.deselectComponent();
     }
   };
   return (

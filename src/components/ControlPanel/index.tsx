@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Box, Typography, Tabs, Tab, Chip, Divider, Card, CardContent } from "@/common/mui";
-import { ControlPanelProps } from "@/types/EmailEditor";
+import { ControlPanelProps } from "@/types/editor";
 import { CategoryIcon, LayoutIcon, PopupIcon } from "./icons";
 import { DraggableComponent } from "../DragDrop/DraggableComponent";
-import { EmailComponent } from "./types";
+import { EmailComponent } from "@/types/component";
 import { CustomBlockList, CustomContentList, CustomPopupList } from "../EmailElement";
 
 /**

@@ -1,7 +1,7 @@
 export { default as CustomContentList } from "./Content/index";
 export { default as CustomBlockList } from "./Block/index";
 export { default as CustomPopupList } from "./Popup/index";
-import { ComponentTypeMap } from "@/types/custom/Content";
+import { ComponentTypeMap } from "@/types/component";
 import { ContentMap } from "./Content/index";
 import { BlockMap } from "./Block/index";
 /**

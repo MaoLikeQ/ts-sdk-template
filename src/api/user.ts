@@ -1,7 +1,7 @@
 import { RequestConfig } from "@/types/api";
 import { UserLoginParams } from "@/types/api/user";
 import { UserLoginResponse } from "@/types/response/user";
-import Request from "@/utils/request";
+import Request from "@/utils/Request";
 
 /** 用户API */
 export default class UserApi {

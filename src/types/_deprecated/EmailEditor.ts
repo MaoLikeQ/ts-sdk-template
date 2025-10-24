@@ -1,4 +1,4 @@
-import { EmailComponent } from "@/components/ControlPanel/types";
+import { EmailComponent } from "@/types/custom/Content";
 import { ComponentData } from "./store/EditorStore";
 
 /**

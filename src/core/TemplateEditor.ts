@@ -1,5 +1,5 @@
 import { v4 } from "uuid";
-import editorStore from "@/store/editorStore";
+import editorStore from "@/store/EditorStore";
 import { ComponentData, EditorState, HistorySnapshot } from "@/types/store/EditorStore";
 import { ComponentType } from "@/types/custom/Content";
 

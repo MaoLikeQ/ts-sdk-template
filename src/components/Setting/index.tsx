@@ -1,8 +1,9 @@
 import { useSnapshot } from "valtio";
-import editorStore from "@/store/editorStore";
-import ButtonSetting from "./ButtonSetting";
+import { useDocumentStore, useUIStore } from "@/contexts/ServiceContext";
+import ButtonSetting from "./Button";
 import { ComponentTypeMap, ContentTypeMap } from "@/types/custom/Content";
 import { useState, useEffect, useRef } from "react";
+
 const ComponentSettingMap: ComponentTypeMap = {
   [ContentTypeMap.Button]: ButtonSetting,
 };
@@ -11,18 +12,22 @@ const ComponentSettingMap: ComponentTypeMap = {
  * 组件设置
  */
 export default function Setting() {
-  const { state, components } = useSnapshot(editorStore);
+  // 使用新的Store Hooks
+  const documentStore = useDocumentStore();
+  const uiStore = useUIStore();
+  
+  const { components } = useSnapshot(documentStore);
+  const { selectedComponentId, isSettingPanelOpen: isSettingPanelOpenFromStore } = useSnapshot(uiStore);
+  
   const [open, setOpen] = useState(true);
   const currentComponentIdRef = useRef<string | undefined>(undefined);
-
-  const { selectedComponentId } = state;
 
   // 当组件卸载时，确保设置面板状态为关闭
   useEffect(() => {
     return () => {
-      editorStore.state.isSettingPanelOpen = false;
+      uiStore.closeSettingPanel();
     };
-  }, []);
+  }, [uiStore]);
 
   // 当选中组件发生变化时，重新打开设置面板
   useEffect(() => {
@@ -30,21 +35,25 @@ export default function Setting() {
       // 如果是同一个组件但设置面板已关闭，重新打开
       if (selectedComponentId === currentComponentIdRef.current && !open) {
         setOpen(true);
-        editorStore.state.isSettingPanelOpen = true;
+        uiStore.openSettingPanel();
       }
       // 如果是不同的组件，重新打开设置面板
       else if (selectedComponentId !== currentComponentIdRef.current) {
         currentComponentIdRef.current = selectedComponentId;
         setOpen(true);
-        editorStore.state.isSettingPanelOpen = true;
+        uiStore.openSettingPanel();
       }
     }
-  }, [selectedComponentId, open]);
+  }, [selectedComponentId, open, uiStore]);
 
-  // 同步本地 open 状态到 editorStore
+  // 同步本地 open 状态到 uiStore
   useEffect(() => {
-    editorStore.state.isSettingPanelOpen = open;
-  }, [open]);
+    if (open) {
+      uiStore.openSettingPanel();
+    } else {
+      uiStore.closeSettingPanel();
+    }
+  }, [open, uiStore]);
   console.log("渲染：");
   // 如果没有选中组件或设置面板已关闭，不渲染任何内容
   const shouldShow = selectedComponentId && open;
@@ -61,8 +70,8 @@ export default function Setting() {
         onClose={() => {
           setOpen(false);
           // 关闭设置面板时清除组件选中状态
-          editorStore.state.selectedComponentId = undefined;
-          editorStore.state.isSettingPanelOpen = false;
+          uiStore.deselectComponent();
+          uiStore.closeSettingPanel();
         }}
         componentId={selectedComponentId}
       />

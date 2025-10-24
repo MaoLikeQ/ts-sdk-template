@@ -1,4 +1,4 @@
-import { EmailComponent } from "@/components/ControlPanel/types";
+import { EmailComponent } from "@/types/custom/Content";
 
 /**
  * 拖拽项目类型常量

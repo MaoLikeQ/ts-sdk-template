@@ -1,6 +1,8 @@
 import React from "react";
 import { Box, ThemeProvider, createTheme } from "@/common/mui";
 import { EmailEditorConfig, EmailTemplate } from "../types/EmailEditor";
+import { ServiceRegistry } from "@/services/ServiceRegistry";
+import { ServiceProvider } from "@/contexts/ServiceContext";
 
 import { ControlPanel } from "./ControlPanel";
 import { VisualCanvas } from "@/components/VisualEditor/VisualCanvas";
@@ -10,6 +12,7 @@ import { DndProvider } from "react-dnd";
 
 interface EmailEditorProps {
   config: EmailEditorConfig;
+  serviceRegistry: ServiceRegistry;
   initialTemplate: EmailTemplate;
   onTemplateChange: (template: EmailTemplate) => void;
   onSave: () => void;
@@ -20,7 +23,7 @@ interface EmailEditorProps {
 /**
  * 邮件编辑器内部组件（已在DragDropProvider内部）
  */
-const EmailEditorInner: React.FC<EmailEditorProps> = ({ config }) => {
+const EmailEditorInner: React.FC<Omit<EmailEditorProps, 'serviceRegistry'>> = ({ config }) => {
   // 创建自定义主题
   const editorTheme = createTheme({
     // palette: {
@@ -87,10 +90,12 @@ const EmailEditorInner: React.FC<EmailEditorProps> = ({ config }) => {
 /**
  * 邮件编辑器主组件（外部包装器）
  */
-export const EmailEditorComponent: React.FC<EmailEditorProps> = (props) => {
+export const EmailEditorComponent: React.FC<EmailEditorProps> = ({ serviceRegistry, ...props }) => {
   return (
     <DndProvider backend={HTML5Backend}>
-      <EmailEditorInner {...props} />
+      <ServiceProvider serviceRegistry={serviceRegistry}>
+        <EmailEditorInner {...props} />
+      </ServiceProvider>
     </DndProvider>
   );
 };

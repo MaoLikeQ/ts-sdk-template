@@ -1,7 +1,7 @@
 import { ComponentData, EditorState, TemplateMetadata } from "@/types/store/EditorStore";
 import { v4 } from "uuid";
 import { proxy } from "valtio";
-
+type Mode = "edit" | "preview";
 /** 编辑存储 */
 const editorStore = proxy({
   /** 模板元数据 */
@@ -11,7 +11,6 @@ const editorStore = proxy({
     updatedAt: new Date().toISOString(),
     version: "1.0.0",
   } as TemplateMetadata,
-
   /** 组件数据集合（扁平化存储） */
   components: {} as Record<string, ComponentData>,
   /** 根级组件ID列表 */
@@ -29,7 +28,7 @@ const editorStore = proxy({
       targetParentId: undefined,
       targetIndex: undefined,
     },
-    mode: "edit" as "edit" | "preview",
+    mode: "edit" as Mode,
     isSettingPanelOpen: false,
   } as EditorState,
   /** 历史记录栈 */

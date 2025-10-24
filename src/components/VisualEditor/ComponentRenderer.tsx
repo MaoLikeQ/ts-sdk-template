@@ -1,6 +1,6 @@
 import React from "react";
 import { useSnapshot } from "valtio";
-import editorStore from "@/store/editorStore";
+import { useDocumentStore, useUIStore } from "@/contexts/ServiceContext";
 import ComponentMap from "../EmailElement";
 import { Box } from "@/common/mui";
 
@@ -13,11 +13,16 @@ interface ComponentRendererProps {
  * 组件渲染器
  */
 export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(({ id }) => {
-  const { components, state } = useSnapshot(editorStore);
+  // 使用新的Store Hooks
+  const documentStore = useDocumentStore();
+  const uiStore = useUIStore();
+  
+  const { components } = useSnapshot(documentStore);
+  const { selectedComponentId, mode, isSettingPanelOpen } = useSnapshot(uiStore);
+  
   const component = components[id];
-  const isSelected = state.selectedComponentId === id;
-  const isEditMode = state.mode === "edit";
-  const isSettingPanelOpen = state.isSettingPanelOpen;
+  const isSelected = selectedComponentId === id;
+  const isEditMode = mode === "edit";
 
   if (!component) {
     return null;
@@ -75,7 +80,7 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(({
         e.preventDefault();
         e.stopPropagation();
 
-        const isCurrentSelected = state.selectedComponentId === id;
+        const isCurrentSelected = selectedComponentId === id;
 
         // 如果点击的是已选中的组件
         if (isCurrentSelected) {
@@ -85,13 +90,13 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(({
           }
 
           // 如果设置面板已关闭，重新触发选择以打开设置面板
-          editorStore.state.selectedComponentId = undefined;
+          uiStore.deselectComponent();
           setTimeout(() => {
-            editorStore.state.selectedComponentId = id;
+            uiStore.selectComponent(id);
           }, 0);
         } else {
           // 选择新组件
-          editorStore.state.selectedComponentId = id;
+          uiStore.selectComponent(id);
         }
       }}>
       <Component

@@ -1,10 +1,10 @@
 import EmailButton from "./Button";
-import { EmailComponent } from "../../ControlPanel/types";
+import { EmailComponent } from "@/types/component";
 import { ButtonIcon } from "@/common/mui";
-import { ContentTypeMap } from "@/types/custom/Content";
+import { ContentComponentType } from "@/types/component";
 
 export const ContentMap = {
-  [ContentTypeMap.Button]: EmailButton,
+  [ContentComponentType.Button]: EmailButton,
 };
 /**
  * 内容组件列表
@@ -13,7 +13,7 @@ const CustomContentList: EmailComponent[] = [
   {
     name: "Button",
     icon: <ButtonIcon />,
-    componentType: ContentTypeMap.Button,
+    componentType: ContentComponentType.Button,
   },
 ];
 

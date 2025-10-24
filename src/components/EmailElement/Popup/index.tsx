@@ -1,5 +1,4 @@
-import React from "react";
-import { EmailComponent } from "../../ControlPanel/types";
+import { EmailComponent } from "@/types/component";
 
 /**
  * 内容组件列表

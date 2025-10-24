@@ -1,7 +1,6 @@
 import React from "react";
 import { useDrag } from "react-dnd";
-import { EmailComponent } from "@/components/ControlPanel/types";
-import { DragItemType } from "@/types/DragDrop";
+import { DragItemType } from "@/types/dragDrop";
 
 interface DraggableComponentProps<> {
   data: any;
