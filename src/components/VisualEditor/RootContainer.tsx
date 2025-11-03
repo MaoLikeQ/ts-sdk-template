@@ -6,7 +6,6 @@ import { Container } from "@react-email/components";
 import { DropZone } from "../DragDrop/DropZone";
 import { ComponentRenderer } from "./ComponentRenderer";
 import { EmptyState } from "./EmptyState";
-import { pretty, render } from "@react-email/render";
 import { useDocumentStore, useUIStore, useDocumentService, useHistoryService } from "@/contexts/ServiceContext";
 
 export default function RootContainer() {
@@ -15,6 +14,7 @@ export default function RootContainer() {
   const uiStore = useUIStore();
   const { rootData, rootComponentIds } = useSnapshot(documentStore);
   const { mode } = useSnapshot(uiStore);
+  
 
   // 使用新的Service Hooks
   const documentService = useDocumentService();
@@ -22,21 +22,36 @@ export default function RootContainer() {
 
   const isEditMode = mode === "edit";
 
-  async function handleDrop(options: any, index: number) {
+  function handleDrop(options: any, index: number) {
     const { component } = options;
-    // 保存历史记录
-    historyService.saveSnapshot();
-    // 使用DocumentService创建和添加组件
-    const newComponent = documentService.createComponent(component.componentType);
-    documentService.addComponent(newComponent, undefined, index);
-    const html = await pretty(await render(<RootContainer />));
-    console.log(html);
+    
+    if (!component || !component.componentType) {
+      console.error("拖拽数据无效:", { options, component });
+      return;
+    }
+    
+    try {
+      // 使用DocumentService创建和添加组件
+      const newComponent = documentService.createComponent(component.componentType);
+      documentService.addComponent(newComponent, undefined, index);
+      
+      // 组件添加成功后保存历史记录
+      try {
+        historyService.saveSnapshot();
+      } catch (historyError) {
+        console.warn("历史记录保存失败:", historyError);
+      }
+    } catch (error) {
+      console.error("组件添加失败:", error);
+    }
   }
 
   // 处理点击空白区域取消选中
-  const handleContainerClick = (e: React.MouseEvent) => {
-    if (isEditMode && e.target === e.currentTarget) {
+  // 注意：ComponentRenderer内部会stopPropagation，所以这里收到的点击都是非组件区域
+  const handleContainerClick = () => {
+    if (isEditMode) {
       uiStore.selectedComponentId = undefined;
+      uiStore.hoverComponentId = undefined;
     }
   };
 

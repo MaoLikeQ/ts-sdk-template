@@ -11,86 +11,63 @@ export const EmptyState: React.FC = () => {
     <Box
       sx={{
         display: "flex",
-        flexDirection: "column",
+        flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: "400px",
+        minHeight: "100px",
         width: "100%",
-        padding: 4,
-        borderRadius: 2,
-        background: "linear-gradient(135deg, rgba(25, 118, 210, 0.03) 0%, rgba(25, 118, 210, 0.08) 100%)",
+        padding: 2,
+        borderRadius: 1,
+        backgroundColor: "#ffffff",
+        // 始终保持虚线边框，避免hover时抖动
         border: "2px dashed rgba(25, 118, 210, 0.3)",
-        transition: "all 0.3s ease-in-out",
+        transition: "background-color 0.2s ease, border-color 0.2s ease",
         "&:hover": {
           borderColor: "rgba(25, 118, 210, 0.5)",
-          background: "linear-gradient(135deg, rgba(25, 118, 210, 0.05) 0%, rgba(25, 118, 210, 0.12) 100%)",
+          backgroundColor: "rgba(25, 118, 210, 0.02)",
         },
       }}>
       {/* 图标 */}
       <Box
         sx={{
-          mb: 3,
+          mr: 2,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          width: 120,
-          height: 120,
+          width: 48,
+          height: 48,
           borderRadius: "50%",
           background: "linear-gradient(135deg, rgba(25, 118, 210, 0.1) 0%, rgba(25, 118, 210, 0.2) 100%)",
-          animation: "pulse 2s ease-in-out infinite",
-          "@keyframes pulse": {
-            "0%, 100%": {
-              transform: "scale(1)",
-              opacity: 1,
-            },
-            "50%": {
-              transform: "scale(1.05)",
-              opacity: 0.9,
-            },
-          },
+          flexShrink: 0,
         }}>
         <EmailIcon
           sx={{
-            fontSize: 64,
+            fontSize: 28,
             color: "#1976d2",
           }}
         />
       </Box>
 
-      {/* 主标题 */}
-      <Typography
-        variant="h5"
-        sx={{
-          mb: 1.5,
-          fontWeight: 600,
-          color: "text.primary",
-          textAlign: "center",
-        }}>
-        开始设计您的邮件模板
-      </Typography>
-
-      {/* 副标题 */}
-      <Typography
-        variant="body1"
-        sx={{
-          mb: 0.5,
-          color: "text.secondary",
-          textAlign: "center",
-          maxWidth: 400,
-        }}>
-        从左侧组件面板拖拽组件到此处
-      </Typography>
-
-      {/* 提示文字 */}
-      <Typography
-        variant="body2"
-        sx={{
-          color: "text.disabled",
-          textAlign: "center",
-          fontStyle: "italic",
-        }}>
-        支持按钮、容器、图片等多种组件
-      </Typography>
+      {/* 文字内容 */}
+      <Box>
+        <Typography
+          variant="body1"
+          sx={{
+            fontWeight: 500,
+            color: "text.primary",
+            mb: 0.5,
+          }}>
+          拖拽组件到此处开始设计
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+            fontSize: "0.875rem",
+          }}>
+          从左侧面板选择按钮、容器、图片等组件
+        </Typography>
+      </Box>
     </Box>
   );
 };

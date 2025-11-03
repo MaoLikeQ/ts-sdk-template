@@ -1,7 +1,7 @@
 import { ComponentData } from "@/types/component";
 import { ComponentType, PropsOfComponent, defaultComponentProps } from "@/types/component";
 import type { IDocumentStore } from "@/store/DocumentStore";
-import { IdGenerator } from "@/utils/idGenerator";
+import { IdGenerator } from "@/utils/IdGenerator";
 
 /**
  * 文档服务

@@ -20,9 +20,11 @@ export const VisualCanvas: React.FC = () => {
   const isEditMode = mode === "edit";
 
   // 处理点击空白区域取消选中
-  const handleCanvasClick = (e: React.MouseEvent) => {
-    if (isEditMode && e.target === e.currentTarget) {
+  // 注意：如果点击事件传播到这里，说明点击的不是组件内部（组件内部会stopPropagation）
+  const handleCanvasClick = () => {
+    if (isEditMode) {
       uiStore.selectedComponentId = undefined;
+      uiStore.hoverComponentId = undefined;
     }
   };
   return (

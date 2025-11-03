@@ -13,24 +13,29 @@ export class HistoryService {
 
   /**
    * 保存当前状态到历史记录
-   * 使用structuredClone进行深拷贝（性能优于JSON.parse/stringify）
+   * 使用JSON序列化进行深拷贝（兼容valtio proxy对象）
    */
   saveSnapshot(): void {
-    const snapshot = {
-      components: structuredClone(this.documentStore.components),
-      rootComponentIds: [...this.documentStore.rootComponentIds],
-      timestamp: Date.now(),
-    };
+    try {
+      const snapshot = {
+        components: JSON.parse(JSON.stringify(this.documentStore.components)),
+        rootComponentIds: [...this.documentStore.rootComponentIds],
+        timestamp: Date.now(),
+      };
 
-    // 将快照添加到历史栈
-    this.historyStore.past.push(snapshot);
+      // 将快照添加到历史栈
+      this.historyStore.past.push(snapshot);
 
-    // 清空重做栈
-    this.historyStore.future = [];
+      // 清空重做栈
+      this.historyStore.future = [];
 
-    // 限制历史栈大小
-    if (this.historyStore.past.length > this.historyStore.maxSize) {
-      this.historyStore.past.shift();
+      // 限制历史栈大小
+      if (this.historyStore.past.length > this.historyStore.maxSize) {
+        this.historyStore.past.shift();
+      }
+    } catch (error) {
+      console.error("保存历史快照失败:", error);
+      throw error;
     }
   }
 
@@ -41,21 +46,26 @@ export class HistoryService {
   undo(): boolean {
     if (this.historyStore.past.length === 0) return false;
 
-    // 保存当前状态到future
-    const currentState = {
-      components: structuredClone(this.documentStore.components),
-      rootComponentIds: [...this.documentStore.rootComponentIds],
-      timestamp: Date.now(),
-    };
-    this.historyStore.future.push(currentState);
+    try {
+      // 保存当前状态到future
+      const currentState = {
+        components: JSON.parse(JSON.stringify(this.documentStore.components)),
+        rootComponentIds: [...this.documentStore.rootComponentIds],
+        timestamp: Date.now(),
+      };
+      this.historyStore.future.push(currentState);
 
-    // 恢复past中的最后一个状态
-    const snapshot = this.historyStore.past.pop()!;
-    this.documentStore.components = snapshot.components;
-    this.documentStore.rootComponentIds = snapshot.rootComponentIds;
-    this.documentStore.meta.updatedAt = new Date().toISOString();
+      // 恢复past中的最后一个状态
+      const snapshot = this.historyStore.past.pop()!;
+      this.documentStore.components = snapshot.components;
+      this.documentStore.rootComponentIds = snapshot.rootComponentIds;
+      this.documentStore.meta.updatedAt = new Date().toISOString();
 
-    return true;
+      return true;
+    } catch (error) {
+      console.error("撤销失败:", error);
+      return false;
+    }
   }
 
   /**
@@ -65,21 +75,26 @@ export class HistoryService {
   redo(): boolean {
     if (this.historyStore.future.length === 0) return false;
 
-    // 保存当前状态到past
-    const currentState = {
-      components: structuredClone(this.documentStore.components),
-      rootComponentIds: [...this.documentStore.rootComponentIds],
-      timestamp: Date.now(),
-    };
-    this.historyStore.past.push(currentState);
+    try {
+      // 保存当前状态到past
+      const currentState = {
+        components: JSON.parse(JSON.stringify(this.documentStore.components)),
+        rootComponentIds: [...this.documentStore.rootComponentIds],
+        timestamp: Date.now(),
+      };
+      this.historyStore.past.push(currentState);
 
-    // 恢复future中的最后一个状态
-    const snapshot = this.historyStore.future.pop()!;
-    this.documentStore.components = snapshot.components;
-    this.documentStore.rootComponentIds = snapshot.rootComponentIds;
-    this.documentStore.meta.updatedAt = new Date().toISOString();
+      // 恢复future中的最后一个状态
+      const snapshot = this.historyStore.future.pop()!;
+      this.documentStore.components = snapshot.components;
+      this.documentStore.rootComponentIds = snapshot.rootComponentIds;
+      this.documentStore.meta.updatedAt = new Date().toISOString();
 
-    return true;
+      return true;
+    } catch (error) {
+      console.error("重做失败:", error);
+      return false;
+    }
   }
 
   /**
