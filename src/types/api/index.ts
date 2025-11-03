@@ -29,4 +29,4 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 /** 请求配置，不包含params和data */
-export type RequestConfig  = Omit<RequestOptions, 'params' | 'data' >
+export type RequestConfig = Omit<RequestOptions, "params" | "data">;

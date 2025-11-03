@@ -1,17 +1,17 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#04cf66s',
+      main: "#04cf66s",
     },
     secondary: {
-      main: '#7fd105',
+      main: "#7fd105",
     },
   },
   typography: {
-    fontFamily: 'Roboto, Arial, sans-serif',
+    fontFamily: 'Roboto, "Helvetica Neue", Arial, sans-serif',
   },
 });
 
-export default theme; 
+export default theme;

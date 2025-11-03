@@ -7,10 +7,7 @@ import Request from "@/utils/request";
 export default class UserApi {
   /** 登录 */
   @Request.post("/user/login")
-  public static async login(data: UserLoginParams, response?: UserLoginResponse): Promise<boolean> {
-    if (response) {
-      return true;
-    }
-    return false;
+  public static async login(data: UserLoginParams, response?: UserLoginResponse): Promise<UserLoginResponse | null> {
+    return response || null;
   }
 }

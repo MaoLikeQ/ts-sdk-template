@@ -15,3 +15,21 @@ export default function throttle<T extends any[], N>(fn: (...args: T) => N, wait
     }, wait);
   };
 }
+
+/**
+ * 生成唯一ID，保证返回指定长度
+ * @param length 长度（默认 16）
+ * @returns 唯一ID
+ */
+export function generateUniqueId(length: number = 16): string {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let result = "";
+  const randomValues = new Uint8Array(length);
+  crypto.getRandomValues(randomValues);
+
+  for (let i = 0; i < length; i++) {
+    result += chars[randomValues[i] % chars.length];
+  }
+
+  return result;
+}

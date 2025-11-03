@@ -9,7 +9,7 @@ type Method = "GET" | "POST" | "PUT" | "DELETE";
 export default class Request {
   private static readonly baseURL: string = process.env.SDK_BASE_URL || "";
   private static decoratorCache = new Map<string, Function>();
-  
+
   /**
    * 类型守卫，用于判断一个对象是否是 RequestConfig 类型
    * @param obj - 需要检查的对象
@@ -22,7 +22,7 @@ export default class Request {
     // RequestConfig 的属性键
     const configKeys: (keyof RequestConfig)[] = ["headers", "onProgress", "timeout", "signal"];
     // 检查对象是否至少包含一个 RequestConfig 的键
-    return configKeys.some(key => key in obj);
+    return configKeys.some((key) => key in obj);
   }
 
   private static ajax<T>(method: Method, url: string, options: RequestOptions = {}): Promise<T> {
@@ -39,9 +39,7 @@ export default class Request {
         fullURL = url;
       } else {
         // 改进 URL 拼接，避免双斜杠或缺少斜杠的问题
-        fullURL =
-          (this.baseURL.endsWith("/") ? this.baseURL.slice(0, -1) : this.baseURL) +
-          (url.startsWith("/") ? url : "/" + url);
+        fullURL = (this.baseURL.endsWith("/") ? this.baseURL.slice(0, -1) : this.baseURL) + (url.startsWith("/") ? url : "/" + url);
       }
       // 处理 URL 查询参数 (params)
       if (params) {
@@ -67,16 +65,9 @@ export default class Request {
       }
       // 如果不是 FormData，并且是 POST/PUT/DELETE，且用户未提供 Content-Type，则设置默认值
       const hasCustomContentType =
-        headers &&
-        (Object.prototype.hasOwnProperty.call(headers, "Content-Type") ||
-          Object.prototype.hasOwnProperty.call(headers, "content-type"));
+        headers && (Object.prototype.hasOwnProperty.call(headers, "Content-Type") || Object.prototype.hasOwnProperty.call(headers, "content-type"));
 
-      if (
-        (method === "POST" || method === "PUT" || method === "DELETE") &&
-        data &&
-        !(data instanceof FormData) &&
-        !hasCustomContentType
-      ) {
+      if ((method === "POST" || method === "PUT" || method === "DELETE") && data && !(data instanceof FormData) && !hasCustomContentType) {
         xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       }
 
