@@ -66,9 +66,16 @@
 
 ### 🎛️ 动态渲染
 
-- 🚀 **组件动态挂载** - 提供 `renderComponent` 工具函数
+- 🚀 **组件动态挂载** - 提供 `ComponentRenderer` 类实现组件动态渲染
 - 🎨 **主题自动注入** - 动态组件自动应用主题
 - 🧹 **自动清理** - 组件卸载时自动清理 DOM
+
+### 💾 状态管理
+
+- 📦 **Valtio 集成** - 基于代理的响应式状态管理
+- 💾 **持久化存储** - 支持 localStorage/sessionStorage 自动持久化
+- ⏱️ **防抖优化** - 持久化操作自动防抖，提升性能
+- 🔄 **状态重置** - 支持一键重置到初始状态
 
 ---
 
@@ -81,6 +88,7 @@
 | Vite        | 7.0.6   | 下一代前端构建工具               |
 | Material-UI | 7.2.0   | React UI 组件库                  |
 | Emotion     | 11.14.0 | CSS-in-JS 库                     |
+| Valtio      | 2.2.0   | 基于代理的状态管理库             |
 | pnpm        | latest  | 快速、节省磁盘空间的包管理器     |
 
 ---
@@ -132,13 +140,13 @@ pnpm build
 ```
 dist/
 ├── lib/
-│   ├── index.es.js      # ESM 格式
-│   ├── index.umd.js     # UMD 格式
-│   └── index.cjs.js     # CommonJS 格式
+│   ├── ts-sdk-demo.es.js    # ESM 格式
+│   ├── ts-sdk-demo.umd.js   # UMD 格式
+│   └── ts-sdk-demo.cjs.js   # CommonJS 格式
 ├── css/
-│   └── index.css        # 样式文件
-├── index.d.ts           # TypeScript 类型声明
-└── stats.html           # 打包分析报告
+│   └── ts-sdk-demo.css      # 样式文件
+├── index.d.ts               # TypeScript 类型声明
+└── stats.html               # 打包分析报告
 ```
 
 ### 代码格式化
@@ -163,7 +171,10 @@ ts-sdk-template/
 │   ├── common/                   # 公共资源
 │   │   └── event/                # 事件系统
 │   ├── components/               # React 组件
-│   │   └── DelayedModal.tsx      # 延迟弹窗组件（示例）
+│   │   ├── DelayedModal.tsx      # 延迟弹窗组件（示例）
+│   │   └── RenderComponent.tsx   # 组件动态渲染工具
+│   ├── store/                    # 状态管理
+│   │   └── useUserStore.ts       # 用户状态存储（示例）
 │   ├── theme/                    # 主题配置
 │   │   └── index.ts              # MUI 主题定义
 │   ├── types/                    # TypeScript 类型定义
@@ -171,8 +182,8 @@ ts-sdk-template/
 │   │   └── response/             # 响应数据类型
 │   ├── utils/                    # 工具函数
 │   │   ├── request.ts            # HTTP 请求封装（装饰器模式）
-│   │   ├── renderComponent.tsx   # 组件动态渲染工具
-│   │   └── index.ts              # 工具函数导出
+│   │   ├── store.ts              # 持久化存储工具（基于 Valtio）
+│   │   └── index.ts              # 工具函数导出（节流、唯一ID等）
 │   └── main.tsx                  # SDK 入口文件
 ├── dist/                         # 构建输出目录（自动生成）
 ├── index.html                    # 开发环境 HTML 模板
@@ -249,46 +260,51 @@ controller.abort(); // 取消请求
 
 ### 2. 动态组件渲染
 
-提供 `renderComponent` 工具函数，可以在任何地方动态渲染 React 组件：
+提供 `ComponentRenderer` 类，可以在任何地方动态渲染 React 组件：
 
 ```typescript
-import { showDelayedModal } from "./components/DelayedModal";
+import { ComponentRenderer } from "@/components/RenderComponent";
+import DelayedModal from "@/components/DelayedModal";
 
-// 动态显示弹窗
-const unmount = showDelayedModal({
+// 创建渲染器实例
+const renderer = new ComponentRenderer(DelayedModal, {
   message: "这是一条来自 SDK 的消息！",
 });
 
 // 需要时可以手动卸载
-// unmount();
+// renderer.unmount();
 ```
 
 **封装自己的组件：**
 
 ```typescript
-import { renderComponent } from "@/utils/renderComponent";
+import { ComponentRenderer } from "@/components/RenderComponent";
+import React from "react";
 
-const MyComponent: React.FC<{ title: string; onClose?: () => void }> = ({
+const MyComponent: React.FC<{ title: string; unmount?: () => void }> = ({
   title,
-  onClose
+  unmount
 }) => {
   return (
     <div>
       <h1>{title}</h1>
-      <button onClick={onClose}>关闭</button>
+      <button onClick={unmount}>关闭</button>
     </div>
   );
 };
 
-// 导出动态渲染函数
-export const showMyComponent = renderComponent(MyComponent);
+// 使用示例
+const renderer = new ComponentRenderer(MyComponent, {
+  title: "我的组件",
+});
 ```
 
 **特性：**
 
 - ✅ 自动注入主题（ThemeProvider）
 - ✅ 自动清理 DOM
-- ✅ 返回卸载函数，可手动控制生命周期
+- ✅ 自动注入 `unmount` 方法到组件 props
+- ✅ 支持手动控制生命周期
 
 ### 3. 主题系统
 
@@ -315,7 +331,74 @@ const theme = createTheme({
 export default theme;
 ```
 
-### 4. 路径别名
+### 4. 持久化状态管理
+
+基于 Valtio 的持久化存储工具，支持自动同步到 localStorage 或 sessionStorage：
+
+```typescript
+// src/store/useUserStore.ts
+import PersistentStore from "@/utils/store";
+
+interface UserStore {
+  name: string;
+  age: number;
+}
+
+const { store: useUserStore, resetStore: resetUserStore } = new PersistentStore<UserStore>(
+  {
+    name: "",
+    age: 0,
+  },
+  {
+    storageKey: "user-store",
+    storageStrategy: "localStorage", // 或 "sessionStorage"
+    debounceDelay: 300, // 防抖延迟（毫秒）
+    enablePersistence: true, // 是否启用持久化
+  }
+);
+
+export default useUserStore;
+export { resetUserStore };
+```
+
+**使用示例：**
+
+```typescript
+import useUserStore, { resetUserStore } from "@/store/useUserStore";
+
+// 直接修改状态（自动持久化）
+useUserStore.name = "张三";
+useUserStore.age = 25;
+
+// 重置到初始状态
+resetUserStore();
+```
+
+**特性：**
+
+- ✅ 基于 Proxy 的响应式状态
+- ✅ 自动持久化到存储
+- ✅ 防抖优化，避免频繁写入
+- ✅ 支持数据合并（恢复时与初始状态合并）
+- ✅ 类型安全的状态管理
+
+### 5. 工具函数
+
+提供常用的工具函数：
+
+```typescript
+import { throttle, generateUniqueId } from "@/utils";
+
+// 节流函数
+const throttledFn = throttle(() => {
+  console.log("执行节流函数");
+}, 300);
+
+// 生成唯一ID
+const id = generateUniqueId(16); // 默认16位
+```
+
+### 6. 路径别名
 
 配置了 `@/` 别名，指向 `src/` 目录：
 
@@ -368,26 +451,55 @@ export default class ProductApi {
 // src/components/MyComponent.tsx
 import React from "react";
 import { Button } from "@mui/material";
-import { renderComponent } from "@/utils/renderComponent";
+import { ComponentRenderer } from "@/components/RenderComponent";
 
 interface MyComponentProps {
   title: string;
-  onClose?: () => void;
+  unmount?: () => void;
 }
 
-const MyComponent: React.FC<MyComponentProps> = ({ title, onClose }) => {
+const MyComponent: React.FC<MyComponentProps> = ({ title, unmount }) => {
   return (
     <div>
       <h1>{title}</h1>
-      <Button variant="contained" onClick={onClose}>
+      <Button variant="contained" onClick={unmount}>
         关闭
       </Button>
     </div>
   );
 };
 
-export const showMyComponent = renderComponent(MyComponent);
+// 使用示例
+// const renderer = new ComponentRenderer(MyComponent, { title: "我的组件" });
+
 export default MyComponent;
+```
+
+### 创建状态存储
+
+```typescript
+// src/store/useMyStore.ts
+import PersistentStore from "@/utils/store";
+
+interface MyStore {
+  count: number;
+  items: string[];
+}
+
+const { store: useMyStore, resetStore: resetMyStore } = new PersistentStore<MyStore>(
+  {
+    count: 0,
+    items: [],
+  },
+  {
+    storageKey: "my-store",
+    storageStrategy: "localStorage",
+    debounceDelay: 300,
+  }
+);
+
+export default useMyStore;
+export { resetMyStore };
 ```
 
 ### 修改构建配置
@@ -399,13 +511,14 @@ export default defineConfig({
   build: {
     lib: {
       entry: path.resolve(__dirname, "src/main.tsx"),
-      name: "YourSDKName", // 修改 UMD 全局变量名
-      fileName: (format) => `lib/index.${format}.js`,
+      name: "TsSdkDemo", // 修改 UMD 全局变量名
+      fileName: (format) => `lib/${pkg.name}.${format}.js`, // 使用 package.json 中的名称
       formats: ["es", "umd", "cjs"], // 选择需要的格式
+      cssFileName: `css/${pkg.name}.css`, // CSS 文件名
     },
     rollupOptions: {
-      // 配置外部依赖（不打包进 SDK）
-      external: ["react", "react-dom"],
+      // 外部依赖配置（当前 React 被打包进 SDK，如需外部化可取消注释）
+      // external: ["react", "react-dom"],
       output: {
         globals: {
           react: "React",
@@ -439,15 +552,21 @@ export default defineConfig({
   "version": "1.0.0",
   "description": "Your SDK description",
   "author": "Your Name",
-  "main": "dist/lib/index.cjs.js",
-  "module": "dist/lib/index.es.js",
+  "main": "dist/lib/your-sdk-name.cjs.js",
+  "module": "dist/lib/your-sdk-name.es.js",
+  "unpkg": "dist/lib/your-sdk-name.umd.js",
+  "jsdelivr": "dist/lib/your-sdk-name.umd.js",
   "types": "dist/index.d.ts",
   "files": ["dist"],
   "repository": {
     "type": "git",
     "url": "https://github.com/yourusername/your-sdk-name"
   },
-  "keywords": ["sdk", "typescript", "react"]
+  "keywords": ["sdk", "typescript", "react"],
+  "peerDependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
 }
 ```
 
@@ -473,9 +592,12 @@ pnpm add your-sdk-name
 ```
 
 ```typescript
-import { showDelayedModal } from "your-sdk-name";
+import { ComponentRenderer, DelayedModal } from "your-sdk-name";
 
-showDelayedModal({ message: "Hello from SDK!" });
+// 动态渲染组件
+const renderer = new ComponentRenderer(DelayedModal, {
+  message: "Hello from SDK!",
+});
 ```
 
 ---
