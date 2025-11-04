@@ -2,6 +2,10 @@
   // TypeScript 项目引用配置 - 根配置文件
   // 目引用结构，支持增量编译和环境分离
   "files": [],
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
+    "strict": true
+  },
   "references": [
     {
       "path": "./tsconfig.app.json" // 应用程序代码配置

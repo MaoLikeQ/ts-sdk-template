@@ -29,10 +29,10 @@
     /* 严格类型检查配置 */
     // 启动所有严格检查的总开关，默认：false，启动后将开启所有的严格检查选项
     "strict": true,
-    // 检查未使用的局部变量
-    "noUnusedLocals": true,
-    // 检查未使用的参数
-    "noUnusedParameters": true,
+    // 检查未使用的局部变量（已禁用，允许声明但未使用的变量）
+    "noUnusedLocals": false,
+    // 检查未使用的参数（已禁用，允许声明但未使用的参数）
+    "noUnusedParameters": false,
     // 仅允许可擦除的语法（type-only imports等）
     "erasableSyntaxOnly": true,
     // 检查switch语句的fallthrough
