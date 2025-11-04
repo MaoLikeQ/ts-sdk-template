@@ -1,20 +1,22 @@
-import { proxy } from "valtio";
-import { LocalStorageStrategy, persist } from "valtio-persist";
-
+import PersistentStore from "@/utils/store";
 /**
- * 用户 Store
+ * 用户 Store 接口
  */
-const useUserStore = proxy({
-  name: "",
-  age: 0,
-});
+interface UserStore {
+  name: string;
+  age: number;
+}
+/**
+ * 创建持久化用户存储
+ */
+const { store: useUserStore, resetStore: resetUserStore } = new PersistentStore<UserStore>(
+  {
+    name: "",
+    age: 0,
+  },
+  {
+    storageKey: "user-store",
+  }
+);
 export default useUserStore;
-
-/**
- * 初始化持久化
- * - 自动保存到 localStorage
- */
-persist(useUserStore, "userStore", {
-  storageStrategy: new LocalStorageStrategy(),
-  debounceTime: 200, // 防抖延迟，避免频繁写入
-});
+export { resetUserStore };
