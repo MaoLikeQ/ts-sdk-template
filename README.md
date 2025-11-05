@@ -10,7 +10,7 @@
 
 一个功能完善、开箱即用的 TypeScript SDK 开发模板，集成现代化构建工具和最佳实践。
 
-[快速开始](#-快速开始) • [功能特性](#-功能特性) • [项目结构](#-项目结构) • [核心功能](#-核心功能) • [开发指南](#-开发指南)
+[快速开始](#-快速开始) • [功能特性](#-功能特性) • [项目结构](#-项目结构) • [核心功能](#-核心功能) • [开发指南](#-开发指南) • [环境变量](#环境变量配置) • [常见问题](#-常见问题-faq)
 
 </div>
 
@@ -117,6 +117,21 @@ cd ts-sdk-template
 pnpm install
 ```
 
+### 配置环境变量
+
+**首次使用需要配置环境变量：**
+
+```bash
+# （可选）如需本地专属配置，复制示例文件
+cp .env.local.example .env.development.local
+
+# 根据实际情况修改配置
+# 项目已提供默认的 .env、.env.development、.env.production
+# 开箱即用，无需额外配置即可运行
+```
+
+> 💡 **提示**：项目自带基础环境变量配置，可直接运行。如需自定义（如修改 API 地址、端口等），可创建 `.env.development.local` 文件覆盖默认配置。详见 [环境变量配置](#环境变量配置) 章节。
+
 ### 开发模式
 
 启动开发服务器，支持热更新：
@@ -143,10 +158,11 @@ dist/
 │   ├── ts-sdk-demo.es.js    # ESM 格式
 │   ├── ts-sdk-demo.umd.js   # UMD 格式
 │   └── ts-sdk-demo.cjs.js   # CommonJS 格式
-├── css/
-│   └── ts-sdk-demo.css      # 样式文件
 ├── index.d.ts               # TypeScript 类型声明
-└── stats.html               # 打包分析报告
+└── (可能包含 CSS 文件，取决于组件是否使用样式)
+
+项目根目录：
+└── stats.html               # 打包分析报告（可视化）
 ```
 
 ### 代码格式化
@@ -184,14 +200,21 @@ ts-sdk-template/
 │   │   ├── request.ts            # HTTP 请求封装（装饰器模式）
 │   │   ├── store.ts              # 持久化存储工具（基于 Valtio）
 │   │   └── index.ts              # 工具函数导出（节流、唯一ID等）
+│   ├── vite-env.d.ts             # Vite 环境变量类型定义
 │   └── main.tsx                  # SDK 入口文件
 ├── dist/                         # 构建输出目录（自动生成）
+├── .env                          # 通用环境变量（提交到 Git）
+├── .env.development              # 开发环境配置（提交到 Git）
+├── .env.production               # 生产环境配置（提交到 Git）
+├── .env.local.example            # 本地配置示例（提交到 Git）
+├── .gitignore                    # Git 忽略文件配置
 ├── index.html                    # 开发环境 HTML 模板
 ├── vite.config.mts               # Vite 配置文件
 ├── tsconfig.json                 # TypeScript 根配置
 ├── tsconfig.app.json             # 应用程序 TS 配置
 ├── tsconfig.node.json            # Node.js 环境 TS 配置
 ├── package.json                  # 项目配置和依赖
+├── pnpm-lock.yaml                # pnpm 锁文件
 └── README.md                     # 项目文档
 ```
 
@@ -586,9 +609,14 @@ npm publish
 ### 3. 在其他项目中使用
 
 ```bash
+# 使用 npm
 npm install your-sdk-name
-# 或
+
+# 使用 pnpm（推荐）
 pnpm add your-sdk-name
+
+# 使用 yarn
+yarn add your-sdk-name
 ```
 
 ```typescript
@@ -604,22 +632,154 @@ const renderer = new ComponentRenderer(DelayedModal, {
 
 ## 🔧 高级配置
 
-### 环境变量
+### 环境变量配置
 
-创建 `.env.development` 和 `.env.production` 文件：
+本项目使用 Vite 的环境变量系统，支持多环境配置和自动加载。
 
-```bash
-# .env.development
-SDK_BASE_URL=https://api-dev.example.com
+#### 📁 环境变量文件说明
 
-# .env.production
-SDK_BASE_URL=https://api.example.com
+| 文件名 | 提交 Git | 加载时机 | 用途 |
+|--------|---------|---------|------|
+| `.env` | ✅ 提交 | 所有环境 | 通用基础配置 |
+| `.env.local` | ❌ 不提交 | 所有环境 | 本地覆盖配置（敏感信息） |
+| `.env.development` | ✅ 提交 | `pnpm dev` | 开发环境配置 |
+| `.env.development.local` | ❌ 不提交 | `pnpm dev` | 本地开发专用配置 |
+| `.env.production` | ✅ 提交 | `pnpm build` | 生产环境配置 |
+| `.env.production.local` | ❌ 不提交 | `pnpm build` | 本地生产测试配置 |
+
+#### 🔄 加载优先级（后者覆盖前者）
+
+```
+开发模式 (pnpm dev):
+  .env → .env.local → .env.development → .env.development.local
+
+生产模式 (pnpm build):
+  .env → .env.local → .env.production → .env.production.local
 ```
 
-在代码中使用：
+#### 📝 配置示例
+
+**`.env` - 通用基础配置**
+```bash
+# 应用基础信息（所有环境共享）
+VITE_APP_TITLE=TS SDK Demo
+VITE_APP_VERSION=1.0.0
+VITE_API_TIMEOUT=10000
+```
+
+**`.env.development` - 开发环境**
+```bash
+# 开发环境配置（团队共享）
+VITE_API_BASE_URL=http://localhost:3000
+VITE_ENABLE_MOCK=true
+VITE_DEBUG=true
+```
+
+**`.env.production` - 生产环境**
+```bash
+# 生产环境配置（团队共享）
+VITE_API_BASE_URL=https://api.production.com
+VITE_ENABLE_MOCK=false
+VITE_DEBUG=false
+```
+
+**`.env.development.local` - 个人开发配置（不提交）**
+```bash
+# 个人本地开发配置（覆盖团队配置）
+VITE_API_BASE_URL=http://localhost:9999
+VITE_API_KEY=your_personal_dev_key
+```
+
+#### 💻 在代码中使用
+
+**⚠️ 重要规则**：
+- ✅ 必须使用 `import.meta.env` 访问
+- ✅ 变量名必须以 `VITE_` 开头才能在客户端访问
+- ❌ 不能使用 `process.env`（这是 Node.js 的方式）
 
 ```typescript
-const baseURL = process.env.SDK_BASE_URL;
+// ✅ 正确方式
+const apiUrl = import.meta.env.VITE_API_BASE_URL;
+const isDebug = import.meta.env.VITE_DEBUG === 'true';
+const timeout = Number(import.meta.env.VITE_API_TIMEOUT);
+
+// ❌ 错误方式
+const apiUrl = process.env.VITE_API_BASE_URL;  // undefined
+```
+
+#### 🎯 TypeScript 类型支持
+
+项目已配置 `src/vite-env.d.ts`，提供完整的类型提示：
+
+```typescript
+// src/vite-env.d.ts
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_APP_TITLE: string
+  readonly VITE_API_BASE_URL: string
+  readonly VITE_API_TIMEOUT: string
+  readonly VITE_ENABLE_MOCK: string
+  readonly VITE_DEBUG?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
+```
+
+添加新的环境变量时，记得同步更新此文件以获得类型提示。
+
+#### 🚀 最佳实践
+
+1. **团队协作**
+   - 提交 `.env`、`.env.development`、`.env.production` 到 Git
+   - 不提交 `.env.local`、`.env.*.local` 文件
+   - 提供 `.env.local.example` 作为示例
+
+2. **敏感信息管理**
+   ```bash
+   # .env.development.local（不提交到 Git）
+   VITE_API_KEY=secret_key_12345
+   VITE_SECRET_TOKEN=your_secret_token
+   ```
+
+3. **新人入职**
+   ```bash
+   # 1. 复制示例文件
+   cp .env.local.example .env.development.local
+   
+   # 2. 根据实际情况修改配置
+   # 3. 启动开发服务器
+   pnpm dev
+   ```
+
+4. **验证配置是否生效**
+   ```typescript
+   // 在 src/main.tsx 临时添加调试代码
+   console.log('环境变量:', import.meta.env);
+   ```
+
+#### ⚙️ 自定义构建模式
+
+在 `package.json` 中添加自定义模式：
+
+```json
+{
+  "scripts": {
+    "dev": "vite",
+    "dev:staging": "vite --mode staging",
+    "build": "vite build",
+    "build:staging": "vite build --mode staging"
+  }
+}
+```
+
+创建对应的环境文件 `.env.staging`：
+
+```bash
+# .env.staging
+VITE_API_BASE_URL=https://api.staging.com
 ```
 
 ### 自定义 Vite 插件
@@ -647,15 +807,70 @@ start stats.html  # Windows
 
 ---
 
-## 🤝 贡献指南
+## ❓ 常见问题 (FAQ)
 
-欢迎贡献！请遵循以下步骤：
+### 1. 为什么环境变量访问不到？
 
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
+**问题**：`import.meta.env.VITE_XXX` 返回 `undefined`
+
+**解决方案**：
+- ✅ 确保变量名以 `VITE_` 开头
+- ✅ 确保在 `src/vite-env.d.ts` 中定义了类型
+- ✅ 重启开发服务器（`pnpm dev`）
+- ✅ 检查 `.env` 文件是否在项目根目录
+
+### 2. TypeScript 报错：类型"ImportMeta"上不存在属性"env"
+
+**解决方案**：确保 `src/vite-env.d.ts` 文件存在且包含以下内容：
+
+```typescript
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_APP_TITLE: string
+  // ... 其他环境变量
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
+```
+
+### 3. 构建后的文件太大？
+
+**解决方案**：
+- 查看 `stats.html` 分析打包体积
+- 考虑将 React 和 ReactDOM 设为外部依赖（在 `vite.config.mts` 中配置 `external`）
+- 使用按需导入，避免导入整个库
+
+### 4. 如何在非 React 项目中使用？
+
+**答案**：本模板主要面向 React 组件库/SDK。如需纯 JavaScript SDK，可以：
+- 移除 React 相关依赖
+- 修改 `vite.config.mts` 的 library 模式
+- 使用纯 TypeScript 编写核心逻辑
+
+### 5. 支持哪些浏览器？
+
+根据配置支持：
+- 现代浏览器（Chrome、Firefox、Safari、Edge 最新版）
+- 可通过修改 `tsconfig.json` 的 `target` 和添加 polyfill 支持更多浏览器
+
+### 6. 如何调试生产构建？
+
+```bash
+# 1. 本地构建
+pnpm build
+
+# 2. 启动开发服务器预览构建产物
+pnpm dev
+# 在 index.html 中引入 dist/lib/*.js 文件测试
+
+# 3. 或使用 http-server
+npx http-server dist -p 8080
+```
+
+---
 
 ### 代码规范
 
@@ -683,12 +898,6 @@ start stats.html  # Windows
 
 ---
 
-## 📞 联系方式
-
-- 作者: MaoLike
-- 问题反馈: [GitHub Issues](https://github.com/yourusername/ts-sdk-template/issues)
-
----
 
 <div align="center">
 

@@ -9,9 +9,9 @@ pnpm-lock.yaml
 stats.html
 
 # Environment variables
+.env.local
+.env.*.local
 .env
-.env.*
-!.env.example
 
 # Log files
 *.log
